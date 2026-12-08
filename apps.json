@@ -1,8 +1,13 @@
 {
   "site": {
     "url": "https://moh-f.github.io",
+    "owner": "Moh-F",
     "developer": "Moh",
-    "title": { "ar": "تطبيقات Moh", "en": "Moh Apps", "de": "Moh Apps" }
+    "title": {
+      "ar": "تطبيقات Moh",
+      "en": "Moh Apps",
+      "de": "Moh Apps"
+    }
   },
   "apps": [
     {
@@ -13,10 +18,22 @@
       "tag": "^v\\d",
       "asset": "-universal\\.apk$",
       "icon": "icons/fa-iptv.png",
-      "category": { "ar": "فيديو", "en": "Video", "de": "Video" },
-      "devices": ["phone", "tv", "firetv"],
+      "category": {
+        "ar": "فيديو",
+        "en": "Video",
+        "de": "Video"
+      },
+      "devices": [
+        "phone",
+        "tv",
+        "firetv"
+      ],
       "minAndroid": "7.0",
-      "name": { "ar": "FA IPTV", "en": "FA IPTV", "de": "FA IPTV" },
+      "name": {
+        "ar": "FA IPTV",
+        "en": "FA IPTV",
+        "de": "FA IPTV"
+      },
       "short": {
         "ar": "مشغّل IPTV احترافي لـ Xtream و M3U",
         "en": "Pro IPTV player for Xtream and M3U",
@@ -37,10 +54,22 @@
       "asset": "^MawaqitHome\\.apk$",
       "versionFrom": "name",
       "icon": "icons/mawaqit-home.png",
-      "category": { "ar": "أوقات الصلاة", "en": "Prayer times", "de": "Gebetszeiten" },
-      "devices": ["tv", "firetv", "phone"],
+      "category": {
+        "ar": "أوقات الصلاة",
+        "en": "Prayer times",
+        "de": "Gebetszeiten"
+      },
+      "devices": [
+        "tv",
+        "firetv",
+        "phone"
+      ],
       "minAndroid": "5.1",
-      "name": { "ar": "Mawaqit Home", "en": "Mawaqit Home", "de": "Mawaqit Home" },
+      "name": {
+        "ar": "Mawaqit Home",
+        "en": "Mawaqit Home",
+        "de": "Mawaqit Home"
+      },
       "short": {
         "ar": "شاشة رئيسية حيّة لأوقات الصلاة على التلفاز",
         "en": "Live prayer-times home screen for your TV",
@@ -60,10 +89,22 @@
       "tag": "^v\\d",
       "asset": "\\.apk$",
       "icon": "icons/device-agent.svg",
-      "category": { "ar": "أدوات", "en": "Tools", "de": "Tools" },
-      "devices": ["tv", "firetv", "phone"],
+      "category": {
+        "ar": "أدوات",
+        "en": "Tools",
+        "de": "Tools"
+      },
+      "devices": [
+        "tv",
+        "firetv",
+        "phone"
+      ],
       "minAndroid": "7.0",
-      "name": { "ar": "Device Agent", "en": "Device Agent", "de": "Device Agent" },
+      "name": {
+        "ar": "Device Agent",
+        "en": "Device Agent",
+        "de": "Device Agent"
+      },
       "short": {
         "ar": "تحكّم كامل بجهازك من أي متصفح",
         "en": "Full control of your device from any browser",
@@ -83,10 +124,21 @@
       "tag": "^v\\d",
       "asset": "\\.apk$",
       "icon": "icons/mawaqit-alathan.svg",
-      "category": { "ar": "أوقات الصلاة", "en": "Prayer times", "de": "Gebetszeiten" },
-      "devices": ["tv", "firetv"],
+      "category": {
+        "ar": "أوقات الصلاة",
+        "en": "Prayer times",
+        "de": "Gebetszeiten"
+      },
+      "devices": [
+        "tv",
+        "firetv"
+      ],
       "minAndroid": "7.0",
-      "name": { "ar": "مواقيت الأذان", "en": "Mawaqit Alathan", "de": "Mawaqit Alathan" },
+      "name": {
+        "ar": "مواقيت الأذان",
+        "en": "Mawaqit Alathan",
+        "de": "Mawaqit Alathan"
+      },
       "short": {
         "ar": "شاشة أوقات صلاة مرسومة وقابلة للتعديل بالكامل",
         "en": "Fully customizable prayer-times screen",
@@ -106,10 +158,20 @@
       "tag": "^tizen-v",
       "asset": "\\.wgt$",
       "icon": "icons/fa-iptv.png",
-      "category": { "ar": "فيديو", "en": "Video", "de": "Video" },
-      "devices": ["samsung"],
+      "category": {
+        "ar": "فيديو",
+        "en": "Video",
+        "de": "Video"
+      },
+      "devices": [
+        "samsung"
+      ],
       "guide": "https://github.com/Moh-F/FA-IPTV/tree/main/tizen",
-      "name": { "ar": "FA IPTV لتلفاز Samsung", "en": "FA IPTV for Samsung TV", "de": "FA IPTV für Samsung-TV" },
+      "name": {
+        "ar": "FA IPTV لتلفاز Samsung",
+        "en": "FA IPTV for Samsung TV",
+        "de": "FA IPTV für Samsung-TV"
+      },
       "short": {
         "ar": "نسخة FA IPTV الأصلية لتلفزيونات Samsung",
         "en": "Native FA IPTV for Samsung TVs",
@@ -129,10 +191,20 @@
       "tag": "^tizen-v",
       "asset": "\\.wgt$",
       "icon": "icons/mawaqit-home.png",
-      "category": { "ar": "أوقات الصلاة", "en": "Prayer times", "de": "Gebetszeiten" },
-      "devices": ["samsung"],
+      "category": {
+        "ar": "أوقات الصلاة",
+        "en": "Prayer times",
+        "de": "Gebetszeiten"
+      },
+      "devices": [
+        "samsung"
+      ],
       "guide": "https://github.com/Moh-F/Mawaqit-Home/blob/main/tizen/README-AR.md",
-      "name": { "ar": "Mawaqit Home لتلفاز Samsung", "en": "Mawaqit Home for Samsung TV", "de": "Mawaqit Home für Samsung-TV" },
+      "name": {
+        "ar": "Mawaqit Home لتلفاز Samsung",
+        "en": "Mawaqit Home for Samsung TV",
+        "de": "Mawaqit Home für Samsung-TV"
+      },
       "short": {
         "ar": "لوحة أوقات الصلاة والأذان على تلفاز Samsung",
         "en": "Prayer times and adhan on your Samsung TV",
@@ -144,5 +216,10 @@
         "de": "Animierte Gebetszeiten-Tafel für Samsung-TVs (Tizen 3.0 und neuer): pünktlicher Adhan auch offline, Koran, Themes nach Gebetszeit, Ramadan-Modus und Einstellungs-Sync mit der Android-Version."
       }
     }
+  ],
+  "exclude": [
+    "Moh-F/App-Template",
+    "Moh-F/TizenTube-Samsung-Smart-TV",
+    "Moh-F/Mawaqit-byty"
   ]
 }

@@ -45,7 +45,7 @@ export function pick(app, list) {
     const a = (rel.assets || []).find((x) => asset.test(x.name));
     if (!a) continue;
     const downloads = matching.reduce((s, r) => s + (r.assets || []).filter((x) => asset.test(x.name)).reduce((t, x) => t + (x.download_count || 0), 0), 0);
-    const fromName = app.versionFrom === 'name' ? /(\d+(?:\.\d+)+)/.exec(rel.name || '') : null;
+    const fromName = app.versionFrom === 'name' || !/\d/.test(rel.tag_name) ? /(\d+(?:\.\d+)+)/.exec(rel.name || '') : null;
     const version = fromName ? fromName[1] : rel.tag_name.replace(/^[a-z-]*v/i, '');
     return {
       version,
@@ -104,6 +104,31 @@ const DEVICES = {
   firetv: ['🔥', 'Fire TV', 'Fire TV', 'Fire TV'],
   samsung: ['🖥️', 'تلفاز Samsung', 'Samsung TV', 'Samsung-TV'],
 };
+
+
+// Short link row: tappable link + copy + share (+ Downloader code when the app has one).
+function linkBox(app, rel, { compact = false } = {}) {
+  const url = `${SITE}/${app.n}`;
+  const v = rel ? ` ${rel.version}` : '';
+  const share = {
+    ar: `حمّل ${app.name.ar}${v}: ${url}`,
+    en: `Download ${app.name.en}${v}: ${url}`,
+    de: `${app.name.de}${v} herunterladen: ${url}`,
+  };
+  const attrs = LANGS.map((l) => `data-text-${l}="${esc(share[l])}"`).join(' ');
+  const dl = app.dl
+    ? `<div class="dl"><span class="dl-l">${T('في تطبيق Downloader اكتب', 'In the Downloader app type', 'In der Downloader-App eingeben')}</span>
+       <button class="code" data-copy="${esc(app.dl)}" dir="ltr" title="Downloader">${esc(app.dl)}</button></div>`
+    : '';
+  return `<div class="linkbox${compact ? ' compact' : ''}">
+  <div class="lb-row">
+    <a class="sl" href="${esc(url)}" dir="ltr" title="${esc(url)}">${esc(HOST)}/<b>${app.n}</b></a>
+    <button class="ib" data-copy="${esc(url)}" aria-label="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="lbl">${T('نسخ', 'Copy', 'Kopieren')}</span></button>
+    <button class="ib" data-share="${esc(url)}" data-title="${esc(app.name.en)}" ${attrs} aria-label="share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">${T('مشاركة', 'Share', 'Teilen')}</span></button>
+  </div>
+  ${dl}
+</div>`;
+}
 
 function qrSvg(text) {
   const q = qrcode(0, 'M');
@@ -167,7 +192,7 @@ function indexPage(items) {
     `كل تطبيق له رقم. اكتب {link:رقم} في أي متصفح أو في تطبيق Downloader على Fire TV ليبدأ تحميل آخر إصدار مباشرة.`,
     `Every app has a number. Type {link:number} in any browser, or in the Downloader app on Fire TV, to download the latest version right away.`,
     `Jede App hat eine Nummer. Gib {link:Nummer} in einem Browser oder in der Downloader-App auf dem Fire TV ein, um sofort die neueste Version zu laden.`)}</p>
-  <table class="links">${items.map((x) => `<tr><td class="n">${x.app.n}</td><td>${t(x.app.name)}</td><td dir="ltr"><code>${esc(HOST)}/${x.app.n}</code></td></tr>`).join('')}</table>
+  <div class="links">${items.map((x) => `<div class="lrow"><span class="n">${x.app.n}</span><a class="lname" href="apps/${x.app.slug}/">${t(x.app.name)}</a>${linkBox(x.app, x.rel, { compact: true })}</div>`).join('')}</div>
 </section>`;
   return layout({ title: cfg.site.title.en, body: sections + tip, depth: 0 });
 }
@@ -215,10 +240,10 @@ function appPage(app, rel) {
   <div class="actions">
     ${install}
     <div class="short">
-      <small>${T('الرابط القصير', 'Short link', 'Kurzlink')}</small>
-      <button class="copy" data-copy="${esc(short)}" dir="ltr">${esc(HOST)}/<b>${app.n}</b></button>
+      <small>${T('الرابط القصير: اكتبه في متصفح أي شاشة', 'Short link: type it in any screen\'s browser', 'Kurzlink: in den Browser jedes Bildschirms eingeben')}</small>
+      ${linkBox(app, rel)}
     </div>
-    <div class="qr" title="${esc(short)}">${qrSvg(short)}</div>
+    <button class="qr" data-zoom title="${esc(short)}">${qrSvg(short)}</button>
   </div>
   ${stores}
   ${how}
@@ -245,21 +270,121 @@ function redirectPage(app, rel) {
 `;
 }
 
+
+// ---------- auto-discovery ----------
+// Every public, non-fork, non-archived repo of the owner whose releases carry an .apk or .wgt
+// becomes an app with the next free number. Numbers are written back to apps.json so they never change.
+const KINDS = [
+  { platform: 'android', ext: /\.apk$/i },
+  { platform: 'tizen', ext: /\.wgt$/i },
+];
+
+export function tagPattern(tag) {
+  const m = /^(.*?)(\d+(?:\.\d+)*)(.*)$/.exec(tag);
+  if (!m) return '^' + reEsc(tag) + '$';
+  return '^' + reEsc(m[1]) + '\\d';
+}
+export function assetPattern(names, ext) {
+  const hits = names.filter((n) => ext.test(n));
+  const uni = hits.find((n) => /universal/i.test(n));
+  const e = ext.source.replace(/\$$/, '');
+  if (uni) return 'universal' + e + '$';
+  return e + '$';
+}
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const pretty = (repo) => repo.replace(/[-_]+/g, ' ').replace(/\b([a-z])/g, (c) => c.toUpperCase());
+
+export function discoverFrom(cfg, repos, releasesOf) {
+  const added = [];
+  const skip = new Set((cfg.exclude || []).map((r) => r.toLowerCase()));
+  const self = new URL(cfg.site.url).hostname.toLowerCase();
+  let next = Math.max(0, ...cfg.apps.map((a) => a.n)) + 1;
+  for (const repo of repos) {
+    const full = repo.full_name;
+    if (repo.private || repo.fork || repo.archived || skip.has(full.toLowerCase()) || repo.name.toLowerCase() === self) continue;
+    const rels = (releasesOf(full) || []).filter((r) => !r.draft && !r.prerelease)
+      .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
+    for (const k of KINDS) {
+      if (cfg.apps.some((a) => a.repo.toLowerCase() === full.toLowerCase() && a.platform === k.platform)) continue;
+      const rel = rels.find((r) => (r.assets || []).some((x) => k.ext.test(x.name)));
+      if (!rel) continue;
+      const name = pretty(repo.name) + (k.platform === 'tizen' ? ' (Samsung TV)' : '');
+      let slug = repo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + (k.platform === 'tizen' ? '-samsung' : '');
+      while (cfg.apps.some((a) => a.slug === slug)) slug += '-2';
+      const d = repo.description || '';
+      const app = {
+        n: next++,
+        slug,
+        repo: full,
+        platform: k.platform,
+        tag: tagPattern(rel.tag_name),
+        asset: assetPattern(rel.assets.map((x) => x.name), k.ext),
+        auto: true,
+        category: { ar: 'تطبيقات', en: 'Apps', de: 'Apps' },
+        devices: k.platform === 'tizen' ? ['samsung'] : ['phone', 'tv', 'firetv'],
+        name: { ar: name, en: name, de: name },
+        short: { ar: d || name, en: d || name, de: d || name },
+        desc: { ar: d || name, en: d || name, de: d || name },
+      };
+      cfg.apps.push(app);
+      added.push(app);
+    }
+  }
+  return added;
+}
+
+async function listRepos(owner) {
+  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'apps-store-build' };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
+  const all = [];
+  for (let page = 1; page < 10; page++) {
+    const r = await fetch(`https://api.github.com/users/${owner}/repos?type=owner&per_page=100&page=${page}`, { headers });
+    if (!r.ok) throw new Error(`repos: HTTP ${r.status}`);
+    const list = await r.json();
+    all.push(...list);
+    if (list.length < 100) break;
+  }
+  return all;
+}
+
+// Letter icon for apps that have none yet.
+export function letterIcon(app) {
+  let h = 0;
+  for (const c of app.slug) h = (h * 31 + c.charCodeAt(0)) % 360;
+  const letter = esc((app.name.en || app.slug).trim().charAt(0).toUpperCase());
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},70%,45%)"/><stop offset="1" stop-color="hsl(${(h + 40) % 360},70%,30%)"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><text x="32" y="43" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">${letter}</text>${app.platform === 'tizen' ? '<rect x="14" y="50" width="36" height="4" rx="2" fill="#fff" opacity=".7"/>' : ''}</svg>`;
+}
+
 // ---------- build ----------
 async function main() {
+  if (process.env.DISCOVER) {
+    const owner = cfg.site.owner;
+    const repos = await listRepos(owner);
+    const rel = {};
+    for (const r of repos) if (!r.private && !r.fork && !r.archived) rel[r.full_name] = await releases(r.full_name);
+    const added = discoverFrom(cfg, repos, (full) => rel[full]);
+    if (added.length) {
+      fs.writeFileSync(path.join(root, 'apps.json'), JSON.stringify(cfg, null, 2) + '\n');
+      for (const a of added) console.log(`+ new app ${a.n}: ${a.repo} (${a.platform})`);
+    }
+  }
   const nums = new Set(), slugs = new Set();
   for (const app of cfg.apps) {
     if (!Number.isInteger(app.n) || app.n < 1) throw new Error(`${app.slug}: n must be a positive integer`);
     if (nums.has(app.n)) throw new Error(`duplicate number ${app.n}`);
     if (slugs.has(app.slug)) throw new Error(`duplicate slug ${app.slug}`);
     nums.add(app.n); slugs.add(app.slug);
-    if (!fs.existsSync(path.join(root, app.icon))) throw new Error(`${app.slug}: missing ${app.icon}`);
+    if (app.icon && !fs.existsSync(path.join(root, app.icon))) throw new Error(`${app.slug}: missing ${app.icon}`);
   }
 
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
   fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
   fs.cpSync(path.join(root, 'icons'), path.join(out, 'icons'), { recursive: true });
+  for (const app of cfg.apps) if (!app.icon) {
+    app.icon = `icons/auto-${app.slug}.svg`;
+    fs.writeFileSync(path.join(out, app.icon), letterIcon(app));
+  }
 
   const items = [];
   const links = {};

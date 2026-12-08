@@ -68,3 +68,42 @@ test('full offline build writes store, app pages and number redirects', () => {
   const links = JSON.parse(fs.readFileSync(new URL('links.json', site)));
   assert.equal(Object.keys(links.links).length, cfg.apps.length);
 });
+
+import { tagPattern, assetPattern, discoverFrom } from '../scripts/build.mjs';
+
+test('tag and asset patterns derived from a release', () => {
+  assert.equal(tagPattern('v1.2.3'), '^v\\d');
+  assert.equal(tagPattern('tizen-v1.7.1'), '^tizen-v\\d');
+  assert.equal(tagPattern('latest'), '^latest$');
+  assert.equal(assetPattern(['A-v1-arm64.apk', 'A-v1-universal.apk', 'latest.json'], /\.apk$/i), 'universal\\.apk$');
+  assert.equal(assetPattern(['A-v1.apk'], /\.apk$/i), '\\.apk$');
+});
+
+test('discovery adds new public repos with the next free number and never touches existing ones', () => {
+  const c = JSON.parse(JSON.stringify(cfg));
+  const before = c.apps.map((a) => a.n);
+  const repos = [
+    { full_name: 'Moh-F/FA-IPTV', name: 'FA-IPTV' },
+    { full_name: 'Moh-F/New-App', name: 'New-App', description: 'Something new' },
+    { full_name: 'Moh-F/Forked', name: 'Forked', fork: true },
+    { full_name: 'Moh-F/Secret', name: 'Secret', private: true },
+    { full_name: 'Moh-F/TizenTube-Samsung-Smart-TV', name: 'TizenTube-Samsung-Smart-TV' },
+    { full_name: 'Moh-F/Docs-Only', name: 'Docs-Only' },
+  ];
+  const rel = (tag, ...names) => ({ tag_name: tag, published_at: '2026-12-01', assets: names.map((name) => ({ name })) });
+  const releasesOf = (full) => ({
+    'Moh-F/FA-IPTV': fixture['Moh-F/FA-IPTV'],
+    'Moh-F/New-App': [rel('v2.0.0', 'New-App-v2.0.0.apk'), rel('tv-v1.0', 'New-App.wgt')],
+    'Moh-F/Forked': [rel('v1', 'x.apk')],
+    'Moh-F/Secret': [rel('v1', 'x.apk')],
+    'Moh-F/TizenTube-Samsung-Smart-TV': [rel('v1', 'x.wgt')],
+    'Moh-F/Docs-Only': [rel('v1', 'notes.pdf')],
+  })[full];
+  const added = discoverFrom(c, repos, releasesOf);
+  assert.deepEqual(added.map((a) => [a.repo, a.platform, a.n]), [['Moh-F/New-App', 'android', 7], ['Moh-F/New-App', 'tizen', 8]]);
+  assert.equal(added[0].tag, '^v\\d');
+  assert.equal(added[1].tag, '^tv-v\\d');
+  assert.equal(added[0].short.ar, 'Something new');
+  assert.deepEqual(c.apps.slice(0, before.length).map((a) => a.n), before);
+  assert.equal(discoverFrom(c, repos, releasesOf).length, 0, 'second run adds nothing');
+});
