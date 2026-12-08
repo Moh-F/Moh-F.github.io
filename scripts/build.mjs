@@ -239,14 +239,17 @@ function og({ title, desc, image, url }) {
     `<meta property="og:site_name" content="${esc(cfg.site.title.ar)} · ${esc(cfg.site.title.en)}">`,
     `<meta property="og:title" content="${esc(title)}">`,
     desc ? `<meta property="og:description" content="${esc(desc)}"><meta name="description" content="${esc(desc)}">` : '',
-    image ? `<meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary">` : '',
+    image ? `<meta property="og:image" content="${esc(image)}">` + (image.includes('/og/')
+      ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta name="twitter:card" content="summary_large_image">`
+      : `<meta name="twitter:card" content="summary">`) : '',
     url ? `<meta property="og:url" content="${esc(url)}">` : '',
   ].join('\n');
 }
 const ogApp = (app, rel, url) => og({
   title: `${app.name.ar === app.name.en ? app.name.en : app.name.ar + ' · ' + app.name.en}${rel ? ' ' + rel.version : ''}`,
   desc: `${app.short.ar} · ${app.short.en}`,
-  image: app.icon && !app.icon.endsWith('.svg') ? `${SITE}/${app.icon}` : `${SITE}/assets/logo.png`,
+  image: fs.existsSync(path.join(root, 'og', app.slug + '.png')) ? `${SITE}/og/${app.slug}.png`
+    : app.icon && !app.icon.endsWith('.svg') ? `${SITE}/${app.icon}` : `${SITE}/assets/logo.png`,
   url,
 });
 
@@ -445,18 +448,21 @@ function appPage(app, rel, hist, content, privacy) {
 
 function redirectPage(app, rel) {
   const target = rel ? rel.url : `${SITE}/apps/${app.slug}/`;
+  // Share previews: link crawlers (WhatsApp, Telegram…) run no JavaScript, so they stay here and read the og: tags.
+  // No canonical link and no bare meta refresh: some crawlers follow those to the APK and then show no preview.
+  const tv = rel && rel.tvUrl
+    ? `if (/AFT|\\bTV\\b|BRAVIA|Chromecast|Leanback|SHIELD|SmartTV/i.test(navigator.userAgent)) u = ${JSON.stringify(rel.tvUrl)};` : '';
   return `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<html><head><meta charset="utf-8">
 <title>${esc(app.name.en)}${rel ? ' ' + esc(rel.version) : ''}</title>
-${rel && rel.tvUrl ? `<script>if (/AFT|\\bTV\\b|BRAVIA|Chromecast|Leanback|SHIELD|SmartTV/i.test(navigator.userAgent)) location.replace(${JSON.stringify(rel.tvUrl)});</script>` : ''}
-<meta http-equiv="refresh" content="0; url=${esc(target)}">
-<link rel="canonical" href="${esc(target)}">
 ${ogApp(app, rel, `${SITE}/${app.n}`)}
+<script>var u = ${JSON.stringify(target)}; ${tv} location.replace(u);</script>
+<noscript><meta http-equiv="refresh" content="0; url=${esc(target)}"></noscript>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 </head><body style="font-family:sans-serif;background:#0b1220;color:#e2e8f0;text-align:center;padding:3em">
 <p>${esc(app.name.en)}${rel ? ' v' + esc(rel.version) : ''}</p>
 <p><a style="color:#22d3ee" href="${esc(target)}">${esc(rel ? rel.file : target)}</a></p>
-<p><a style="color:#94a3b8" href="${SITE}/apps/${app.slug}/">${esc(HOST)}</a></p>
-<script>location.replace(${JSON.stringify(target)})</script>
+<p><a style="color:#94a3b8" href="${SITE}/apps/${app.slug}/">${esc(HOST)}/apps/${esc(app.slug)}</a></p>
 </body></html>
 `;
 }
@@ -572,6 +578,7 @@ async function main() {
   fs.mkdirSync(out, { recursive: true });
   fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
   fs.cpSync(path.join(root, 'icons'), path.join(out, 'icons'), { recursive: true });
+  if (fs.existsSync(path.join(root, 'og'))) fs.cpSync(path.join(root, 'og'), path.join(out, 'og'), { recursive: true });
   if (fs.existsSync(path.join(root, 'screens'))) fs.cpSync(path.join(root, 'screens'), path.join(out, 'screens'), { recursive: true });
   for (const app of cfg.apps) if (!app.icon) {
     app.icon = `icons/auto-${app.slug}.svg`;
