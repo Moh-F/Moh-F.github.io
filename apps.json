@@ -12,6 +12,7 @@
   "apps": [
     {
       "n": 1,
+      "dl": "9463687",
       "slug": "fa-iptv",
       "repo": "Moh-F/FA-IPTV",
       "platform": "android",
@@ -47,6 +48,7 @@
     },
     {
       "n": 2,
+      "dl": "2854950",
       "slug": "mawaqit-home",
       "repo": "Moh-F/Mawaqit-Home",
       "platform": "android",
@@ -83,6 +85,7 @@
     },
     {
       "n": 3,
+      "dl": "6253470",
       "slug": "device-agent",
       "repo": "Moh-F/Device-Agent",
       "platform": "android",
@@ -118,6 +121,7 @@
     },
     {
       "n": 4,
+      "dl": "5697087",
       "slug": "mawaqit-alathan",
       "repo": "Moh-F/Mawaqit-Alathan",
       "platform": "android",
@@ -152,6 +156,7 @@
     },
     {
       "n": 5,
+      "dl": "8412004",
       "slug": "fa-iptv-samsung",
       "repo": "Moh-F/FA-IPTV",
       "platform": "tizen",
@@ -185,6 +190,7 @@
     },
     {
       "n": 6,
+      "dl": "1599126",
       "slug": "mawaqit-home-samsung",
       "repo": "Moh-F/Mawaqit-Home",
       "platform": "tizen",

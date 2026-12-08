@@ -2,14 +2,14 @@
 
 متجر بشكل Google Play لكل تطبيقاتي، مع رابط قصير برقم لكل تطبيق يحمّل آخر إصدار مباشرة.
 
-| الرقم | التطبيق | الرابط |
-|---|---|---|
-| 1 | FA IPTV (Android / Fire TV) | `moh-f.github.io/1` |
-| 2 | Mawaqit Home (Android / Fire TV) | `moh-f.github.io/2` |
-| 3 | Device Agent | `moh-f.github.io/3` |
-| 4 | مواقيت الأذان | `moh-f.github.io/4` |
-| 5 | FA IPTV لتلفاز Samsung (.wgt) | `moh-f.github.io/5` |
-| 6 | Mawaqit Home لتلفاز Samsung (.wgt) | `moh-f.github.io/6` |
+| الرقم | التطبيق | الرابط | رقم Downloader |
+|---|---|---|---|
+| 1 | FA IPTV (Android / Fire TV) | `moh-f.github.io/1` | `9463687` |
+| 2 | Mawaqit Home (Android / Fire TV) | `moh-f.github.io/2` | `2854950` |
+| 3 | Device Agent | `moh-f.github.io/3` | `6253470` |
+| 4 | مواقيت الأذان | `moh-f.github.io/4` | `5697087` |
+| 5 | FA IPTV لتلفاز Samsung (.wgt) | `moh-f.github.io/5` | `8412004` |
+| 6 | Mawaqit Home لتلفاز Samsung (.wgt) | `moh-f.github.io/6` | `1599126` |
 
 على Fire TV: ثبّت تطبيق **Downloader** واكتب فيه `moh-f.github.io/1` مثلاً.
 

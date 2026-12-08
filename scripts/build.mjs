@@ -116,7 +116,7 @@ function linkBox(app, rel, { compact = false } = {}) {
     de: `${app.name.de}${v} herunterladen: ${url}`,
   };
   const attrs = LANGS.map((l) => `data-text-${l}="${esc(share[l])}"`).join(' ');
-  const dl = app.dl
+  const dl = app.dl && app.platform !== 'tizen' // Downloader runs on Fire TV / Android TV, not on Samsung TVs
     ? `<div class="dl"><span class="dl-l">${T('في تطبيق Downloader اكتب', 'In the Downloader app type', 'In der Downloader-App eingeben')}</span>
        <button class="code" data-copy="${esc(app.dl)}" dir="ltr" title="Downloader">${esc(app.dl)}</button></div>`
     : '';
@@ -211,9 +211,9 @@ function appPage(app, rel) {
       'Ein Samsung-TV installiert keine Dateien aus dem Browser: lade die .wgt am Computer und installiere sie wie in der Anleitung.')}
       ${app.guide ? `<a href="${esc(app.guide)}">${T('شرح التثبيت', 'Install guide', 'Installationsanleitung')}</a>` : ''}</p>`
     : `<p class="how">${TL(
-      `على Fire TV: ثبّت تطبيق Downloader من المتجر واكتب فيه {link:${app.n}}. على الجوال: افتح الرابط واسمح بالتثبيت من هذا المصدر.`,
-      `On Fire TV: install the Downloader app from the store and type {link:${app.n}}. On a phone: open the link and allow installs from this source.`,
-      `Auf dem Fire TV: Downloader-App aus dem Store installieren und {link:${app.n}} eingeben. Auf dem Handy: Link öffnen und Installation aus dieser Quelle erlauben.`)}</p>`;
+      `على Fire TV: ثبّت تطبيق Downloader من المتجر واكتب فيه ${app.dl ? app.dl + ' أو ' : ''}{link:${app.n}}. على الجوال: افتح الرابط واسمح بالتثبيت من هذا المصدر.`,
+      `On Fire TV: install the Downloader app from the store and type ${app.dl ? app.dl + ' or ' : ''}{link:${app.n}}. On a phone: open the link and allow installs from this source.`,
+      `Auf dem Fire TV: Downloader-App aus dem Store installieren und ${app.dl ? app.dl + ' oder ' : ''}{link:${app.n}} eingeben. Auf dem Handy: Link öffnen und Installation aus dieser Quelle erlauben.`)}</p>`;
   const notes = rel && rel.notes.ar
     ? `<section><h3>${T('ما الجديد', "What's new", 'Neuigkeiten')}</h3>${LANGS.map((l) => `<div class="notes" data-t="${l}">${md(rel.notes[l])}</div>`).join('')}</section>`
     : '';
