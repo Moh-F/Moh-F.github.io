@@ -450,13 +450,23 @@ function redirectPage(app, rel) {
   const target = rel ? rel.url : `${SITE}/apps/${app.slug}/`;
   // Share previews: link crawlers (WhatsApp, Telegram…) run no JavaScript, so they stay here and read the og: tags.
   // No canonical link and no bare meta refresh: some crawlers follow those to the APK and then show no preview.
-  const tv = rel && rel.tvUrl
-    ? `if (/AFT|\\bTV\\b|BRAVIA|Chromecast|Leanback|SHIELD|SmartTV/i.test(navigator.userAgent)) u = ${JSON.stringify(rel.tvUrl)};` : '';
+  const isTV = '/AFT|\\bTV\\b|BRAVIA|Chromecast|Leanback|SHIELD|SmartTV/i.test(navigator.userAgent)';
+  // Live lookup: ask GitHub for the newest matching release at click time (works even before the next rebuild).
+  // Falls back to the URL baked in at build time after 2.5 s or on any error.
+  const js = `var u=${JSON.stringify(target)},tvu=${JSON.stringify(rel && rel.tvUrl || '')},tv=${isTV},done=0;
+if(tv&&tvu)u=tvu;
+function go(x){if(!done){done=1;location.replace(x);}}
+setTimeout(function(){go(u);},2500);
+try{fetch('https://api.github.com/repos/${app.repo}/releases?per_page=30').then(function(r){return r.json();}).then(function(l){
+var t=new RegExp(${JSON.stringify(app.tag)}),a=new RegExp(${JSON.stringify(app.asset)}),v=${JSON.stringify(app.tvAsset || '')};v=v&&new RegExp(v);
+l=l.filter(function(x){return !x.draft&&!x.prerelease&&t.test(x.tag_name);}).sort(function(x,y){return Date.parse(y.published_at)-Date.parse(x.published_at);});
+for(var i=0;i<l.length;i++){var as=l[i].assets||[],f=null,g=null;for(var j=0;j<as.length;j++){if(!f&&a.test(as[j].name))f=as[j];if(v&&!g&&v.test(as[j].name))g=as[j];}
+if(f){go((tv&&g?g:f).browser_download_url);return;}}go(u);}).catch(function(){go(u);});}catch(e){go(u);}`;
   return `<!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <title>${esc(app.name.en)}${rel ? ' ' + esc(rel.version) : ''}</title>
 ${ogApp(app, rel, `${SITE}/${app.n}`)}
-<script>var u = ${JSON.stringify(target)}; ${tv} location.replace(u);</script>
+<script>${js}</script>
 <noscript><meta http-equiv="refresh" content="0; url=${esc(target)}"></noscript>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 </head><body style="font-family:sans-serif;background:#0b1220;color:#e2e8f0;text-align:center;padding:3em">
