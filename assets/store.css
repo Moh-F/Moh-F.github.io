@@ -106,3 +106,6 @@ details.more[open]>summary::after{transform:rotate(180deg)}
 .timeline .notes ul{margin:.2em 0}
 .timeline .notes li{padding:0;margin:.15em 0}
 .timeline .notes li::before{display:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:12px}
+.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px;transform:scale(1.02)}
+.install:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--go)}

@@ -230,6 +230,23 @@ function qrSvg(text) {
   return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: text });
 }
 
+function og({ title, desc, image, url }) {
+  return [
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="${esc(cfg.site.title.ar)} · ${esc(cfg.site.title.en)}">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    desc ? `<meta property="og:description" content="${esc(desc)}"><meta name="description" content="${esc(desc)}">` : '',
+    image ? `<meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary">` : '',
+    url ? `<meta property="og:url" content="${esc(url)}">` : '',
+  ].join('\n');
+}
+const ogApp = (app, rel, url) => og({
+  title: `${app.name.ar === app.name.en ? app.name.en : app.name.ar + ' · ' + app.name.en}${rel ? ' ' + rel.version : ''}`,
+  desc: `${app.short.ar} · ${app.short.en}`,
+  image: app.icon && !app.icon.endsWith('.svg') ? `${SITE}/${app.icon}` : `${SITE}/assets/logo.png`,
+  url,
+});
+
 function layout({ title, body, depth, head = '' }) {
   const up = depth ? '../'.repeat(depth) : './';
   return `<!DOCTYPE html>
@@ -287,7 +304,10 @@ function indexPage(items) {
     `Jede App hat eine Nummer. Gib {link:Nummer} in einem Browser oder in der Downloader-App auf dem Fire TV ein, um sofort die neueste Version zu laden.`)}</p>
   <div class="links">${items.map((x) => `<div class="lrow"><span class="n">${x.app.n}</span><a class="lname" href="apps/${x.app.slug}/">${t(x.app.name)}</a>${linkBox(x.app, x.rel, { compact: true })}</div>`).join('')}</div>
 </section>`;
-  return layout({ title: cfg.site.title.en, body: sections + tip, depth: 0 });
+  return layout({ title: cfg.site.title.en, body: sections + tip, depth: 0, head: og({
+    title: `${cfg.site.title.ar} · ${cfg.site.title.en}`,
+    desc: `كل تطبيقاتي بروابط قصيرة: ${HOST}/1 … · All my apps with short links`,
+    image: `${SITE}/assets/logo.png`, url: `${SITE}/` }) });
 }
 
 function appPage(app, rel, hist, content) {
@@ -342,7 +362,7 @@ function appPage(app, rel, hist, content) {
   ${historyHtml(hist)}
   ${info}
 </article>`;
-  return layout({ title: `${app.name.en} · ${cfg.site.title.en}`, body, depth: 2 });
+  return layout({ title: `${app.name.en} · ${cfg.site.title.en}`, body, depth: 2, head: ogApp(app, rel, `${SITE}/apps/${app.slug}/`) });
 }
 
 function redirectPage(app, rel) {
@@ -352,6 +372,7 @@ function redirectPage(app, rel) {
 <title>${esc(app.name.en)}${rel ? ' ' + esc(rel.version) : ''}</title>
 <meta http-equiv="refresh" content="0; url=${esc(target)}">
 <link rel="canonical" href="${esc(target)}">
+${ogApp(app, rel, `${SITE}/${app.n}`)}
 </head><body style="font-family:sans-serif;background:#0b1220;color:#e2e8f0;text-align:center;padding:3em">
 <p>${esc(app.name.en)}${rel ? ' v' + esc(rel.version) : ''}</p>
 <p><a style="color:#22d3ee" href="${esc(target)}">${esc(rel ? rel.file : target)}</a></p>

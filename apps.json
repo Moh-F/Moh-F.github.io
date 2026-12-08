@@ -93,7 +93,7 @@
       "tag": "^v\\d",
       "asset": "\\.apk$",
       "changelog": "CHANGELOG.md",
-      "icon": "icons/device-agent.svg",
+      "icon": "icons/device-agent.png",
       "category": {
         "ar": "أدوات",
         "en": "Tools",
@@ -130,7 +130,7 @@
       "tag": "^v\\d",
       "asset": "\\.apk$",
       "changelog": "CHANGELOG.md",
-      "icon": "icons/mawaqit-alathan.svg",
+      "icon": "icons/mawaqit-alathan.png",
       "category": {
         "ar": "أوقات الصلاة",
         "en": "Prayer times",

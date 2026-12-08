@@ -68,5 +68,44 @@
     if ((b = e.target.closest('[data-share]'))) { e.preventDefault(); share(b); return; }
     if ((b = e.target.closest('[data-zoom]'))) { sheet('<div class="qr-big">' + b.innerHTML + '</div><p class="qr-url" dir="ltr">' + b.title.replace(/^https?:\/\//, '') + '</p><button class="ib wide" data-close>' + MSG.close[lang()] + '</button>'); }
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  // TV remotes: arrow keys move the focus to the nearest button/link in that direction.
+  var DIRS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+  function focusables() {
+    var root = document.querySelector('.overlay') || document;
+    return [].filter.call(root.querySelectorAll('a[href],button,summary'), function (el) {
+      var r = el.getBoundingClientRect();
+      if (!(r.width > 0 && r.height > 0) || el.closest('[data-t]:not([data-t="' + lang() + '"])')) return false;
+      for (var d = el.parentElement; d; d = d.parentElement) {  // skip what sits inside a closed <details>
+        if (d.tagName === 'DETAILS' && !d.open && !(el.tagName === 'SUMMARY' && el.parentElement === d)) return false;
+      }
+      return true;
+    });
+  }
+  function move(dx, dy) {
+    var cur = document.activeElement, list = focusables();
+    if (!cur || cur === document.body || list.indexOf(cur) < 0) { if (list[0]) list[0].focus(); return true; }
+    var a = cur.getBoundingClientRect(), best = null, bd = 1e9;
+    function gap(a1, a2, b1, b2) { return b1 > a2 ? b1 - a2 : a1 > b2 ? a1 - b2 : 0; }
+    list.forEach(function (el) {
+      if (el === cur) return;
+      var b = el.getBoundingClientRect();
+      // distance along the direction (edge to edge), must be ahead
+      var px = dy > 0 ? b.top - a.bottom : dy < 0 ? a.top - b.bottom : dx > 0 ? b.left - a.right : a.left - b.right;
+      if (px < -2) return;
+      if (dy && b.top + b.height / 2 <= a.top + a.height / 2 && dy > 0) return;
+      if (dy && b.top + b.height / 2 >= a.top + a.height / 2 && dy < 0) return;
+      var off = dy ? gap(a.left, a.right, b.left, b.right) : gap(a.top, a.bottom, b.top, b.bottom);
+      var d = Math.max(px, 0) + off * 3;
+      if (d < bd) { bd = d; best = el; }
+    });
+    if (best) { best.focus(); best.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return true; }
+    return false;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Backspace' && document.querySelector('.overlay')) { close(); return; }
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    var d = DIRS[e.key];
+    if (d && move(d[0], d[1])) e.preventDefault();
+  });
 })();
