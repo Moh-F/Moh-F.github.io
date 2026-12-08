@@ -1,0 +1,38 @@
+# Moh Apps · متجر تطبيقات Moh
+
+متجر بشكل Google Play لكل تطبيقاتي، مع رابط قصير برقم لكل تطبيق يحمّل آخر إصدار مباشرة.
+
+| الرقم | التطبيق | الرابط |
+|---|---|---|
+| 1 | FA IPTV (Android / Fire TV) | `moh-f.github.io/1` |
+| 2 | Mawaqit Home (Android / Fire TV) | `moh-f.github.io/2` |
+| 3 | Device Agent | `moh-f.github.io/3` |
+| 4 | مواقيت الأذان | `moh-f.github.io/4` |
+| 5 | FA IPTV لتلفاز Samsung (.wgt) | `moh-f.github.io/5` |
+| 6 | Mawaqit Home لتلفاز Samsung (.wgt) | `moh-f.github.io/6` |
+
+على Fire TV: ثبّت تطبيق **Downloader** واكتب فيه `moh-f.github.io/1` مثلاً.
+
+## كيف يعمل
+- `apps.json` هو الملف الوحيد الذي تعدّله: كل تطبيق له رقم ثابت (`n`)، المستودع، نمط الوسم (`tag`) ونمط الملف (`asset`)، والاسم والوصف بالعربية والإنجليزية والألمانية.
+- `scripts/build.mjs` يقرأ آخر إصدار لكل تطبيق من GitHub Releases ويكتب في `_site/`:
+  الصفحة الرئيسية، صفحة لكل تطبيق (`/apps/<slug>/`)، صفحة تحويل لكل رقم (`/<n>/`)، و `links.json`.
+- `.github/workflows/pages.yml` يبني وينشر على GitHub Pages عند كل تغيير، **كل ساعة**، وعند التشغيل اليدوي.
+  فالإصدار الجديد لأي تطبيق يظهر خلال ساعة بدون أي تعديل هنا.
+
+## إضافة تطبيق جديد
+1. أضف عنصراً في `apps.json` برقم جديد غير مستخدم (لا تغيّر أرقام التطبيقات الموجودة أبداً، فقد تكون مطبوعة أو محفوظة).
+2. ضع أيقونته في `icons/` (PNG مربع 256 أو SVG).
+3. ادمج: الـ workflow ينشر.
+
+حقل اختياري `stores` يضيف أزرار المتاجر الرسمية، مثل:
+`"stores": { "Google Play": "https://play.google.com/store/apps/details?id=...", "Amazon": "https://www.amazon.com/dp/..." }`
+
+## اختبار محلي
+```
+node --test                       # بدون إنترنت (scripts/fixture.json)
+OFFLINE=1 node scripts/build.mjs  # يبني _site من البيانات المحفوظة
+node scripts/build.mjs            # من GitHub مباشرة (GITHUB_TOKEN اختياري)
+```
+
+`scripts/qrcode.js`: Kazuhiko Arase, MIT.

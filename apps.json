@@ -1,0 +1,148 @@
+{
+  "site": {
+    "url": "https://moh-f.github.io",
+    "developer": "Moh",
+    "title": { "ar": "تطبيقات Moh", "en": "Moh Apps", "de": "Moh Apps" }
+  },
+  "apps": [
+    {
+      "n": 1,
+      "slug": "fa-iptv",
+      "repo": "Moh-F/FA-IPTV",
+      "platform": "android",
+      "tag": "^v\\d",
+      "asset": "-universal\\.apk$",
+      "icon": "icons/fa-iptv.png",
+      "category": { "ar": "فيديو", "en": "Video", "de": "Video" },
+      "devices": ["phone", "tv", "firetv"],
+      "minAndroid": "7.0",
+      "name": { "ar": "FA IPTV", "en": "FA IPTV", "de": "FA IPTV" },
+      "short": {
+        "ar": "مشغّل IPTV احترافي لـ Xtream و M3U",
+        "en": "Pro IPTV player for Xtream and M3U",
+        "de": "Profi-IPTV-Player für Xtream und M3U"
+      },
+      "desc": {
+        "ar": "مشغّل IPTV للجوال والتابلت و Android TV و Google TV و Fire TV. قنوات مباشرة مع دليل البرامج (EPG) والإعادة، أفلام ومسلسلات، تسجيل، ملفات شخصية وملف أطفال مع PIN، بحث عربي ذكي، ومزامنة مشفّرة بين كل أجهزتك. لا يحتوي أي محتوى: أضف اشتراكك أنت.",
+        "en": "IPTV player for phones, tablets, Android TV, Google TV and Fire TV. Live channels with EPG and catch-up, movies and series, recording, profiles and a kids profile with PIN, smart search, and encrypted sync across all your devices. Contains no content: add your own subscription.",
+        "de": "IPTV-Player für Smartphone, Tablet, Android TV, Google TV und Fire TV. Live-Sender mit EPG und Catch-up, Filme und Serien, Aufnahme, Profile und Kinderprofil mit PIN, intelligente Suche und verschlüsselte Synchronisierung zwischen allen Geräten. Enthält keine Inhalte: eigenes Abo hinzufügen."
+      }
+    },
+    {
+      "n": 2,
+      "slug": "mawaqit-home",
+      "repo": "Moh-F/Mawaqit-Home",
+      "platform": "android",
+      "tag": "^latest$",
+      "asset": "^MawaqitHome\\.apk$",
+      "versionFrom": "name",
+      "icon": "icons/mawaqit-home.png",
+      "category": { "ar": "أوقات الصلاة", "en": "Prayer times", "de": "Gebetszeiten" },
+      "devices": ["tv", "firetv", "phone"],
+      "minAndroid": "5.1",
+      "name": { "ar": "Mawaqit Home", "en": "Mawaqit Home", "de": "Mawaqit Home" },
+      "short": {
+        "ar": "شاشة رئيسية حيّة لأوقات الصلاة على التلفاز",
+        "en": "Live prayer-times home screen for your TV",
+        "de": "Live-Startbildschirm mit Gebetszeiten für den TV"
+      },
+      "desc": {
+        "ar": "شاشة رئيسية (Launcher) لأجهزة Fire TV و Google TV وشاشات Android: أوقات صلاة مسجدك من mawaqit، أذان يعمل حتى بدون إنترنت، إقامة، أذكار بالصوت، قرآن مجدول، طقس، حافظ شاشة، وتشغيل تلفاز Samsung قبل الأذان.",
+        "en": "Home screen (launcher) for Fire TV, Google TV and Android screens: your mosque's prayer times from mawaqit, adhan that works offline, iqama, spoken adhkar, scheduled Quran, weather, screensaver, and turning on a Samsung TV before the adhan.",
+        "de": "Startbildschirm (Launcher) für Fire TV, Google TV und Android-Bildschirme: Gebetszeiten deiner Moschee von mawaqit, Adhan auch offline, Iqama, gesprochene Adhkar, geplanter Koran, Wetter, Bildschirmschoner und Einschalten eines Samsung-TVs vor dem Adhan."
+      }
+    },
+    {
+      "n": 3,
+      "slug": "device-agent",
+      "repo": "Moh-F/Device-Agent",
+      "platform": "android",
+      "tag": "^v\\d",
+      "asset": "\\.apk$",
+      "icon": "icons/device-agent.svg",
+      "category": { "ar": "أدوات", "en": "Tools", "de": "Tools" },
+      "devices": ["tv", "firetv", "phone"],
+      "minAndroid": "7.0",
+      "name": { "ar": "Device Agent", "en": "Device Agent", "de": "Device Agent" },
+      "short": {
+        "ar": "تحكّم كامل بجهازك من أي متصفح",
+        "en": "Full control of your device from any browser",
+        "de": "Volle Kontrolle über dein Gerät im Browser"
+      },
+      "desc": {
+        "ar": "وكيل صغير لأجهزة Android TV و Fire TV و Google TV والجوالات: صفحة تحكم محمية من أي متصفح على الشبكة المنزلية، بث الشاشة حياً مع ريموت كامل، تثبيت وإدارة التطبيقات، إعدادات Android، التحكم بتلفاز Samsung، ومساعدة عن بعد عبر الإنترنت بموافقة الجهاز.",
+        "en": "A small agent for Android TV, Fire TV, Google TV and phones: a protected control page from any browser on your home network, live screen streaming with a full remote, app install and management, Android settings, Samsung TV control, and remote help over the internet with the device's approval.",
+        "de": "Ein kleiner Agent für Android TV, Fire TV, Google TV und Smartphones: geschützte Steuerseite im Browser im Heimnetz, Live-Bildschirmübertragung mit voller Fernbedienung, Apps installieren und verwalten, Android-Einstellungen, Samsung-TV-Steuerung und Fernhilfe über das Internet mit Zustimmung des Geräts."
+      }
+    },
+    {
+      "n": 4,
+      "slug": "mawaqit-alathan",
+      "repo": "Moh-F/Mawaqit-Alathan",
+      "platform": "android",
+      "tag": "^v\\d",
+      "asset": "\\.apk$",
+      "icon": "icons/mawaqit-alathan.svg",
+      "category": { "ar": "أوقات الصلاة", "en": "Prayer times", "de": "Gebetszeiten" },
+      "devices": ["tv", "firetv"],
+      "minAndroid": "7.0",
+      "name": { "ar": "مواقيت الأذان", "en": "Mawaqit Alathan", "de": "Mawaqit Alathan" },
+      "short": {
+        "ar": "شاشة أوقات صلاة مرسومة وقابلة للتعديل بالكامل",
+        "en": "Fully customizable prayer-times screen",
+        "de": "Vollständig anpassbarer Gebetszeiten-Bildschirm"
+      },
+      "desc": {
+        "ar": "شاشة أوقات صلاة لـ Google TV و Android TV و Fire TV، مرسومة بالكامل وكل جزء فيها قابل للتعديل: التخطيط والأحجام والألوان والخطوط واللغة. الأوقات من صفحة مسجدك على mawaqit، مع حساب احتياطي يعمل بدون إنترنت.",
+        "en": "Prayer-times screen for Google TV, Android TV and Fire TV, fully drawn and fully customizable: layout, sizes, colours, fonts and language. Times come from your mosque's mawaqit page, with an offline calculated fallback.",
+        "de": "Gebetszeiten-Bildschirm für Google TV, Android TV und Fire TV, komplett gezeichnet und anpassbar: Layout, Größen, Farben, Schriften und Sprache. Zeiten von der mawaqit-Seite deiner Moschee, mit berechnetem Offline-Ersatz."
+      }
+    },
+    {
+      "n": 5,
+      "slug": "fa-iptv-samsung",
+      "repo": "Moh-F/FA-IPTV",
+      "platform": "tizen",
+      "tag": "^tizen-v",
+      "asset": "\\.wgt$",
+      "icon": "icons/fa-iptv.png",
+      "category": { "ar": "فيديو", "en": "Video", "de": "Video" },
+      "devices": ["samsung"],
+      "guide": "https://github.com/Moh-F/FA-IPTV/tree/main/tizen",
+      "name": { "ar": "FA IPTV لتلفاز Samsung", "en": "FA IPTV for Samsung TV", "de": "FA IPTV für Samsung-TV" },
+      "short": {
+        "ar": "نسخة FA IPTV الأصلية لتلفزيونات Samsung",
+        "en": "Native FA IPTV for Samsung TVs",
+        "de": "Natives FA IPTV für Samsung-TVs"
+      },
+      "desc": {
+        "ar": "نفس FA IPTV بتطبيق أصلي لتلفزيونات Samsung (Tizen 3.0 وأحدث)، بنفس الحساب والمزامنة مع نسخة Android، ويحدّث نفسه بصمت.",
+        "en": "The same FA IPTV as a native app for Samsung TVs (Tizen 3.0 and newer), sharing the account and sync with the Android version, with silent self-updates.",
+        "de": "Dasselbe FA IPTV als native App für Samsung-TVs (Tizen 3.0 und neuer), mit gleichem Konto und Synchronisierung wie die Android-Version und stillen Updates."
+      }
+    },
+    {
+      "n": 6,
+      "slug": "mawaqit-home-samsung",
+      "repo": "Moh-F/Mawaqit-Home",
+      "platform": "tizen",
+      "tag": "^tizen-v",
+      "asset": "\\.wgt$",
+      "icon": "icons/mawaqit-home.png",
+      "category": { "ar": "أوقات الصلاة", "en": "Prayer times", "de": "Gebetszeiten" },
+      "devices": ["samsung"],
+      "guide": "https://github.com/Moh-F/Mawaqit-Home/blob/main/tizen/README-AR.md",
+      "name": { "ar": "Mawaqit Home لتلفاز Samsung", "en": "Mawaqit Home for Samsung TV", "de": "Mawaqit Home für Samsung-TV" },
+      "short": {
+        "ar": "لوحة أوقات الصلاة والأذان على تلفاز Samsung",
+        "en": "Prayer times and adhan on your Samsung TV",
+        "de": "Gebetszeiten und Adhan auf deinem Samsung-TV"
+      },
+      "desc": {
+        "ar": "لوحة أوقات صلاة متحركة لتلفزيونات Samsung (Tizen 3.0 وأحدث): أذان في وقته حتى بدون إنترنت، قرآن، ثيمات حسب وقت الصلاة، وضع رمضان، ومزامنة الإعدادات مع نسخة Android.",
+        "en": "Animated prayer-times board for Samsung TVs (Tizen 3.0 and newer): on-time adhan even offline, Quran, themes by prayer time, Ramadan mode, and settings sync with the Android version.",
+        "de": "Animierte Gebetszeiten-Tafel für Samsung-TVs (Tizen 3.0 und neuer): pünktlicher Adhan auch offline, Koran, Themes nach Gebetszeit, Ramadan-Modus und Einstellungs-Sync mit der Android-Version."
+      }
+    }
+  ]
+}

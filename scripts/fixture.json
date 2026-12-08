@@ -1,0 +1,1517 @@
+{
+ "Moh-F/FA-IPTV": [
+  {
+   "tag_name": "v1.11.1",
+   "name": "FA IPTV 1.11.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T20:31:34Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.11.1",
+   "body": "## FA IPTV 1.11.1\n- اختر ما يتزامن: رمز الغيمة صار بعد اسم كل إعداد. الغيمة الزرقاء تعني أن الإعداد نفسه على كل أجهزتك؛ اضغط عليها (أو ← في الريموت ثم موافق) فتصبح رمادية وعليها شطبة، ويبقى ذلك الإعداد لهذا الجهاز فقط. اضغط مرة أخرى لإعادة مزامنته\n- الإعدادات الخاصة بالجهاز دائماً (اللغة، الشاشة، مخرج الصوت…) تظهر بغيمة رمادية مشطوبة\n\n---\n\n## FA IPTV 1.11.1\n- Choose what syncs: the cloud now sits right after each setting's name. Blue = the same on all your devices; tap it (or → on the remote, then OK) and it turns grey and struck through: that setting stays on this device only. Tap again to sync it again\n- Settings that always stay on the device (language, display, audio output …) show a grey struck cloud\n\n---\n\n## FA IPTV 1.11.1\n- Selbst wählen, was synchronisiert wird: die Wolke steht jetzt direkt hinter jeder Einstellung. Blau = auf allen Geräten gleich; antippen (oder → auf der Fernbedienung, dann OK) und sie wird grau und durchgestrichen: diese Einstellung bleibt nur auf diesem Gerät. Nochmal antippen, um sie wieder zu synchronisieren\n- Einstellungen, die immer auf dem Gerät bleiben (Sprache, Anzeige, Audioausgang …), zeigen eine graue, durchgestrichene Wolke\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.11.1-arm64-v8a.apk",
+     "size": 26804759,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.11.1/FA-IPTV-v1.11.1-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.11.1-armeabi-v7a.apk",
+     "size": 23968383,
+     "download_count": 5,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.11.1/FA-IPTV-v1.11.1-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.11.1-universal.apk",
+     "size": 91173970,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.11.1/FA-IPTV-v1.11.1-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 2257,
+     "download_count": 40,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.11.1/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.11.0",
+   "name": "FA IPTV 1.11.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T20:19:58Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.11.0",
+   "body": "## FA IPTV 1.11.0\n- تحديث صامت في الخلفية: الإصدارات الجديدة تُنزَّل وتُثبَّت بدون أي سؤال عندما لا تستخدم التطبيق (في الليل أو بعد الخروج منه)، ولا تقطع أبداً قناة أو تسجيلاً شغّالاً\n- أندرويد 12 وأحدث: صامت تماماً بعد السماح مرة واحدة بـ \"تثبيت التطبيقات غير المعروفة\". أندرويد 11 وأقدم: يُنزَّل التحديث مسبقاً ويُثبَّت فوراً عند الضغط على \"تحديث الآن\"\n- الإعدادات ← التحديثات ← طريقة التحديث: \"بصمت في الخلفية\" هي الطريقة الافتراضية الجديدة\n\n---\n\n## FA IPTV 1.11.0\n- Silent update in the background: new versions download and install without any question while you are not using the app (at night or after you leave it), never during a channel or a recording\n- Android 12 and newer: fully silent after allowing \"Install unknown apps\" once. Android 11 and older: the update is downloaded in advance and installs at once with \"Update now\"\n- Settings → Updates → Update mode: \"Silently in the background\" is the new default\n\n---\n\n## FA IPTV 1.11.0\n- Stilles Update im Hintergrund: neue Versionen werden ohne Nachfrage geladen und installiert, wenn du die App nicht benutzt (nachts oder nachdem du sie verlässt), nie während eines Senders oder einer Aufnahme\n- Android 12 und neuer: komplett still, nachdem „Unbekannte Apps installieren“ einmal erlaubt wurde. Android 11 und älter: das Update wird vorab geladen und installiert sich sofort mit „Jetzt aktualisieren“\n- Einstellungen → Updates → Update-Modus: „Still im Hintergrund“ ist der neue Standard\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.11.0-arm64-v8a.apk",
+     "size": 26802447,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.11.0/FA-IPTV-v1.11.0-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.11.0-armeabi-v7a.apk",
+     "size": 23966071,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.11.0/FA-IPTV-v1.11.0-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.11.0-universal.apk",
+     "size": 91171658,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.11.0/FA-IPTV-v1.11.0-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 2635,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.11.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.10.0",
+   "name": "FA IPTV 1.10.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T13:29:34Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.10.0",
+   "body": "## FA IPTV 1.10.0\n- حسابك على كل أجهزتك: رمز مزامنة يُبقي السيرفرات والمفضلة وسجل المشاهدة ونقاط الاستئناف والإعدادات متطابقة على كل جوال وتلفاز، تلقائياً ومشفّرة من طرف لطرف. بدون بريد إلكتروني أو كلمة مرور، ولا يحتاج أي إعداد\n- جهاز جديد: زر \"لدي FA IPTV على جهاز آخر\" يعرض رمزاً قصيراً، اكتبه على الجهاز القديم فينتقل كل شيء تلقائياً\n- الإعداد من الجوال: امسح رمز QR في شاشة البداية واكتب بيانات اشتراكك على الجوال بدلاً من جهاز التحكم\n- لا يضيع شيء: تُدمج تغييرات كل الأجهزة معاً، وتُحفظ نسخة لكل يوم لمدة 60 يوماً\n- الإعدادات تُظهر ☁ لما يتزامن مع كل أجهزتك و ▢ لما يبقى على هذا الجهاز فقط\n\n---\n\n## FA IPTV 1.10.0\n- Your account on all devices: a sync code keeps servers, favourites, watch history, resume points and settings the same on every phone and TV, automatically and end-to-end encrypted. No e-mail, no password, nothing to set up\n- New device: \"I already use FA IPTV on another device\" shows a short code, type it on the old device and everything comes over\n- Set up from the phone: scan the QR code on the welcome screen and type your subscription on the phone instead of with the remote\n- Nothing is lost: changes from all devices are merged, and one saved state per day is kept for 60 days\n- Settings show ☁ for what is synced to all your devices and ▢ for what stays on this device\n\n---\n\n## FA IPTV 1.10.0\n- Dein Konto auf allen Geräten: ein Sync-Code hält Server, Favoriten, Verlauf, Fortsetzungspunkte und Einstellungen auf jedem Handy und Fernseher gleich, automatisch und Ende-zu-Ende verschlüsselt. Ohne E-Mail, ohne Passwort, nichts einzurichten\n- Neues Gerät: „Ich nutze FA IPTV schon auf einem anderen Gerät“ zeigt einen kurzen Code, auf dem alten Gerät eintippen und alles kommt mit\n- Mit dem Handy einrichten: QR-Code auf dem Startbildschirm scannen und das Abo am Handy eintippen statt mit der Fernbedienung\n- Nichts geht verloren: Änderungen aller Geräte werden zusammengeführt, ein Stand pro Tag bleibt 60 Tage erhalten\n- Einstellungen zeigen ☁ für alles, was auf allen Geräten gleich ist, und ▢ für das, was nur auf diesem Gerät bleibt\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.10.0-arm64-v8a.apk",
+     "size": 26798735,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.10.0/FA-IPTV-v1.10.0-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.10.0-armeabi-v7a.apk",
+     "size": 23962359,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.10.0/FA-IPTV-v1.10.0-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.10.0-universal.apk",
+     "size": 91167946,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.10.0/FA-IPTV-v1.10.0-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 3364,
+     "download_count": 8,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.10.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.9.4",
+   "name": "FA IPTV 1.9.4",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T13:22:01Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.9.4",
+   "body": "## FA IPTV 1.9.4\n- تقليب أسرع بين القنوات: صورة القناة الجديدة تظهر أسرع، والصورة الأخيرة تبقى حتى تظهر القناة التالية (بدون شاشة سوداء)، وانتظار أقصر قبل فتح القناة\n- إقلاع أسرع للتطبيق وللمشغّل، خاصة على أجهزة التلفاز الصغيرة (TV sticks)\n\n## FA IPTV 1.9.3\n- الوضع الليلي/الغامق: إصلاح جذري لوضوح الخط. كانت بعض النصوص والأيقونات تُرسم باللون الأسود الافتراضي فوق الخلفية الغامقة، والآن كل الشاشات تأخذ لون النص الأبيض من الثيم بتباين كامل\n- الخط بالوضع الغامق أسمك بدرجة حتى يُقرأ بسهولة من بعيد على التلفاز\n- لوحة الألوان \"الأحمر\": لون التحديد أفتح مع نص أسود (تباين أعلى بكثير)\n- أصغر النصوص صارت أكبر قليلاً، والتاريخ تحت الساعة لم يعد باهتاً\n\n---\n\n## FA IPTV 1.9.4\n- Faster zapping: the picture of a new channel appears sooner, the last picture stays until the next one shows (no black screen), shorter pause before a channel opens\n- Faster start of the app and of the player, especially on TV sticks\n\n## FA IPTV 1.9.3\n- Dark / night mode: real readability fix. Some text and icons were drawn in the default black on the dark background; every screen now takes the theme's white text colour with full contrast\n- Text in dark mode one weight heavier, easier to read from the sofa\n- \"Red\" palette: lighter focus colour with black text (much higher contrast)\n- Smallest labels slightly larger, the date under the clock is no longer faded\n\n---\n\n## FA IPTV 1.9.4\n- Schnelleres Umschalten: das Bild eines neuen Senders erscheint früher, das letzte Bild bleibt stehen bis der nächste Sender kommt (kein schwarzer Bildschirm), kürzere Pause vor dem Öffnen\n- Schnellerer Start der App und des Players, besonders auf TV-Sticks\n\n## FA IPTV 1.9.3\n- Dunkler / Nachtmodus: echte Lesbarkeits-Korrektur. Manche Texte und Symbole wurden im Standard-Schwarz auf dunklem Hintergrund gezeichnet; jetzt bekommt jeder Bildschirm die weiße Textfarbe des Themes mit vollem Kontrast\n- Schrift im dunklen Modus eine Stufe kräftiger, vom Sofa aus leichter lesbar\n- Palette „Rot“: hellere Fokusfarbe mit schwarzer Schrift (deutlich mehr Kontrast)\n- Kleinste Beschriftungen etwas größer, das Datum unter der Uhr nicht mehr blass\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.9.4-arm64-v8a.apk",
+     "size": 26763951,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.4/FA-IPTV-v1.9.4-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.9.4-armeabi-v7a.apk",
+     "size": 23927575,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.4/FA-IPTV-v1.9.4-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.9.4-universal.apk",
+     "size": 91133166,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.4/FA-IPTV-v1.9.4-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 3423,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.4/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.9.3",
+   "name": "FA IPTV 1.9.3",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T13:11:55Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.9.3",
+   "body": "## FA IPTV 1.9.3\n- الوضع الليلي/الغامق: إصلاح جذري لوضوح الخط. كانت بعض النصوص والأيقونات تُرسم باللون الأسود الافتراضي فوق الخلفية الغامقة، والآن كل الشاشات تأخذ لون النص الأبيض من الثيم بتباين كامل\n- الخط بالوضع الغامق أسمك بدرجة حتى يُقرأ بسهولة من بعيد على التلفاز\n- لوحة الألوان \"الأحمر\": لون التحديد أفتح مع نص أسود (تباين أعلى بكثير)\n- أصغر النصوص صارت أكبر قليلاً، والتاريخ تحت الساعة لم يعد باهتاً\n\n---\n\n## FA IPTV 1.9.3\n- Dark / night mode: real readability fix. Some text and icons were drawn in the default black on the dark background; every screen now takes the theme's white text colour with full contrast\n- Text in dark mode one weight heavier, easier to read from the sofa\n- \"Red\" palette: lighter focus colour with black text (much higher contrast)\n- Smallest labels slightly larger, the date under the clock is no longer faded\n\n---\n\n## FA IPTV 1.9.3\n- Dunkler / Nachtmodus: echte Lesbarkeits-Korrektur. Manche Texte und Symbole wurden im Standard-Schwarz auf dunklem Hintergrund gezeichnet; jetzt bekommt jeder Bildschirm die weiße Textfarbe des Themes mit vollem Kontrast\n- Schrift im dunklen Modus eine Stufe kräftiger, vom Sofa aus leichter lesbar\n- Palette „Rot“: hellere Fokusfarbe mit schwarzer Schrift (deutlich mehr Kontrast)\n- Kleinste Beschriftungen etwas größer, das Datum unter der Uhr nicht mehr blass\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.9.3-arm64-v8a.apk",
+     "size": 26765747,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.3/FA-IPTV-v1.9.3-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.9.3-armeabi-v7a.apk",
+     "size": 23929371,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.3/FA-IPTV-v1.9.3-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.9.3-universal.apk",
+     "size": 91134962,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.3/FA-IPTV-v1.9.3-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 2464,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.3/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.7.1",
+   "name": "FA IPTV for Samsung TV 1.7.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T20:26:53Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/tizen-v1.7.1",
+   "body": "- Choose what syncs: the cloud sits right after each setting's name (left of it in Arabic). Blue = shared with your other devices; press → (← in Arabic) to reach it and OK: it turns grey and struck through and that setting stays on this TV only. OK again shares it again\n\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-tizen-v1.7.1.wgt",
+     "size": 371774,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.7.1/FA-IPTV-tizen-v1.7.1.wgt"
+    },
+    {
+     "name": "tizen-ota.json",
+     "size": 613307,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.7.1/tizen-ota.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.7.0",
+   "name": "FA IPTV for Samsung TV 1.7.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T20:16:00Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/tizen-v1.7.0",
+   "body": "- Silent update in the background: every 12 hours the TV looks for a newer version, downloads it in the background and uses it the next time the app opens, without reinstalling anything (all settings and data stay). When the TV sits on the screen saver for a while the app switches to the new version by itself\n- Safe: an update that fails to start three times is set aside and the installed version opens again; a version that needs a new package (new permissions) is not taken\n- Settings → About: \"Silent updates\" on/off and \"Check now\"\n- Version 1.7.0 has to be installed once more the usual way (install-tv.ps1); from then on updates arrive by themselves\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-tizen-v1.7.0.wgt",
+     "size": 370694,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.7.0/FA-IPTV-tizen-v1.7.0.wgt"
+    },
+    {
+     "name": "tizen-ota.json",
+     "size": 609954,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.7.0/tizen-ota.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.6.0",
+   "name": "FA IPTV for Samsung TV 1.6.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T20:09:10Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/tizen-v1.6.0",
+   "body": "- Faster start: the saved lists open at once; the app no longer downloads the lists while it opens. They are renewed in the background every 12 hours (Settings → Data, refresh interval), the first check 3 minutes after the start; only a server without saved lists is loaded at the start\n- A background refresh no longer redraws the home page while it runs (no flicker)\n- Channel, film and series pictures stay still when focused: no zoom any more (corners were square for a moment, then round); a ring and the caption colour show the focus. Logos already seen appear at once instead of fading in again\n- Buttons no longer grow when focused (sharper text)\n- Version ribbon hidden while a channel, film or episode plays full screen\n- Channel player: name in the middle, same width left (logo) and right (clock), fixed line heights, so the clock stays in one place and nothing jumps when a channel has no programme\n- Channel zapping: the next channel's logo and name are shown at once instead of a black picture; when flipping through several channels quickly only the bar follows and the stream opens when you stop; live start buffer 1 s; programme loaded after the stream\n- Series / films: Back while paused leaves the player (did nothing)\n- Movies / series: the sort button sits next to the title, clear of the clock and the profile, and ▲ from the first poster row reaches it\n- Navigation like the Android app: Back on a page goes straight to Home, Back on Home asks to leave; side bar order Home, Search, Live, Movies, Series, Servers, Settings\n\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-tizen-v1.6.0.wgt",
+     "size": 367003,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.6.0/FA-IPTV-tizen-v1.6.0.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.4.0",
+   "name": "FA IPTV for Samsung TV 1.4.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T13:25:35Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/tizen-v1.4.0",
+   "body": "- Your account on all devices: the TV gets a sync code by itself and keeps servers, profiles, favourites, watch history, resume points and the settings marked ☁ the same as the Android app and other TVs with that code, automatically, end-to-end encrypted through the app's server (no GitHub needed any more)\n- Nothing is lost: item-by-item merge, retry when two devices write at once, one saved state per day for 60 days (Earlier saved states)\n- Welcome screen: QR code \"Set up from your phone\": type the Xtream / M3U subscription (or the sync code) on the phone, the TV signs in by itself (any internet connection, encrypted on the phone)\n- Welcome screen: \"I already use FA IPTV on another device\" shows a short code; enter it on the other device (Settings → Sync → Link a new device) and everything comes over\n- Settings: ☁ before every setting that is shared with your other devices, ▢ before those of this TV only\n- Settings → Sync: show the sync code (with QR), link a new device, join another code (both are merged), cloud sync on/off; GitHub stays as an advanced option\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-tizen-v1.4.0.wgt",
+     "size": 364809,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.4.0/FA-IPTV-tizen-v1.4.0.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.3.2",
+   "name": "FA IPTV for Samsung TV 1.3.2",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T13:17:06Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/tizen-v1.3.2",
+   "body": "- Faster channel zapping: live channels start after 2 s of picture instead of 4 (1 s with the small buffer, 5 s with the large one; films unchanged), and the pause before a new channel opens is 250 ms instead of 400 ms (also changed once for everyone still on the old default)\n- Faster start: all scripts are packed into one file in the .wgt (one read and parse instead of ~35), and the start screen no longer waits a fixed time; about a third quicker to the home page in tests\n\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-tizen-v1.3.2.wgt",
+     "size": 345239,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.3.2/FA-IPTV-tizen-v1.3.2.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.3.1",
+   "name": "FA IPTV for Samsung TV 1.3.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T13:07:27Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/tizen-v1.3.1",
+   "body": "- Dark / night mode readability: secondary text (channel numbers, programme now, hints, times, counts, statistics) was faded with opacity on top of an already softer colour; it now uses its own full-strength colour (WCAG AAA, at least 7:1 on every background of every palette) and takes the focus colour inside a focused row\n- Text in dark mode a little heavier, sharper font smoothing; light font thickness is regular in dark mode\n- Placeholder text in input fields in the palette's secondary colour (was dark grey on dark)\n- Smallest text sizes raised (18 → 21 px, 20 → 22 px)\n- \"Red\" palette: focus colour lighter with black text (contrast 7.6:1)\n- Test: every palette must reach the contrast targets\n\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-tizen-v1.3.1.wgt",
+     "size": 366461,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.3.1/FA-IPTV-tizen-v1.3.1.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.3.0",
+   "name": "FA IPTV for Samsung TV 1.3.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T01:21:57Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/tizen-v1.3.0",
+   "body": "- Sync with the Android app through your private GitHub repository: servers, profiles, favourites lists, order / names / hidden, history, resume points, locks and the shared settings. Same file, same encryption (AES-256-GCM, PBKDF2) and same merge as the phone, so both see the same data (Settings → Sync between devices)\n- Restore from the cloud on the welcome screen or in the settings: the restore key of the phone, or repository + token + pass phrase\n- Earlier saved states: go back to the servers, profiles, lists and settings of a day (every upload is a commit)\n- Font thickness and font width (Settings → General)\n- Background refresh indicator: on / off, corner, size, colour, opacity (Settings → Data)\n\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-tizen-v1.3.0.wgt",
+     "size": 366071,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.3.0/FA-IPTV-tizen-v1.3.0.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.2.0",
+   "name": "FA IPTV for Samsung TV 1.2.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T01:12:27Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/tizen-v1.2.0",
+   "body": "- Subtitles from the internet (OpenSubtitles.com, your free API key): search for the film or episode, preferred languages first, shown over the video\n- Subtitle size, distance from the bottom and dark background (Settings → More player options)\n- Channels that do not answer: checked once a day while the app sits on a menu (stops when you start watching), struck through and skipped while zapping, or replaced by another version; check now / clear in Settings → Data\n- Another source of the same channel (FHD / HD / SD / backup) when a live channel fails three times\n- Statistics screen (Settings → About): watch time per server, profile and channel, logins, list sizes, success rate and start time per server\n- Home row \"for this time of day\": what this profile usually watches around now\n\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-tizen-v1.2.0.wgt",
+     "size": 350082,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.2.0/FA-IPTV-tizen-v1.2.0.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.1.0",
+   "name": "FA IPTV for Samsung TV 1.1.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T01:01:32Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/tizen-v1.1.0",
+   "body": "- Programme guide as a grid (channels × time) like the Android app: groups, earlier / now / later, ◀▶ through programmes, ▲▼ through channels, ⏪⏩ two hours; Guide or green key on the live page\n- Programme actions: watch, catch-up, remind N minutes before, open the channel at the start; reminders list in Settings → Data\n- Screen saver after N idle minutes: clock, date + Hijri date, weather, prayer times (mosque page on mawaqit.net or calculated) with the next prayer\n- Theme \"by sun\" (light by day, dark after sunset) and the place for it (from the time zone or lat, lon)\n- Info bar options: size, top or bottom, technical chips, stream speed, clock with seconds, date format, progress line for films\n\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-tizen-v1.1.0.wgt",
+     "size": 337959,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.1.0/FA-IPTV-tizen-v1.1.0.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.0.1",
+   "name": "FA IPTV for Samsung TV 1.0.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T00:28:39Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/tizen-v1.0.1",
+   "body": "- Fixed: black screen at start on Tizen 3.0 TVs (2017 models); the error log stopped the start-up there\n- Install script: sends the install permission (device profile) first and opens the app with the command Tizen 3.0 understands\n\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-tizen-v1.0.1.wgt",
+     "size": 324155,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.0.1/FA-IPTV-tizen-v1.0.1.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.9.2",
+   "name": "FA IPTV 1.9.2",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T17:55:03Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.9.2",
+   "body": "## FA IPTV 1.9.2\n- تفاصيل الأخطاء تُرسل للمطوّر (بعد حذف كلمات المرور والعناوين) لإصلاح المشاكل أسرع — فقط عند تشغيل الإحصاءات المجهولة\n\n---\n\n## FA IPTV 1.9.2\n- Error details are sent to the developer (with passwords and addresses removed) so problems can be fixed faster — only when anonymous statistics are on\n\n---\n\n## FA IPTV 1.9.2\n- Fehlerdetails gehen an den Entwickler (ohne Passwörter und Adressen), damit Probleme schneller behoben werden – nur bei eingeschalteter anonymer Statistik\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.9.2-arm64-v8a.apk",
+     "size": 26764583,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.2/FA-IPTV-v1.9.2-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.9.2-armeabi-v7a.apk",
+     "size": 23928207,
+     "download_count": 4,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.2/FA-IPTV-v1.9.2-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.9.2-universal.apk",
+     "size": 91133798,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.2/FA-IPTV-v1.9.2-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1393,
+     "download_count": 8,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.2/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.9.1",
+   "name": "FA IPTV 1.9.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T17:49:16Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.9.1",
+   "body": "## FA IPTV 1.9.1\n- الوضع الغامق / الليلي: كل النوافذ بخلفية غامقة واضحة ونص واضح (كانت فاتحة والنص أبيض وصعب القراءة)\n- اسم الزر تحت زر QR لم يعد مقطوعاً\n\n---\n\n## FA IPTV 1.9.1\n- Dark / night mode: all dialogs have a solid dark background and readable text (were pale with white text)\n- The label under the QR button is no longer cut off\n\n---\n\n## FA IPTV 1.9.1\n- Dunkel-/Nachtmodus: alle Fenster mit kräftigem dunklem Hintergrund und gut lesbarer Schrift (waren hell mit weißer Schrift)\n- Name unter dem QR-Knopf wird nicht mehr abgeschnitten\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.9.1-arm64-v8a.apk",
+     "size": 26761615,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.1/FA-IPTV-v1.9.1-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.9.1-armeabi-v7a.apk",
+     "size": 23925239,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.1/FA-IPTV-v1.9.1-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.9.1-universal.apk",
+     "size": 91130826,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.1/FA-IPTV-v1.9.1-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1448,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.1/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.9.0",
+   "name": "FA IPTV 1.9.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T11:47:41Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.9.0",
+   "body": "## FA IPTV 1.9.0\n- إحصاءات استخدام مجهولة (يمكن إيقافها من الإعدادات ← حول)\n- رسائل من المطوّر وتحديث إجباري عند الحاجة\n\n---\n\n## FA IPTV 1.9.0\n- Anonymous usage statistics (can be switched off in Settings → About)\n- Messages from the developer and forced update when needed\n\n---\n\n## FA IPTV 1.9.0\n- Anonyme Nutzungsstatistik (abschaltbar unter Einstellungen → Über)\n- Nachrichten vom Entwickler und Pflicht-Update bei Bedarf\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.9.0-arm64-v8a.apk",
+     "size": 26763359,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.0/FA-IPTV-v1.9.0-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.9.0-armeabi-v7a.apk",
+     "size": 23926983,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.0/FA-IPTV-v1.9.0-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.9.0-universal.apk",
+     "size": 91132570,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.0/FA-IPTV-v1.9.0-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1313,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.9.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.0.0",
+   "name": "FA IPTV for Samsung TV 1.0.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T23:26:19Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/tizen-v1.0.0",
+   "body": "- First version for Samsung Smart TVs (Tizen 3.0 and later), rebuilt as a native Tizen web app with Samsung AVPlay\n- Xtream Codes and M3U accounts (get.php links become Xtream), several accounts, User-Agent per account\n- Live TV in three columns with live preview that turns into full screen without reloading; info bar, zapping, numbers, see-through channel list, last channel, auto reconnect\n- EPG from Xtream and XMLTV (.gz too), catch-up (Xtream and the known M3U types)\n- Movies and series: resume, next episode countdown, skip intro, audio / subtitle language per series, speed, aspect\n- Several favourites lists, move / rename / hide / lock, profiles with PIN, kids profile, parental PIN, adult groups locked\n- Arabic-aware search, language filter, ar / en / de with RTL, dark / light with 8 colour styles, 3 text sizes\n- Splash with real progress, version ribbon, redacted error log, optional anonymous statistics and messages from the dashboard\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-tizen-v1.0.0.wgt",
+     "size": 324067,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/tizen-v1.0.0/FA-IPTV-tizen-v1.0.0.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.8.1",
+   "name": "FA IPTV 1.8.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-29T22:35:10Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.8.1",
+   "body": "## FA IPTV 1.8.1\n- نافذة الكتابة بالـ QR تظهر كاملة على كل الشاشات\n- نافذة التحديث: الملاحظات الطويلة تتمرر والأزرار ظاهرة دائماً\n- مشغل الأفلام والمسلسلات أصغر، وقائمة «المزيد» قائمة جانبية شفافة\n- الإصدارات تُنشر تلقائياً\n\n---\n\n## FA IPTV 1.8.1\n- QR text input window fits every screen\n- Update window: long notes scroll, buttons always visible\n- Smaller movie/series player, \"more\" as a see-through side list\n- Releases are published automatically\n\n---\n\n## FA IPTV 1.8.1\n- QR-Texteingabe passt auf jeden Bildschirm\n- Update-Fenster: lange Hinweise scrollen, Tasten immer sichtbar\n- Kleinerer Film-/Serien-Player, „Mehr“ als durchsichtige Seitenliste\n- Versionen werden automatisch veröffentlicht\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.8.1-arm64-v8a.apk",
+     "size": 26756787,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.8.1/FA-IPTV-v1.8.1-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.8.1-armeabi-v7a.apk",
+     "size": 23920411,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.8.1/FA-IPTV-v1.8.1-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.8.1-universal.apk",
+     "size": 91125998,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.8.1/FA-IPTV-v1.8.1-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1680,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.8.1/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.8.0",
+   "name": "FA IPTV v1.8.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-29T20:35:21Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.8.0",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.8.0-arm64-v8a.apk",
+     "size": 26755239,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.8.0/FA-IPTV-v1.8.0-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.8.0-armeabi-v7a.apk",
+     "size": 23918863,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.8.0/FA-IPTV-v1.8.0-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.8.0-universal.apk",
+     "size": 91124450,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.8.0/FA-IPTV-v1.8.0-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 2883,
+     "download_count": 8,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.8.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.7.0",
+   "name": "FA IPTV v1.7.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-29T18:09:35Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.7.0",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.7.0-arm64-v8a.apk",
+     "size": 26681199,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.7.0/FA-IPTV-v1.7.0-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.7.0-armeabi-v7a.apk",
+     "size": 23844823,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.7.0/FA-IPTV-v1.7.0-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.7.0-universal.apk",
+     "size": 91050410,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.7.0/FA-IPTV-v1.7.0-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1753,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.7.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.6.2",
+   "name": "FA IPTV v1.6.2",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-29T02:27:05Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.6.2",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.6.2-arm64-v8a.apk",
+     "size": 26668619,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.2/FA-IPTV-v1.6.2-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.6.2-armeabi-v7a.apk",
+     "size": 23832243,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.2/FA-IPTV-v1.6.2-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.6.2-universal.apk",
+     "size": 91037830,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.2/FA-IPTV-v1.6.2-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1803,
+     "download_count": 9,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.2/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.6.1",
+   "name": "FA IPTV v1.6.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-28T23:37:39Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.6.1",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.6.1-arm64-v8a.apk",
+     "size": 26665223,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.1/FA-IPTV-v1.6.1-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.6.1-armeabi-v7a.apk",
+     "size": 23828847,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.1/FA-IPTV-v1.6.1-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.6.1-universal.apk",
+     "size": 91034434,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.1/FA-IPTV-v1.6.1-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 2018,
+     "download_count": 5,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.1/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.6.0",
+   "name": "FA IPTV v1.6.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-28T22:23:31Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.6.0",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.6.0-arm64-v8a.apk",
+     "size": 26664199,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.0/FA-IPTV-v1.6.0-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.6.0-armeabi-v7a.apk",
+     "size": 23827823,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.0/FA-IPTV-v1.6.0-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.6.0-universal.apk",
+     "size": 91033410,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.0/FA-IPTV-v1.6.0-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1911,
+     "download_count": 8,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.6.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.5.0",
+   "name": "FA IPTV v1.5.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-28T18:41:13Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.5.0",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.5.0-arm64-v8a.apk",
+     "size": 26629871,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.5.0/FA-IPTV-v1.5.0-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.5.0-armeabi-v7a.apk",
+     "size": 23793495,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.5.0/FA-IPTV-v1.5.0-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.5.0-universal.apk",
+     "size": 90999082,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.5.0/FA-IPTV-v1.5.0-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 2321,
+     "download_count": 11,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.5.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.4.0",
+   "name": "FA IPTV v1.4.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-28T12:28:47Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.4.0",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.4.0-arm64-v8a.apk",
+     "size": 26576075,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.4.0/FA-IPTV-v1.4.0-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.4.0-armeabi-v7a.apk",
+     "size": 23739699,
+     "download_count": 4,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.4.0/FA-IPTV-v1.4.0-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.4.0-universal.apk",
+     "size": 90945290,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.4.0/FA-IPTV-v1.4.0-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1906,
+     "download_count": 7,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.4.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.3.0",
+   "name": "FA IPTV 1.3.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-28T05:14:33Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.3.0",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.3.0-arm64-v8a.apk",
+     "size": 26559847,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.3.0/FA-IPTV-v1.3.0-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.3.0-armeabi-v7a.apk",
+     "size": 23723471,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.3.0/FA-IPTV-v1.3.0-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.3.0-universal.apk",
+     "size": 90929058,
+     "download_count": 4,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.3.0/FA-IPTV-v1.3.0-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 2534,
+     "download_count": 208,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.3.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.2.2",
+   "name": "v1.2.2",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-28T04:28:01Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.2.2",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.2.2-arm64-v8a.apk",
+     "size": 26527715,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.2/FA-IPTV-v1.2.2-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.2.2-armeabi-v7a.apk",
+     "size": 23691339,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.2/FA-IPTV-v1.2.2-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.2.2-universal.apk",
+     "size": 90896930,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.2/FA-IPTV-v1.2.2-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1227,
+     "download_count": 5,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.2/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.2.1",
+   "name": "v1.2.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-28T04:10:22Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.2.1",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.2.1-arm64-v8a.apk",
+     "size": 26523531,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.1/FA-IPTV-v1.2.1-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.2.1-armeabi-v7a.apk",
+     "size": 23687155,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.1/FA-IPTV-v1.2.1-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.2.1-universal.apk",
+     "size": 90892742,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.1/FA-IPTV-v1.2.1-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1063,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.1/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.2.0",
+   "name": "v1.2.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-28T03:27:53Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.2.0",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.2.0-arm64-v8a.apk",
+     "size": 26525531,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.0/FA-IPTV-v1.2.0-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.2.0-armeabi-v7a.apk",
+     "size": 23689155,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.0/FA-IPTV-v1.2.0-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.2.0-universal.apk",
+     "size": 90894746,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.0/FA-IPTV-v1.2.0-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 3149,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.2.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "V1.1.0",
+   "name": "v1.1.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-28T01:04:07Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/V1.1.0",
+   "body": "",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.1.0-arm64-v8a.apk",
+     "size": 23826419,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/V1.1.0/FA-IPTV-v1.1.0-arm64-v8a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.1.0-armeabi-v7a.apk",
+     "size": 23660639,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/V1.1.0/FA-IPTV-v1.1.0-armeabi-v7a.apk"
+    },
+    {
+     "name": "FA-IPTV-v1.1.0-universal.apk",
+     "size": 86756834,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/V1.1.0/FA-IPTV-v1.1.0-universal.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 3488,
+     "download_count": 4,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/V1.1.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.0.0",
+   "name": "v1.0.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-27T20:48:05Z",
+   "html_url": "https://github.com/Moh-F/FA-IPTV/releases/tag/v1.0.0",
+   "body": "- First release of FA IPTV\r\n",
+   "assets": [
+    {
+     "name": "FA-IPTV-v1.0.0.apk",
+     "size": 3548157,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.0.0/FA-IPTV-v1.0.0.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 448,
+     "download_count": 6,
+     "browser_download_url": "https://github.com/Moh-F/FA-IPTV/releases/download/v1.0.0/latest.json"
+    }
+   ]
+  }
+ ],
+ "Moh-F/Mawaqit-Home": [
+  {
+   "tag_name": "tizen-v1.7.1",
+   "name": "Mawaqit Home for Samsung TV 1.7.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-08T00:43:38Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Home/releases/tag/tizen-v1.7.1",
+   "body": "- Fix: Quran (scheduled and \"listen now\") stayed on \"loading\" with no sound on the TV. 1.7.0 played files from memory (blob: URLs), which the TV's media player does not play (it stays silent without an error). Files are played from their address again; the next ayah still waits preloaded in the second player, and the adhan is still loaded into the player 20 s ahead.\n- إصلاح: القرآن (المجدول و«استمع الآن») كان يبقى على «جاري التحميل» بلا صوت على التلفاز، لأن مشغّل التلفاز لا يشغّل الملفات من الذاكرة. رجعنا للتشغيل من الرابط، مع بقاء الآية التالية جاهزة في المشغّل الثاني وتجهيز الأذان قبل 20 ث.\n\n",
+   "assets": [
+    {
+     "name": "MawaqitHome-tizen-v1.7.1.wgt",
+     "size": 2275240,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Home/releases/download/tizen-v1.7.1/MawaqitHome-tizen-v1.7.1.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.7.0",
+   "name": "Mawaqit Home for Samsung TV 1.7.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-08T00:22:04Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Home/releases/tag/tizen-v1.7.0",
+   "body": "- The adhan starts on its exact second: the chosen sound is downloaded into memory in the 15 minutes before the prayer, loaded into the player 20 s ahead, and played at the second itself (before the screen work). Sounds from the library used to stream from GitHub and could take more than 6 s to start, after which the built-in Makkah adhan was played instead of the chosen one (Islam Sobhi). The test adhan works the same way.\n- Quran without gaps between ayahs: two players take turns; the next ayah is downloaded and waits ready in the other player, and starts the moment the current one ends. \"Join ayahs\" (default 200 ms) cuts the silence at the end of each ayah file. Files are played from memory, so a slow server (Al-Ajami) no longer makes the sound stop and come back mid-surah. If a reciter's files do not load at all, the reading continues with Alafasy instead of stopping.\n- Board: the word \"بعد\" is now on the right of the time left (RTL).\n- New launcher icon to Samsung's Smart Hub spec: 512x423, full-bleed, no transparency (the old square 512x512 icon was stretched wide).\n- Clearer settings: plain wording for the adhan, iqama, screen and night-dimming options, with a line under each one explaining it; the per-prayer adhan sounds moved into \"Different sound for one prayer\".\n- الأذان يبدأ في ثانيته بالضبط: الصوت المختار يُحمَّل للذاكرة قبل الصلاة بربع ساعة ويُجهَّز في المشغّل قبل 20 ث. كان الصوت يُبث من GitHub وقد يتأخر أكثر من 6 ث فيُشغَّل أذان مكة المدمج بدل الصوت المختار (إسلام صبحي).\n- القرآن بلا فواصل بين الآيات: مشغّلان يتناوبان، والآية التالية محمَّلة وجاهزة، وخيار «وصل الآيات» يحذف السكوت آخر كل آية. التشغيل من الذاكرة يمنع التقطّع مع العجمي، وإذا تعذّر صوت القارئ تكمل القراءة بصوت العفاسي.\n- كلمة «بعد» صارت يمين العدّاد، وأيقونة جديدة بمقاس سامسونغ 512×423، ونصوص إعدادات أوضح.\n\n",
+   "assets": [
+    {
+     "name": "MawaqitHome-tizen-v1.7.0.wgt",
+     "size": 2275069,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Home/releases/download/tizen-v1.7.0/MawaqitHome-tizen-v1.7.0.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "latest",
+   "name": "Mawaqit Home v2.1.82",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-08T00:22:52Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Home/releases/tag/latest",
+   "body": "versionCode=182\nversionName=2.1.82\ncommit=920636ad9151e876e7d7913676f13bf1a170475d",
+   "assets": [
+    {
+     "name": "MawaqitHome.apk",
+     "size": 3925095,
+     "download_count": 4,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Home/releases/download/latest/MawaqitHome.apk"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.6.0",
+   "name": "Mawaqit Home for Samsung TV 1.6.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-06T21:25:27Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Home/releases/tag/tizen-v1.6.0",
+   "body": "- Phone remote and settings sync: the TV joins the same private GitHub repository as the Android app (`sync/settings.json`, `sync/cmds.json`). The web panel (moh-f.github.io/Mawaqit-Home/remote) can test an adhan, play a surah, stop, show a message, wake the screen and change a setting on the TV; commands arrive within about a minute.\n- Pairing without typing on the remote: Settings > \"Phone remote and sync\" shows a QR code; the phone sends the repository and token encrypted (AES-256-GCM, key only in the QR code) through the dashboard relay.\n- Only keys both apps read the same way are shared; TV-only things (sizes, positions, TV volume, Back key, favourite apps) never leave the TV. A \"receive only\" switch and a device name for targeted commands.\n- التحكم من الجوال ومزامنة الإعدادات: التلفاز ينضم لنفس المستودع الخاص الذي يستعمله تطبيق Android. من صفحة التحكم: تجربة أذان، تشغيل سورة، إيقاف، رسالة على الشاشة، إيقاظ الشاشة، وتغيير أي إعداد، ويصل الأمر خلال دقيقة تقريباً.\n- الربط بدون كتابة بالريموت: الإعدادات > «التحكم من الجوال والمزامنة» يعرض رمز QR، والجوال يرسل المستودع والمفتاح مشفّرين.\n- تُزامَن فقط الإعدادات التي يفهمها التطبيقان بنفس المعنى؛ إعدادات التلفاز نفسه (الأحجام والمواقع والصوت وزر الرجوع) لا تخرج منه. خيار «يستقبل فقط» واسم للتلفاز لتوجيه الأوامر له.\n\n",
+   "assets": [
+    {
+     "name": "MawaqitHome-tizen-v1.6.0.wgt",
+     "size": 2315990,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Home/releases/download/tizen-v1.6.0/MawaqitHome-tizen-v1.6.0.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.5.0",
+   "name": "Mawaqit Home for Samsung TV 1.5.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-06T21:21:40Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Home/releases/tag/tizen-v1.5.0",
+   "body": "- Colours that follow the prayer time: Fajr (rose dawn), Dhuhr (sunny), Maghrib (orange sunset), night (silver moonlight). The accent of names, cards and countdown changes with the sky. Settings > Look & fonts > Board colours: automatic, one fixed theme, or classic gold.\n- Countdown ring next to the next prayer: a circle that shrinks until the adhan, with hours / minutes / seconds left in the middle (can be switched back to the bar).\n- Nicer Arabic fonts: El Messiri for names and text, Cairo for the clock and times (also Reem Kufi, Amiri, or the original Tajawal), chosen separately.\n- Smooth transitions: menus, adhan, iqama, Quran, the app strip and messages fade in and out (can be turned off).\n- Ramadan mode (automatic from the Maghrib before the 1st of Ramadan until the last Maghrib): Imsak above the Fajr card, Iftar above the Maghrib card, a countdown to Iftar or Imsak in the ticker, and \"time for iftar\" on the Maghrib adhan. Imsak minutes from the mosque, or 10 min before Fajr (adjustable). \"Always on\" previews it.\n- ألوان تتبع وقت الصلاة: فجر وردي، ظهر مشمس، مغرب برتقالي، ليل فضي. الإعدادات ← المظهر والخطوط ← ألوان اللوحة: تلقائي، أو ثيم ثابت، أو الذهبي الكلاسيكي.\n- حلقة عدّ تنازلي بجانب الصلاة القادمة تتناقص حتى الأذان، وفي وسطها الوقت المتبقي (ويمكن الرجوع للشريط).\n- خطوط عربية أجمل: المسيري للأسماء والنصوص، والقاهرة للساعة والأوقات (ومعها ريم كوفي وأميري وتجوّل الأصلي)، كل واحد يُختار لحاله.\n- انتقالات ناعمة: القوائم والأذان والإقامة والقرآن وشريط التطبيقات والرسائل تظهر وتختفي بتدرّج (ويمكن إيقافها).\n- وضع رمضان (تلقائي من مغرب آخر يوم في شعبان حتى مغرب آخر يوم في رمضان): الإمساك فوق بطاقة الفجر، الإفطار فوق بطاقة المغرب، عدّ للإفطار أو للإمساك في الشريط، و«حان وقت الإفطار» مع أذان المغرب. دقائق الإمساك من المسجد أو 10 د قبل الفجر (قابلة للتعديل). «ظاهر دائماً» للمعاينة.\n\n",
+   "assets": [
+    {
+     "name": "MawaqitHome-tizen-v1.5.0.wgt",
+     "size": 2290959,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Home/releases/download/tizen-v1.5.0/MawaqitHome-tizen-v1.5.0.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.4.0",
+   "name": "Mawaqit Home for Samsung TV 1.4.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-06T21:17:03Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Home/releases/tag/tizen-v1.4.0",
+   "body": "- Fixed-width digits everywhere a number ticks (board clock and seconds, next-prayer countdown, countdown card, pre-adhan badge, iqama, player): nothing shifts any more.\n- Quran / adhkar player: 00:00 at the start of the bar, the length of the whole reading at its end (≈ until every ayah length is known), and the time reached above the moving marker.\n- Board: sunrise to the right of the clock and Jumuah to its left, a little lower (setting «الشروق والجمعة بجانب الساعة»; off = the old places).\n- Optional photo background on the board that changes every N minutes: Wikimedia Commons featured landscapes or mosques, Bing picture of the day, or your own links; adjustable darkening; credit shown small.\n- أرقام بعرض ثابت في كل مكان تتحرك فيه الثواني، فلا يهتز شيء.\n- مشغّل القرآن والأذكار: 00:00 ببداية الشريط، والمدة الكاملة بنهايته، والوقت الحالي فوق المؤشر المتحرك.\n- لوحة الأوقات: الشروق يمين الساعة والجمعة يسارها، تحتها بقليل (خيار في الإعدادات).\n- خلفية صور اختيارية تتبدّل كل مدة: طبيعة أو مساجد من Wikimedia، صورة Bing اليومية، أو روابطك، مع تعتيم قابل للضبط.\n\n",
+   "assets": [
+    {
+     "name": "MawaqitHome-tizen-v1.4.0.wgt",
+     "size": 2084834,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Home/releases/download/tizen-v1.4.0/MawaqitHome-tizen-v1.4.0.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.3.1",
+   "name": "Mawaqit Home for Samsung TV 1.3.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-06T21:11:29Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Home/releases/tag/tizen-v1.3.1",
+   "body": "- The adhan never waits for the network: when the TV is offline (or the chosen sound has not started after 6 s) it plays the built-in adhan / du'a shipped inside the app. Fajr gets the built-in fajr adhan.\n- The network recovers by itself after the TV wakes from standby (checked every 10 s, the \"online\" event is not always delivered); the \"no internet\" notice is not shown over the adhan.\n- الأذان لا ينتظر الإنترنت أبداً: إذا كان التلفاز بدون اتصال (أو لم يبدأ الصوت المختار خلال 6 ث) يُشغَّل الأذان/الدعاء المدمج داخل التطبيق، وللفجر أذان الفجر المدمج.\n- الاتصال يعود تلقائياً بعد استيقاظ التلفاز (فحص كل 10 ث)، ولا تظهر رسالة «لا يوجد اتصال» فوق الأذان.\n\n",
+   "assets": [
+    {
+     "name": "MawaqitHome-tizen-v1.3.1.wgt",
+     "size": 2080924,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Home/releases/download/tizen-v1.3.1/MawaqitHome-tizen-v1.3.1.wgt"
+    }
+   ]
+  },
+  {
+   "tag_name": "tizen-v1.3.0",
+   "name": "Mawaqit Home for Samsung TV 1.3.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-06T18:04:58Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Home/releases/tag/tizen-v1.3.0",
+   "body": "- Settings redesigned: grouped sections, icons, a one-line summary under each entry, on/off switches, a breadcrumb, key hints, a scroll bar.\n- Scheduled Quran at a fixed hour: the time can now be set and saved (new time picker: left/right or type 2130 for 21:30). Unsaved edits are dropped by \"back without saving\".\n- Reciter Ahmed al-Ajamy plays again (correct everyayah folder; a reading that stays silent for 12 s moves on to the next source).\n- New \"TV & remote\" section: Back keeps the app on screen (it stays the TV's last app); TV volume and mute; optional minimum TV volume for the adhan, restored afterwards. Volume and mute keys always reach the TV, also inside menus.\n- إعادة تصميم الإعدادات: أقسام واضحة وأيقونات وسطر ملخّص تحت كل خيار ومفاتيح تشغيل/إيقاف ومسار القائمة وتلميحات الأزرار.\n- القراءة المجدولة بساعة محددة: أصبح ضبط الوقت وحفظه يعمل (منتقي وقت جديد: يمين/يسار أو اكتب 2130 لـ 21:30).\n- القارئ أحمد العجمي يعمل من جديد.\n- قسم جديد «التلفاز والريموت»: زر الرجوع لا يغلق التطبيق فيبقى «آخر تطبيق»، صوت التلفاز والكتم، وحد أدنى لصوت التلفاز وقت الأذان يعود بعده كما كان. أزرار الصوت تعمل دائماً حتى داخل القوائم.\n\n",
+   "assets": [
+    {
+     "name": "MawaqitHome-tizen-v1.3.0.wgt",
+     "size": 2080011,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Home/releases/download/tizen-v1.3.0/MawaqitHome-tizen-v1.3.0.wgt"
+    }
+   ]
+  }
+ ],
+ "Moh-F/Device-Agent": [
+  {
+   "tag_name": "v0.8.0",
+   "name": "Device Agent 0.8.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-05T20:48:07Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.8.0",
+   "body": "الإصدار 0.8.0: مساعدة عن بعد عبر الإنترنت لأي جهاز في أي مكان: زر «طلب مساعدة عن بعد» يعرض رمزاً من 9 أرقام، ومن يساعدك يدخله في صفحة المساعدة، والجهاز يسألك قبل السماح (مرة واحدة أو دائماً لهذا الشخص).\n\n---\n\nVersion 0.8.0: remote help over the internet for any device anywhere: \"Get remote help\" shows a 9-digit code, your helper enters it on the help page, and the device asks you before letting them in (this time or always for this person).\n\n---\n\nVersion 0.8.0: Fernhilfe über das Internet für jedes Gerät überall: „Fernhilfe anfordern“ zeigt einen 9-stelligen Code, die helfende Person gibt ihn auf der Hilfeseite ein, und das Gerät fragt vorher (dieses Mal oder immer für diese Person).\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.8.0.apk",
+     "size": 1789564,
+     "download_count": 4,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.8.0/Device-Agent-v0.8.0.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1210,
+     "download_count": 7,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.8.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.7.0",
+   "name": "Device Agent 0.7.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-05T16:35:17Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.7.0",
+   "body": "الإصدار 0.7.0: رسالة تظهر على شاشة الجهاز، أزرار مساعدة سريعة (الرئيسية، يوتيوب، إعادة تشغيل الوكيل)، سجل بمن دخل لوحة التحكم، ومراقب يعيد تشغيل الخادم وحده عند التوقف.\n\n---\n\nVersion 0.7.0: message on the device screen, quick help buttons (Home, YouTube, restart agent), log of who used the control page, watchdog restarts the server when it stops.\n\n---\n\nVersion 0.7.0: Nachricht auf dem Gerätebildschirm, Schnellhilfe-Tasten (Start, YouTube, Agent neu starten), Protokoll der Zugriffe auf die Steuerseite, Wächter startet den Server bei Ausfall neu.\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.7.0.apk",
+     "size": 1773056,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.7.0/Device-Agent-v0.7.0.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1037,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.7.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.6.3",
+   "name": "Device Agent 0.6.3",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-05T13:38:20Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.6.3",
+   "body": "الإصدار 0.6.3: على Android 14 وأحدث يطلب البث الشاشة كاملة تلقائيًا، لا تطبيقًا واحدًا فقط.\n\n---\n\nVersion 0.6.3: on Android 14 and newer the live view asks for the entire screen automatically, not a single app.\n\n---\n\nVersion 0.6.3: Ab Android 14 wird automatisch der ganze Bildschirm geteilt, nicht nur eine App.\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.6.3.apk",
+     "size": 1772484,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.6.3/Device-Agent-v0.6.3.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 725,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.6.3/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.6.2",
+   "name": "Device Agent 0.6.2",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-05T13:14:02Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.6.2",
+   "body": "الإصدار 0.6.2: إصلاح تداخل زر الإعدادات مع العنوان على الجوال، والمحتوى لا يدخل تحت شريط الحالة.\n\n---\n\nVersion 0.6.2: the settings button no longer covers the title on phones; content stays clear of the status bar.\n\n---\n\nVersion 0.6.2: Einstellungs-Schaltfläche überdeckt den Titel auf dem Handy nicht mehr; Inhalt nicht mehr unter der Statusleiste.\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.6.2.apk",
+     "size": 1772484,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.6.2/Device-Agent-v0.6.2.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 777,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.6.2/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.6.1",
+   "name": "Device Agent 0.6.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-05T10:18:47Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.6.1",
+   "body": "الإصدار 0.6.1: يمكن فتح رابط صفحة التحكم بالضغط عليه أو نسخه، إضافة إلى الرمز.\n\n---\n\nVersion 0.6.1: tap the control page link to open it, or copy it, besides the QR code.\n\n---\n\nVersion 0.6.1: Link zur Steuerseite antippen zum Öffnen oder kopieren, zusätzlich zum QR-Code.\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.6.1.apk",
+     "size": 1756100,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.6.1/Device-Agent-v0.6.1.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 683,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.6.1/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.6.0",
+   "name": "Device Agent 0.6.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-04T11:38:24Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.6.0",
+   "body": "الإصدار 0.6.0: تحكم أسرع بكثير (الأزرار تُحقن مباشرة دون تأخير، أيضاً عبر الجهاز الوسيط للفايرستيك)، والتحكم بشاشة سامسونغ (Tizen) والأجهزة الموصولة بها من تبويب جديد.\n\n---\n\nVersion 0.6.0: much faster remote control (keys are injected directly, also through the Fire TV relay), and Samsung TV (Tizen) control, including devices on its HDMI inputs, in a new tab.\n\n---\n\nVersion 0.6.0: deutlich schnellere Steuerung (Tasten werden direkt eingespeist, auch über das Fire-TV-Relais) und Samsung-TV-Steuerung (Tizen), auch der Geräte an seinen HDMI-Eingängen, im neuen Tab.\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.6.0.apk",
+     "size": 1756104,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.6.0/Device-Agent-v0.6.0.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 1049,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.6.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.5.0",
+   "name": "Device Agent 0.5.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-04T11:34:18Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.5.0",
+   "body": "الإصدار 0.5.0: بث مباشر أسرع بتأخير أقل، بوابة Tailscale للفايرستيك عبر جهاز آخر، وإصلاح تعلّق الريموت في خانات النص بالإعدادات.\n\n---\n\nVersion 0.5.0: faster live view with less delay, Tailscale gateway for the Fire TV through another device, the remote no longer gets stuck in text fields.\n\n---\n\nVersion 0.5.0: schnellere Live-Ansicht mit weniger Verzögerung, Tailscale-Gateway für den Fire TV über ein anderes Gerät, Fernbedienung bleibt nicht mehr in Textfeldern hängen.\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.5.0.apk",
+     "size": 1737208,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.5.0/Device-Agent-v0.5.0.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 922,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.5.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.4.0",
+   "name": "Device Agent 0.4.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-01T11:36:22Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.4.0",
+   "body": "الإصدار 0.4.0: زر إعدادات على الشاشة للمس، قائمة إعدادات مقسّمة لأقسام، وإعداد تلقائي لمرة واحدة يجعل البث والتحكم يعملان دون \"البدء الآن\".\n\n---\n\nVersion 0.4.0: on-screen settings button for touch, settings menu in sections, one-time automatic setup: live view and control without \"Start now\".\n\n---\n\nVersion 0.4.0: Einstellungs-Schaltfläche zum Antippen, Einstellungen in Bereichen, einmalige Auto-Einrichtung: Live-Bild und Steuerung ohne \"Jetzt starten\".\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.4.0.apk",
+     "size": 1736388,
+     "download_count": 5,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.4.0/Device-Agent-v0.4.0.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 923,
+     "download_count": 10,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.4.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.3.3",
+   "name": "Device Agent 0.3.3",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T22:16:28Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.3.3",
+   "body": "الإصدار 0.3.3: مهلة أطول للجهاز الوسيط، ويختفي الخطأ القديم حين ينجح الأمر التالي.\n\n---\n\nVersion 0.3.3: longer wait for the relay; an old error disappears once the next input works.\n\n---\n\nVersion 0.3.3: längere Wartezeit für das Relais; alte Fehler verschwinden, sobald die nächste Eingabe klappt.\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.3.3.apk",
+     "size": 1736260,
+     "download_count": 4,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.3.3/Device-Agent-v0.3.3.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 714,
+     "download_count": 10,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.3.3/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.3.2",
+   "name": "Device Agent 0.3.2",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T21:48:37Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.3.2",
+   "body": "الإصدار 0.3.2: يعيد الوكيل تشغيل نفسه بعد كل تحديث، فيبقى الجهاز الوسيط متاحًا.\n\n---\n\nVersion 0.3.2: the agent restarts itself after every update, so the relay stays reachable.\n\n---\n\nVersion 0.3.2: Der Agent startet nach jedem Update von selbst neu, das Relais bleibt erreichbar.\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.3.2.apk",
+     "size": 1736256,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.3.2/Device-Agent-v0.3.2.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 690,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.3.2/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.3.1",
+   "name": "Device Agent 0.3.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T21:22:54Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.3.1",
+   "body": "الإصدار 0.3.1: على Fire TV لم يعد الوكيل يعلّق adb، ورسائل أوضح للجهاز الوسيط.\n\n---\n\nVersion 0.3.1: on Fire TV the agent no longer locks up ADB; clearer relay messages.\n\n---\n\nVersion 0.3.1: Auf Fire TV blockiert der Agent ADB nicht mehr; klarere Relais-Meldungen.\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.3.1.apk",
+     "size": 1736220,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.3.1/Device-Agent-v0.3.1.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 663,
+     "download_count": 8,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.3.1/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.3.0",
+   "name": "Device Agent 0.3.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T20:39:49Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.3.0",
+   "body": "الإصدار 0.3: التحكم عن بعد على Fire TV عبر جهاز وسيط في البيت (Google TV أو جوال عليه وكيل الأجهزة).\n\n---\n\nVersion 0.3: remote control for Fire TV through a relay device in the home (Google TV or phone running Device Agent).\n\n---\n\nVersion 0.3: Fernsteuerung für Fire TV über ein Relais-Gerät im Haus (Google TV oder Handy mit Device Agent).\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.3.0.apk",
+     "size": 1736220,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.3.0/Device-Agent-v0.3.0.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 754,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.3.0/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.2.1",
+   "name": "Device Agent 0.2.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T20:10:16Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.2.1",
+   "body": "الإصدار 0.2.1: إصلاح تفعيل التحكم عن بعد على Fire TV.\n\n---\n\nVersion 0.2.1: remote control can now be switched on on Fire TV.\n\n---\n\nVersion 0.2.1: Fernsteuerung lässt sich jetzt auch auf Fire TV einschalten.\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.2.1.apk",
+     "size": 1588736,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.2.1/Device-Agent-v0.2.1.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 589,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.2.1/latest.json"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.2.0",
+   "name": "Device Agent 0.2.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T18:47:51Z",
+   "html_url": "https://github.com/Moh-F/Device-Agent/releases/tag/v0.2.0",
+   "body": "الإصدار 0.2: هوية جديدة، بث مباشر للشاشة في المتصفح مع ريموت كامل (بدون ADB)، والوصول من خارج البيت عبر Tailscale.\n\n---\n\nVersion 0.2: new look, live screen in the browser with a full remote (no ADB needed), access from anywhere via Tailscale.\n\n---\n\nVersion 0.2: neues Design, Live-Bild im Browser mit voller Fernbedienung (ohne ADB), Zugriff von überall über Tailscale.\n",
+   "assets": [
+    {
+     "name": "Device-Agent-v0.2.0.apk",
+     "size": 1588740,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.2.0/Device-Agent-v0.2.0.apk"
+    },
+    {
+     "name": "latest.json",
+     "size": 798,
+     "download_count": 6,
+     "browser_download_url": "https://github.com/Moh-F/Device-Agent/releases/download/v0.2.0/latest.json"
+    }
+   ]
+  }
+ ],
+ "Moh-F/Mawaqit-Alathan": [
+  {
+   "tag_name": "v1.0.3",
+   "name": "Mawaqit Alathan 1.0.3",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T17:48:36Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/tag/v1.0.3",
+   "body": "- تقارير الأخطاء تصل للوحة المطوّر (بدون بيانات شخصية) لإصلاح المشاكل بسرعة\n- مفاتيح ميزات يمكن تشغيلها أو إيقافها عن بُعد\n\n---\n\n- Error reports reach the developer dashboard (no personal data) so problems get fixed quickly\n- Feature switches from the dashboard\n\n---\n\n- Fehlerberichte gehen an das Entwickler-Dashboard (keine persönlichen Daten), damit Probleme schnell behoben werden\n- Funktionsschalter über das Dashboard\n",
+   "assets": [
+    {
+     "name": "latest.json",
+     "size": 883,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/download/v1.0.3/latest.json"
+    },
+    {
+     "name": "Mawaqit-Alathan-v1.0.3.apk",
+     "size": 1647490,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/download/v1.0.3/Mawaqit-Alathan-v1.0.3.apk"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.0.2",
+   "name": "Mawaqit Alathan 1.0.2",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-30T14:18:53Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/tag/v1.0.2",
+   "body": "- إحصاءات استخدام مجهولة (يمكن إيقافها من الإعدادات ← النظام)\n- رسائل من المطوّر وتحديث إجباري عند الحاجة\n\n---\n\n- Anonymous usage statistics (switch off in Settings → System)\n- Developer messages and forced update when needed\n\n---\n\n- Anonyme Nutzungsstatistik (abschaltbar unter Einstellungen → System)\n- Nachrichten vom Entwickler und Pflicht-Update bei Bedarf\n",
+   "assets": [
+    {
+     "name": "latest.json",
+     "size": 810,
+     "download_count": 3,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/download/v1.0.2/latest.json"
+    },
+    {
+     "name": "Mawaqit-Alathan-v1.0.2.apk",
+     "size": 1647490,
+     "download_count": 2,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/download/v1.0.2/Mawaqit-Alathan-v1.0.2.apk"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.0.1",
+   "name": "v1.0.1",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-27T01:49:44Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/tag/v1.0.1",
+   "body": "First release: fully customizable prayer-times screen, in-app updates, phone control.\r\n",
+   "assets": [
+    {
+     "name": "latest.json",
+     "size": 679,
+     "download_count": 10,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/download/v1.0.1/latest.json"
+    },
+    {
+     "name": "Mawaqit-Alathan-v1.0.1.apk",
+     "size": 1647490,
+     "download_count": 4,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/download/v1.0.1/Mawaqit-Alathan-v1.0.1.apk"
+    }
+   ]
+  },
+  {
+   "tag_name": "v1.0.0",
+   "name": "v1.0.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-11-27T01:50:22Z",
+   "html_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/tag/v1.0.0",
+   "body": "First release: fully customizable prayer-times screen, in-app updates, phone control.\r\n",
+   "assets": [
+    {
+     "name": "latest.json",
+     "size": 679,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/download/v1.0.0/latest.json"
+    },
+    {
+     "name": "Mawaqit-Alathan-v1.0.0.apk",
+     "size": 1647490,
+     "download_count": 1,
+     "browser_download_url": "https://github.com/Moh-F/Mawaqit-Alathan/releases/download/v1.0.0/Mawaqit-Alathan-v1.0.0.apk"
+    }
+   ]
+  }
+ ]
+}
