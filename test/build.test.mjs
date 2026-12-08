@@ -151,6 +151,6 @@ test('help page, privacy pages, TV variant and share previews are built', () => 
   for (const a of cfg.apps) assert.ok(fs.existsSync(new URL(`apps/${a.slug}/privacy/index.html`, site)), a.slug);
   const r1 = fs.readFileSync(new URL('1/index.html', site), 'utf8');
   assert.match(r1, /armeabi-v7a\.apk/);
-  assert.match(r1, /og:image" content="https:\/\/moh-f\.github\.io\/og\/fa-iptv\.png"/);
+  assert.match(r1, /og:image" content="https:\/\/moh-f\.github\.io\/og\/fa-iptv\.jpg"/);
   assert.doesNotMatch(r1, /rel="canonical"/);
 });

@@ -240,7 +240,7 @@ function og({ title, desc, image, url }) {
     `<meta property="og:title" content="${esc(title)}">`,
     desc ? `<meta property="og:description" content="${esc(desc)}"><meta name="description" content="${esc(desc)}">` : '',
     image ? `<meta property="og:image" content="${esc(image)}">` + (image.includes('/og/')
-      ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta name="twitter:card" content="summary_large_image">`
+      ? `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image">`
       : `<meta name="twitter:card" content="summary">`) : '',
     url ? `<meta property="og:url" content="${esc(url)}">` : '',
   ].join('\n');
@@ -248,7 +248,7 @@ function og({ title, desc, image, url }) {
 const ogApp = (app, rel, url) => og({
   title: `${app.name.ar === app.name.en ? app.name.en : app.name.ar + ' · ' + app.name.en}${rel ? ' ' + rel.version : ''}`,
   desc: `${app.short.ar} · ${app.short.en}`,
-  image: fs.existsSync(path.join(root, 'og', app.slug + '.png')) ? `${SITE}/og/${app.slug}.png`
+  image: fs.existsSync(path.join(root, 'og', app.slug + '.jpg')) ? `${SITE}/og/${app.slug}.jpg`
     : app.icon && !app.icon.endsWith('.svg') ? `${SITE}/${app.icon}` : `${SITE}/assets/logo.png`,
   url,
 });

@@ -29,7 +29,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
       .link b{color:#22d3ee}.dl{margin-top:18px;font-size:30px;color:#34d399}.dl b{letter-spacing:3px}
       </style></body></html>`);
     await p.waitForTimeout(150);
-    await p.screenshot({ path: path.join(root, 'og', a.slug + '.png') });
+    await p.screenshot({ path: path.join(root, 'og', a.slug + '.jpg'), type: 'jpeg', quality: 85 });
     console.log('og/' + a.slug + '.png');
   }
   await b.close();
