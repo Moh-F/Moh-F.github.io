@@ -1,0 +1,94 @@
+{
+ "features": [
+  {
+   "i": "🎨",
+   "ar": [
+    "كل شيء قابل للتعديل",
+    "التخطيط والأحجام والألوان والمسافات والزوايا والأرقام والخطوط، وترى التغيير مباشرة."
+   ],
+   "en": [
+    "Everything adjustable",
+    "Layout, sizes, colours, spacing, corners, digits and fonts; see changes live."
+   ],
+   "de": [
+    "Alles anpassbar",
+    "Layout, Größen, Farben, Abstände, Ecken, Ziffern, Schriften; Änderungen sofort sichtbar."
+   ]
+  },
+  {
+   "i": "🕌",
+   "ar": [
+    "أوقات مسجدك",
+    "من صفحة مسجدك على mawaqit، وبديل محسوب يعمل بدون إنترنت."
+   ],
+   "en": [
+    "Your mosque’s times",
+    "From your mosque’s mawaqit page, with a calculated offline fallback."
+   ],
+   "de": [
+    "Zeiten deiner Moschee",
+    "Von der mawaqit-Seite deiner Moschee, mit berechnetem Offline-Ersatz."
+   ]
+  },
+  {
+   "i": "🖼️",
+   "ar": [
+    "مرسومة بالكامل",
+    "ليست صفحة ويب: شاشة أصلية سريعة وواضحة على أي تلفاز."
+   ],
+   "en": [
+    "Fully drawn",
+    "Not a web page: a fast, crisp native screen on any TV."
+   ],
+   "de": [
+    "Komplett gezeichnet",
+    "Keine Webseite: schneller, klarer nativer Bildschirm auf jedem TV."
+   ]
+  },
+  {
+   "i": "📱",
+   "ar": [
+    "تحكم من الجوال",
+    "كل الإعدادات والسجل الحي من متصفح الجوال على نفس الشبكة."
+   ],
+   "en": [
+    "Control from your phone",
+    "All settings and the live log from your phone’s browser on the same Wi-Fi."
+   ],
+   "de": [
+    "Steuerung vom Handy",
+    "Alle Einstellungen und das Live-Log im Handy-Browser im selben WLAN."
+   ]
+  },
+  {
+   "i": "🌐",
+   "ar": [
+    "ثلاث لغات",
+    "العربية (من اليمين لليسار) والإنجليزية والألمانية."
+   ],
+   "en": [
+    "Three languages",
+    "Arabic (right-to-left), English and German."
+   ],
+   "de": [
+    "Drei Sprachen",
+    "Arabisch (rechts nach links), Englisch und Deutsch."
+   ]
+  },
+  {
+   "i": "🔄",
+   "ar": [
+    "يحدّث نفسه",
+    "تحديث موقّع من داخل التطبيق بدون فقد الإعدادات."
+   ],
+   "en": [
+    "Updates itself",
+    "Signed in-app updates without losing settings."
+   ],
+   "de": [
+    "Aktualisiert sich selbst",
+    "Signierte In-App-Updates ohne Verlust der Einstellungen."
+   ]
+  }
+ ]
+}

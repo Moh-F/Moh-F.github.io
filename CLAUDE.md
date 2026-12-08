@@ -10,6 +10,7 @@ Built by `scripts/build.mjs` from `apps.json` + GitHub Releases; `.github/workfl
 ## Rules
 - Never renumber or reuse an app number (`n`): links may be printed or saved on devices.
 - New apps are auto-discovered hourly (`DISCOVER=1`): public, non-fork, non-archived repos of `site.owner` with an .apk/.wgt release get the next number, committed back to apps.json by the workflow. `exclude` hides repos. `dl` = AFTVnews Downloader code.
+- App page = about + features (`content/<slug>.json` → `features`, 4 shown) + version history (release notes, gaps from the repo's CHANGELOG.md via `changelog`; or `content/<slug>.json` → `history`). Keep it short: collapsed by default.
 - Only public repos with release assets can be listed (private release assets are not downloadable).
 - Tests: `node --test` (offline, uses `scripts/fixture.json`). Preview: `OFFLINE=1 node scripts/build.mjs` then serve `_site/`.
 - Release notes in app repos are `ar --- en --- de`; anything else is shown as-is.

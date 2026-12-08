@@ -18,6 +18,7 @@
       "platform": "android",
       "tag": "^v\\d",
       "asset": "-universal\\.apk$",
+      "changelog": "CHANGELOG.md",
       "icon": "icons/fa-iptv.png",
       "category": {
         "ar": "فيديو",
@@ -91,6 +92,7 @@
       "platform": "android",
       "tag": "^v\\d",
       "asset": "\\.apk$",
+      "changelog": "CHANGELOG.md",
       "icon": "icons/device-agent.svg",
       "category": {
         "ar": "أدوات",
@@ -127,6 +129,7 @@
       "platform": "android",
       "tag": "^v\\d",
       "asset": "\\.apk$",
+      "changelog": "CHANGELOG.md",
       "icon": "icons/mawaqit-alathan.svg",
       "category": {
         "ar": "أوقات الصلاة",
@@ -162,6 +165,7 @@
       "platform": "tizen",
       "tag": "^tizen-v",
       "asset": "\\.wgt$",
+      "changelog": "tizen/CHANGELOG.md",
       "icon": "icons/fa-iptv.png",
       "category": {
         "ar": "فيديو",
@@ -196,6 +200,7 @@
       "platform": "tizen",
       "tag": "^tizen-v",
       "asset": "\\.wgt$",
+      "changelog": "tizen/CHANGELOG.md",
       "icon": "icons/mawaqit-home.png",
       "category": {
         "ar": "أوقات الصلاة",

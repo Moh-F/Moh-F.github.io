@@ -1,0 +1,109 @@
+{
+ "features": [
+  {
+   "i": "🖥️",
+   "ar": [
+    "تطبيق أصلي لتلفاز Samsung",
+    "مبني لـ Tizen 3.0 وأحدث (موديلات 2017+) بمشغّل التلفاز نفسه AVPlay حتى 4K."
+   ],
+   "en": [
+    "Native Samsung TV app",
+    "Built for Tizen 3.0+ (2017+ models) with the TV’s own AVPlay player, up to 4K."
+   ],
+   "de": [
+    "Native Samsung-TV-App",
+    "Für Tizen 3.0+ (ab 2017) mit dem TV-eigenen AVPlay-Player, bis 4K."
+   ]
+  },
+  {
+   "i": "📺",
+   "ar": [
+    "بث مباشر ومعاينة",
+    "ثلاثة أعمدة مع معاينة حيّة، تقليب بالأسهم و CH+/CH-، وقائمة شفافة فوق البث."
+   ],
+   "en": [
+    "Live TV with preview",
+    "Three columns with live preview, zapping with arrows or CH+/CH-, overlay channel list."
+   ],
+   "de": [
+    "Live-TV mit Vorschau",
+    "Drei Spalten mit Live-Vorschau, Umschalten per Pfeil oder CH+/CH-, Overlay-Liste."
+   ]
+  },
+  {
+   "i": "🗓️",
+   "ar": [
+    "دليل وتذكير وإعادة",
+    "EPG كقائمة وشبكة، تذكير وفتح تلقائي للقناة، و Catch-up."
+   ],
+   "en": [
+    "Guide, reminders, catch-up",
+    "EPG as list and grid, reminders that open the channel, and catch-up."
+   ],
+   "de": [
+    "Guide, Erinnerung, Catch-up",
+    "EPG als Liste und Raster, Erinnerungen, die den Sender öffnen, und Catch-up."
+   ]
+  },
+  {
+   "i": "🎬",
+   "ar": [
+    "أفلام ومسلسلات",
+    "متابعة، الحلقة التالية، تخطي المقدمة، ولغة الصوت والترجمة محفوظة لكل مسلسل."
+   ],
+   "en": [
+    "Movies & series",
+    "Resume, next episode, skip intro, audio and subtitle language kept per series."
+   ],
+   "de": [
+    "Filme & Serien",
+    "Fortsetzen, nächste Folge, Intro überspringen, Ton/Untertitel pro Serie gemerkt."
+   ]
+  },
+  {
+   "i": "👨‍👩‍👧",
+   "ar": [
+    "ملفات شخصية وقفل",
+    "ملفات شخصية وملف أطفال وقفل أبوين PIN، بنفس بيانات نسخة Android."
+   ],
+   "en": [
+    "Profiles & lock",
+    "Profiles, kids profile and parental PIN, same data as the Android version."
+   ],
+   "de": [
+    "Profile & Sperre",
+    "Profile, Kinderprofil und Eltern-PIN, gleiche Daten wie die Android-Version."
+   ]
+  },
+  {
+   "i": "☁️",
+   "ar": [
+    "نفس حسابك",
+    "مزامنة مشفّرة مع الجوال وأجهزة Android، وإعداد سريع بمسح QR من الجوال."
+   ],
+   "en": [
+    "Same account",
+    "Encrypted sync with phone and Android devices; quick setup by scanning a QR code."
+   ],
+   "de": [
+    "Gleiches Konto",
+    "Verschlüsselte Synchronisierung mit Handy und Android; schnelle Einrichtung per QR-Code."
+   ]
+  },
+  {
+   "i": "🔄",
+   "ar": [
+    "يحدّث نفسه",
+    "يبحث عن إصدار جديد كل 12 ساعة ويحدّث بصمت."
+   ],
+   "en": [
+    "Updates itself",
+    "Checks for a new version every 12 hours and updates silently."
+   ],
+   "de": [
+    "Aktualisiert sich selbst",
+    "Sucht alle 12 Stunden nach neuen Versionen und aktualisiert still."
+   ]
+  }
+ ]
+}

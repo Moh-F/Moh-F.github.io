@@ -1,0 +1,139 @@
+{
+ "features": [
+  {
+   "i": "🖥️",
+   "ar": [
+    "تحكم من أي متصفح",
+    "صفحة تحكم محمية برمز على شبكة البيت، تفتحها من الجوال أو الكمبيوتر بمسح QR."
+   ],
+   "en": [
+    "Control from any browser",
+    "A token-protected control page on your home network; open it by scanning a QR code."
+   ],
+   "de": [
+    "Steuerung im Browser",
+    "Token-geschützte Steuerseite im Heimnetz; per QR-Code öffnen."
+   ]
+  },
+  {
+   "i": "📡",
+   "ar": [
+    "بث الشاشة حياً",
+    "صورة الجهاز في المتصفح بتأخير قليل، مع ريموت كامل وضغط وسحب على الصورة."
+   ],
+   "en": [
+    "Live screen",
+    "See the device screen in the browser with low delay, plus a full remote and tap/swipe on the picture."
+   ],
+   "de": [
+    "Live-Bildschirm",
+    "Bildschirm im Browser mit geringer Verzögerung, volle Fernbedienung, Tippen/Wischen aufs Bild."
+   ]
+  },
+  {
+   "i": "📦",
+   "ar": [
+    "إدارة التطبيقات",
+    "تثبيت APK من المتصفح، فتح، إيقاف، مسح البيانات، تعطيل وإلغاء التثبيت."
+   ],
+   "en": [
+    "Manage apps",
+    "Install an APK from the browser; open, stop, clear data, disable, uninstall."
+   ],
+   "de": [
+    "Apps verwalten",
+    "APK aus dem Browser installieren; öffnen, stoppen, Daten löschen, deaktivieren, deinstallieren."
+   ]
+  },
+  {
+   "i": "🆘",
+   "ar": [
+    "مساعدة عن بعد",
+    "زر «طلب مساعدة» يعطي رمزاً من 9 أرقام، ويساعدك أحد من أي مكان بعد موافقتك."
+   ],
+   "en": [
+    "Remote help",
+    "“Get help” shows a 9-digit code; someone anywhere can help after you approve."
+   ],
+   "de": [
+    "Fernhilfe",
+    "„Hilfe holen“ zeigt einen 9-stelligen Code; Hilfe von überall nach deiner Zustimmung."
+   ]
+  },
+  {
+   "i": "🌍",
+   "ar": [
+    "من خارج البيت",
+    "عبر Tailscale تتحكم بجهازك من أي مكان باتصال مشفّر."
+   ],
+   "en": [
+    "From outside home",
+    "Through Tailscale you control your device from anywhere, encrypted end to end."
+   ],
+   "de": [
+    "Von unterwegs",
+    "Per Tailscale von überall steuern, Ende-zu-Ende verschlüsselt."
+   ]
+  },
+  {
+   "i": "💬",
+   "ar": [
+    "رسالة وأزرار سريعة",
+    "اعرض رسالة على شاشة الجهاز، وأزرار مساعدة جاهزة لأشهر المشاكل."
+   ],
+   "en": [
+    "Messages & quick fixes",
+    "Show a message on the device screen and one-tap fixes for common problems."
+   ],
+   "de": [
+    "Nachrichten & Schnellhilfe",
+    "Nachricht auf dem Gerät anzeigen und Ein-Klick-Hilfen für häufige Probleme."
+   ]
+  },
+  {
+   "i": "📺",
+   "ar": [
+    "تحكم بتلفاز Samsung",
+    "ريموت لتلفاز Samsung عبر الشبكة وتشغيله بـ Wake-on-LAN."
+   ],
+   "en": [
+    "Samsung TV control",
+    "A network remote for Samsung TVs and turning them on with Wake-on-LAN."
+   ],
+   "de": [
+    "Samsung-TV steuern",
+    "Netzwerk-Fernbedienung für Samsung-TVs und Einschalten per Wake-on-LAN."
+   ]
+  },
+  {
+   "i": "⚙️",
+   "ar": [
+    "إعدادات Android وسجل",
+    "تصفّح وتعديل إعدادات النظام، سجل حي، وسجل لكل من دخل للجهاز."
+   ],
+   "en": [
+    "Android settings & logs",
+    "Browse and change system settings, live log, and a record of who connected."
+   ],
+   "de": [
+    "Android-Einstellungen & Logs",
+    "Systemeinstellungen ansehen und ändern, Live-Log und Zugriffsprotokoll."
+   ]
+  },
+  {
+   "i": "🔥",
+   "ar": [
+    "يعمل على Fire TV",
+    "التحكم على Fire TV عبر جهاز وسيط في البيت عندما يمنع النظام ذلك."
+   ],
+   "en": [
+    "Works on Fire TV",
+    "Control on Fire TV through a relay device at home where the system blocks it."
+   ],
+   "de": [
+    "Läuft auf Fire TV",
+    "Steuerung auf Fire TV über ein Relay-Gerät zuhause, wo das System es sperrt."
+   ]
+  }
+ ]
+}

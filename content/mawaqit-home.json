@@ -1,0 +1,189 @@
+{
+ "features": [
+  {
+   "i": "🕌",
+   "ar": [
+    "أوقات مسجدك حيّة",
+    "صفحة mawaqit لمسجدك كخلفية حيّة، والبديل حساب الأوقات (Diyanet) إذا تعذّرت."
+   ],
+   "en": [
+    "Your mosque, live",
+    "Your mosque’s mawaqit page as a live background; calculated times (Diyanet) as fallback."
+   ],
+   "de": [
+    "Deine Moschee live",
+    "Die mawaqit-Seite deiner Moschee als Live-Hintergrund; berechnete Zeiten (Diyanet) als Ersatz."
+   ]
+  },
+  {
+   "i": "📢",
+   "ar": [
+    "أذان بلا إنترنت",
+    "منبّه دقيق، 16 صوتاً، صوت خاص للفجر والجمعة، ويعمل حتى لو انقطع النت."
+   ],
+   "en": [
+    "Adhan without internet",
+    "Exact alarm, 16 voices, special Fajr and Friday sound, works even offline."
+   ],
+   "de": [
+    "Adhan ohne Internet",
+    "Exakter Wecker, 16 Stimmen, eigener Fadschr- und Freitagsklang, auch offline."
+   ]
+  },
+  {
+   "i": "🤲",
+   "ar": [
+    "دعاء وإقامة وأذكار",
+    "دعاء بعد الأذان كلمة بكلمة، عدّاد الإقامة، وأذكار الصباح والمساء والنوم بالصوت."
+   ],
+   "en": [
+    "Dua, iqama, adhkar",
+    "Dua after the adhan word by word, iqama countdown, spoken morning/evening/sleep adhkar."
+   ],
+   "de": [
+    "Dua, Iqama, Adhkar",
+    "Dua nach dem Adhan Wort für Wort, Iqama-Countdown, gesprochene Adhkar."
+   ]
+  },
+  {
+   "i": "📖",
+   "ar": [
+    "قرآن مجدول",
+    "تلاوة متصلة آية بآية في وقت تختاره أو قبل/بعد صلاة، 15 قارئاً."
+   ],
+   "en": [
+    "Scheduled Quran",
+    "Gapless recitation ayah by ayah at a set time or around a prayer; 15 reciters."
+   ],
+   "de": [
+    "Geplanter Koran",
+    "Lückenlose Rezitation zu fester Zeit oder um ein Gebet; 15 Rezitatoren."
+   ]
+  },
+  {
+   "i": "🏠",
+   "ar": [
+    "شاشة رئيسية للتلفاز",
+    "مربعات تطبيقات شفافة ومفضلة وترتيب، ويرجع لما كنت تشاهده بعد الأذان."
+   ],
+   "en": [
+    "A TV home screen",
+    "Transparent app tiles, favourites and ordering; returns to what you watched after the adhan."
+   ],
+   "de": [
+    "TV-Startbildschirm",
+    "Transparente App-Kacheln, Favoriten, Sortierung; zurück zum Programm nach dem Adhan."
+   ]
+  },
+  {
+   "i": "⛅",
+   "ar": [
+    "طقس وساعة وهجري",
+    "ساعة وتاريخ ميلادي وهجري وطقس اليوم والغد، وعدّاد المناسبات ورمضان."
+   ],
+   "en": [
+    "Weather, clock, Hijri",
+    "Clock, Gregorian and Hijri date, weather today and tomorrow, event and Ramadan countdowns."
+   ],
+   "de": [
+    "Wetter, Uhr, Hidschri",
+    "Uhr, gregorianisches und Hidschri-Datum, Wetter, Countdowns für Anlässe und Ramadan."
+   ]
+  },
+  {
+   "i": "📺",
+   "ar": [
+    "يشغّل التلفاز قبل الأذان",
+    "يوقظ الشاشة عبر HDMI-CEC أو Alexa، ويفتح تطبيق تلفاز Samsung قبل الصلاة."
+   ],
+   "en": [
+    "Turns the TV on",
+    "Wakes the screen via HDMI-CEC or Alexa and opens the Samsung TV app before prayer."
+   ],
+   "de": [
+    "Schaltet den TV ein",
+    "Weckt den Bildschirm per HDMI-CEC oder Alexa und öffnet die Samsung-App vor dem Gebet."
+   ]
+  },
+  {
+   "i": "🌙",
+   "ar": [
+    "حماية الشاشة",
+    "إخفاء ثم تعتيم ثم سواد، بدون تعتيم حول الأذان، وتحريك بكسل لحماية OLED."
+   ],
+   "en": [
+    "Screen protection",
+    "Hide, dim, then black; never around the adhan; pixel shift against OLED burn-in."
+   ],
+   "de": [
+    "Bildschirmschutz",
+    "Ausblenden, dimmen, schwarz; nie rund um den Adhan; Pixel-Shift gegen Einbrennen."
+   ]
+  },
+  {
+   "i": "📱",
+   "ar": [
+    "إعدادات من الجوال",
+    "مزامنة الإعدادات بين الأجهزة ولوحة تحكم من الجوال ونسخ احتياطي."
+   ],
+   "en": [
+    "Settings from your phone",
+    "Settings sync across devices, phone control page and backups."
+   ],
+   "de": [
+    "Einstellungen vom Handy",
+    "Sync der Einstellungen, Steuerseite am Handy und Backups."
+   ]
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-12-07",
+   "ar": "- التلفاز يصحى ويفتح تطبيق مواقيت على Samsung بشكل موثوق: تكرار HDMI-CEC حتى يرد التلفاز، ثم فتح التطبيق بطريقتين.\n- «تجربة الآن» تفتح التطبيق والتلفاز شغّال.",
+   "en": "- The TV wakes and opens the Samsung app reliably: HDMI-CEC repeated until the TV answers, then the app is opened two ways.\n- “Try now” opens the app while the TV is on.",
+   "de": "- Der TV wacht zuverlässig auf und öffnet die Samsung-App: HDMI-CEC wird wiederholt, dann wird die App auf zwei Wegen geöffnet.\n- „Jetzt testen“ öffnet die App bei laufendem TV."
+  },
+  {
+   "date": "2026-12-06",
+   "ar": "- الأذان لا ينتظر الإنترنت: الأصوات محفوظة على الجهاز، وأذان مدمج إذا انقطع النت.\n- العمل بالخلفية والشاشة مطفأة.\n- تشغيل تلفاز Samsung قبل الأذان وفتح تطبيقه.",
+   "en": "- The adhan never waits for the internet: sounds stored on the device, built-in adhan when offline.\n- Keeps working in the background with the screen off.\n- Turns a Samsung TV on before the adhan and opens its app.",
+   "de": "- Der Adhan wartet nie aufs Internet: Klänge auf dem Gerät, eingebauter Adhan offline.\n- Läuft im Hintergrund bei ausgeschaltetem Bildschirm.\n- Schaltet einen Samsung-TV vor dem Adhan ein und öffnet die App."
+  },
+  {
+   "date": "2026-12-04",
+   "ar": "- اسم الجهاز أعلى الشاشة.",
+   "en": "- Device name at the top of the screen.",
+   "de": "- Gerätename oben auf dem Bildschirm."
+  },
+  {
+   "date": "2026-11-30",
+   "ar": "- حافظ شاشة النظام (Daydream).\n- رسائل وتحديث إجباري من لوحة المطوّر، وتقارير أخطاء بدون بيانات شخصية.",
+   "en": "- System screensaver (Daydream).\n- Messages and forced updates from the developer panel; error reports without personal data.",
+   "de": "- System-Bildschirmschoner (Daydream).\n- Nachrichten und Pflicht-Updates aus dem Entwickler-Panel; Fehlerberichte ohne persönliche Daten."
+  },
+  {
+   "date": "2026-11-29",
+   "ar": "- تلاوة بلا فجوات، تحديث ذاتي على Android 14.\n- Alexa قبل كل صلاة و HDMI-CEC، ووضع تلفاز لكل جهاز.",
+   "en": "- Gapless recitation, self-update on Android 14.\n- Alexa before each prayer and HDMI-CEC; a TV mode per device.",
+   "de": "- Lückenlose Rezitation, Selbst-Update auf Android 14.\n- Alexa vor jedem Gebet und HDMI-CEC; TV-Modus pro Gerät."
+  },
+  {
+   "date": "2026-11-27",
+   "ar": "- شارة قبل الأذان، إيقاظ الشاشة، الإقامة.\n- أذكار الصباح والمساء والنوم بالصوت، مناسبات هجرية، تعتيم ليلي، العودة للتطبيق السابق بعد الأذان.",
+   "en": "- Pre-adhan badge, screen wake, iqama.\n- Spoken morning/evening/sleep adhkar, Hijri events, night dimming, back to the previous app after the adhan.",
+   "de": "- Hinweis vor dem Adhan, Bildschirm wecken, Iqama.\n- Gesprochene Adhkar, Hidschri-Anlässe, Nachtdimmung, zurück zur vorherigen App nach dem Adhan."
+  },
+  {
+   "date": "2026-11-25",
+   "ar": "- أذان بمنبّه دقيق ومكتبة أصوات بدون إنترنت، دعاء بعد الأذان، أذان الفجر والجمعة.\n- قرآن مجدول آية بآية، ومزامنة الإعدادات بين الأجهزة.",
+   "en": "- Exact-alarm adhan with an offline sound library, dua after the adhan, Fajr and Friday adhan.\n- Scheduled Quran ayah by ayah; settings sync across devices.",
+   "de": "- Adhan mit exaktem Wecker und Offline-Klangbibliothek, Dua nach dem Adhan, Fadschr- und Freitags-Adhan.\n- Geplanter Koran Ayah für Ayah; Einstellungssync zwischen Geräten."
+  },
+  {
+   "date": "2026-11-22",
+   "ar": "- أول إصدار: شاشة رئيسية حيّة بصفحة mawaqit، خلفيات فيديو وصور، طقس مفصّل، ملفات شخصية ونسخ احتياطي، 9 خطوط عربية.",
+   "en": "- First release: live home screen with the mawaqit page, video and photo backgrounds, detailed weather, profiles and backups, 9 Arabic fonts.",
+   "de": "- Erste Version: Live-Startbildschirm mit mawaqit-Seite, Video- und Fotohintergründe, Wetter, Profile und Backups, 9 arabische Schriften."
+  }
+ ]
+}

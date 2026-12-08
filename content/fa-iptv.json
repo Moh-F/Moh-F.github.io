@@ -1,0 +1,184 @@
+{
+ "features": [
+  {
+   "i": "🔑",
+   "ar": [
+    "Xtream و M3U",
+    "حساب Xtream Codes (مع تاريخ الانتهاء) أو قائمة M3U من رابط أو ملف، وعدة حسابات."
+   ],
+   "en": [
+    "Xtream & M3U",
+    "Xtream Codes account (with expiry) or an M3U list from a link or file; several accounts."
+   ],
+   "de": [
+    "Xtream & M3U",
+    "Xtream-Codes-Konto (mit Ablaufdatum) oder M3U-Liste per Link oder Datei; mehrere Konten."
+   ]
+  },
+  {
+   "i": "📺",
+   "ar": [
+    "بث مباشر بثلاثة أعمدة",
+    "فئات وقنوات ومعاينة حيّة، تقليب بالأسهم و CH+/CH-، أرقام القنوات، وقائمة شفافة فوق البث."
+   ],
+   "en": [
+    "Live TV in three columns",
+    "Categories, channels and a live preview; zap with arrows or CH+/CH-, channel numbers and an overlay list."
+   ],
+   "de": [
+    "Live-TV in drei Spalten",
+    "Kategorien, Sender und Live-Vorschau; Umschalten mit Pfeilen oder CH+/CH-, Sendernummern, Overlay-Liste."
+   ]
+  },
+  {
+   "i": "🗓️",
+   "ar": [
+    "دليل البرامج والإعادة",
+    "EPG من Xtream أو XMLTV كقائمة أو شبكة، تذكير بالبرنامج، ومشاهدة ما فاتك (Catch-up)."
+   ],
+   "en": [
+    "Guide & catch-up",
+    "EPG from Xtream or XMLTV as list or grid, programme reminders, and catch-up for what you missed."
+   ],
+   "de": [
+    "Programmführer & Catch-up",
+    "EPG von Xtream oder XMLTV als Liste oder Raster, Erinnerungen und Catch-up für Verpasstes."
+   ]
+  },
+  {
+   "i": "🎬",
+   "ar": [
+    "أفلام ومسلسلات",
+    "متابعة من حيث توقفت، الحلقة التالية تلقائياً، تخطي المقدمة، وترجمات من الإنترنت."
+   ],
+   "en": [
+    "Movies & series",
+    "Resume where you stopped, next episode automatically, skip intro and online subtitles."
+   ],
+   "de": [
+    "Filme & Serien",
+    "Fortsetzen, wo du aufgehört hast, nächste Folge automatisch, Intro überspringen, Online-Untertitel."
+   ]
+  },
+  {
+   "i": "⏺️",
+   "ar": [
+    "تسجيل",
+    "سجّل القناة الآن أو جدول برنامجاً من الدليل."
+   ],
+   "en": [
+    "Recording",
+    "Record the channel now or schedule a programme from the guide."
+   ],
+   "de": [
+    "Aufnahme",
+    "Sender jetzt aufnehmen oder eine Sendung aus dem Programmführer planen."
+   ]
+  },
+  {
+   "i": "👨‍👩‍👧",
+   "ar": [
+    "ملفات شخصية وأطفال",
+    "«مين بيتفرج؟» مع رمز لكل ملف، ملف أطفال، وقفل أبوين PIN للفئات."
+   ],
+   "en": [
+    "Profiles & kids",
+    "“Who’s watching?” with an optional code, a kids profile and a parental PIN for categories."
+   ],
+   "de": [
+    "Profile & Kinder",
+    "„Wer schaut?“ mit optionalem Code, Kinderprofil und Eltern-PIN für Kategorien."
+   ]
+  },
+  {
+   "i": "⭐",
+   "ar": [
+    "مفضلة مرتبة كما تحب",
+    "عدة قوائم مفضلة، نقل وإعادة تسمية وإخفاء القنوات والفئات."
+   ],
+   "en": [
+    "Favourites your way",
+    "Several favourite lists; move, rename and hide channels and categories."
+   ],
+   "de": [
+    "Favoriten nach Wunsch",
+    "Mehrere Favoritenlisten; Sender und Kategorien verschieben, umbenennen, ausblenden."
+   ]
+  },
+  {
+   "i": "☁️",
+   "ar": [
+    "حسابك على كل أجهزتك",
+    "مزامنة مشفّرة بين الجوال والتلفاز و Samsung، واختيار ما يتزامن لكل إعداد."
+   ],
+   "en": [
+    "Your account everywhere",
+    "Encrypted sync between phone, TV and Samsung, and choose what syncs per setting."
+   ],
+   "de": [
+    "Dein Konto überall",
+    "Verschlüsselte Synchronisierung zwischen Handy, TV und Samsung; pro Einstellung wählbar."
+   ]
+  },
+  {
+   "i": "🛠️",
+   "ar": [
+    "محركان للتشغيل",
+    "ExoPlayer و VLC مع بديل تلقائي لكل قناة، وفحص القنوات المعطلة كل ليلة."
+   ],
+   "en": [
+    "Two playback engines",
+    "ExoPlayer and VLC with automatic fallback per channel; broken channels checked nightly."
+   ],
+   "de": [
+    "Zwei Player-Engines",
+    "ExoPlayer und VLC mit automatischem Wechsel pro Sender; defekte Sender werden nachts geprüft."
+   ]
+  },
+  {
+   "i": "🔎",
+   "ar": [
+    "بحث يفهم العربية",
+    "يبحث في القنوات والأفلام والمسلسلات ويتجاهل الهمزات والتاء المربوطة والتشكيل."
+   ],
+   "en": [
+    "Smart search",
+    "Searches channels, movies and series; understands Arabic spelling variants."
+   ],
+   "de": [
+    "Intelligente Suche",
+    "Durchsucht Sender, Filme und Serien; versteht arabische Schreibvarianten."
+   ]
+  },
+  {
+   "i": "🕌",
+   "ar": [
+    "شاشة توقف بالمواقيت",
+    "ساعة وتاريخ هجري وطقس ومواقيت صلاة مسجدك عند التوقف."
+   ],
+   "en": [
+    "Prayer-time screensaver",
+    "Clock, Hijri date, weather and your mosque’s prayer times when idle."
+   ],
+   "de": [
+    "Bildschirmschoner mit Gebetszeiten",
+    "Uhr, Hidschri-Datum, Wetter und Gebetszeiten deiner Moschee im Leerlauf."
+   ]
+  },
+  {
+   "i": "🔄",
+   "ar": [
+    "تحديث صامت",
+    "يحدّث نفسه بالخلفية، بالعربية والإنجليزية والألمانية، داكن وفاتح و 8 ألوان."
+   ],
+   "en": [
+    "Silent updates",
+    "Updates itself in the background; Arabic, English, German; dark, light and 8 palettes."
+   ],
+   "de": [
+    "Stille Updates",
+    "Aktualisiert sich im Hintergrund; Arabisch, Englisch, Deutsch; hell, dunkel, 8 Farbschemata."
+   ]
+  }
+ ]
+}

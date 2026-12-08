@@ -107,3 +107,33 @@ test('discovery adds new public repos with the next free number and never touche
   assert.deepEqual(c.apps.slice(0, before.length).map((a) => a.n), before);
   assert.equal(discoverFrom(c, repos, releasesOf).length, 0, 'second run adds nothing');
 });
+
+import { parseChangelog, history } from '../scripts/build.mjs';
+
+test('changelog sections are parsed by version', () => {
+  const c = parseChangelog('# Changelog\n\n## 1.2.0\n- b\n- c\n## [1.1.0] - 2026-01-01\n- a\n');
+  assert.deepEqual(c, { '1.2.0': '- b\n- c', '1.1.0': '- a' });
+});
+
+test('history: trilingual release notes win, changelog fills releases without notes, newest first', () => {
+  const app = { tag: '^v\\d' };
+  const list = [
+    { tag_name: 'v1.1.0', published_at: '2026-02-01', body: 'ع\n---\nE\n---\nD' },
+    { tag_name: 'v1.0.0', published_at: '2026-01-01', body: '' },
+    { tag_name: 'tizen-v9.0.0', published_at: '2026-03-01', body: 'x' },
+  ];
+  const h = history(app, list, '## 1.10.0\n- ten\n## 1.1.0\n- cl\n## 1.0.0\n- first\n', null);
+  assert.deepEqual(h.map((x) => x.version), ['1.10.0', '1.1.0', '1.0.0']);
+  assert.equal(h[1].notes.ar, 'ع');
+  assert.equal(h[2].notes.de, '- first');
+  assert.equal(h[0].date, null);
+});
+
+test('every Android/Tizen app in the fixture gets a history and features', () => {
+  execFileSync(process.execPath, ['scripts/build.mjs'], { env: { ...process.env, OFFLINE: '1' }, cwd: new URL('..', import.meta.url) });
+  for (const a of cfg.apps) {
+    const html = fs.readFileSync(new URL(`../_site/apps/${a.slug}/index.html`, import.meta.url), 'utf8');
+    assert.match(html, /class="timeline"/, a.slug);
+    assert.match(html, /class="feats"/, a.slug);
+  }
+});

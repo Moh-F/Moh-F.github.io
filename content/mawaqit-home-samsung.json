@@ -1,0 +1,94 @@
+{
+ "features": [
+  {
+   "i": "🖥️",
+   "ar": [
+    "لوحة أوقات متحركة",
+    "لوحة صلاة مرسومة لتلفاز Samsung (Tizen 3.0+)، بأرقام ثابتة العرض وخطوط عربية جميلة."
+   ],
+   "en": [
+    "Animated prayer board",
+    "A drawn prayer board for Samsung TVs (Tizen 3.0+) with steady digits and Arabic fonts."
+   ],
+   "de": [
+    "Animierte Gebetstafel",
+    "Gezeichnete Gebetstafel für Samsung-TVs (Tizen 3.0+) mit ruhigen Ziffern und arabischen Schriften."
+   ]
+  },
+  {
+   "i": "📢",
+   "ar": [
+    "أذان في ثانيته",
+    "يُجهَّز الأذان قبل 20 ثانية ويبدأ في وقته، ومدمج يعمل بدون إنترنت."
+   ],
+   "en": [
+    "Adhan on the second",
+    "Prepared 20 s ahead and starts on time; built-in sound works offline."
+   ],
+   "de": [
+    "Adhan auf die Sekunde",
+    "20 s vorher vorbereitet, startet pünktlich; eingebauter Klang auch offline."
+   ]
+  },
+  {
+   "i": "📖",
+   "ar": [
+    "قرآن وأذكار",
+    "تلاوة متصلة مع تلوين الكلمات، أذكار الصباح والمساء والنوم، ودعاء بعد الأذان."
+   ],
+   "en": [
+    "Quran & adhkar",
+    "Gapless recitation with word highlighting, morning/evening/sleep adhkar, dua after adhan."
+   ],
+   "de": [
+    "Koran & Adhkar",
+    "Lückenlose Rezitation mit Wortmarkierung, Adhkar, Dua nach dem Adhan."
+   ]
+  },
+  {
+   "i": "🎨",
+   "ar": [
+    "ثيمات حسب الصلاة",
+    "ألوان تتبع وقت الصلاة، حلقة عدّ تنازلي، خلفيات صور، ووضع رمضان."
+   ],
+   "en": [
+    "Themes by prayer",
+    "Colours that follow the prayer time, countdown ring, photo backgrounds, Ramadan mode."
+   ],
+   "de": [
+    "Themes nach Gebet",
+    "Farben je Gebetszeit, Countdown-Ring, Fotohintergründe, Ramadan-Modus."
+   ]
+  },
+  {
+   "i": "🕋",
+   "ar": [
+    "إقامة ومناسبات",
+    "عدّاد الإقامة، الشروق والجمعة، المناسبات الهجرية والأيام البيض."
+   ],
+   "en": [
+    "Iqama & events",
+    "Iqama countdown, sunrise and Jumu’ah, Hijri events and white days."
+   ],
+   "de": [
+    "Iqama & Anlässe",
+    "Iqama-Countdown, Sonnenaufgang und Freitag, Hidschri-Anlässe, weiße Tage."
+   ]
+  },
+  {
+   "i": "📱",
+   "ar": [
+    "إعدادات من الجوال",
+    "ينضم لمزامنة إعدادات Android، وربط سريع بمسح QR."
+   ],
+   "en": [
+    "Settings from your phone",
+    "Joins the Android settings sync; link quickly by scanning a QR code."
+   ],
+   "de": [
+    "Einstellungen vom Handy",
+    "Teil der Android-Einstellungssync; schnell per QR-Code verbinden."
+   ]
+  }
+ ]
+}

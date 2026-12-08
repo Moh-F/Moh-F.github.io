@@ -32,6 +32,11 @@
 حقل اختياري `stores` يضيف أزرار المتاجر الرسمية، مثل:
 `"stores": { "Google Play": "https://play.google.com/store/apps/details?id=...", "Amazon": "https://www.amazon.com/dp/..." }`
 
+## الميزات وسجل الإصدارات
+- **الميزات:** `content/<slug>.json` → `features` (أيقونة + عنوان وسطر بالعربية والإنجليزية والألمانية). أول 4 ظاهرة والباقي خلف «عرض كل الميزات».
+- **سجل الإصدارات:** تلقائي. ملاحظات كل إصدار من GitHub Releases (ar --- en --- de)، والإصدارات بلا ملاحظات تُكمَّل من `CHANGELOG.md` في مستودع التطبيق (حقل `changelog`). أحدث إصدار مفتوح، و5 ظاهرة، والباقي خلف «كل الإصدارات».
+- تطبيق بلا إصدارات مرقّمة (مثل Mawaqit Home: release `latest`) يكتب سجله في `content/<slug>.json` → `history`.
+
 ## اختبار محلي
 ```
 node --test                       # بدون إنترنت (scripts/fixture.json)

@@ -36,6 +36,67 @@ async function releases(repo) {
   return data;
 }
 
+async function changelog(app) {
+  const file = app.changelog || 'CHANGELOG.md';
+  const key = `${app.repo}/${file}`;
+  if (cache.has(key)) return cache.get(key);
+  let text = '';
+  if (process.env.OFFLINE) {
+    text = (JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'fixture.json'), 'utf8'))._changelogs || {})[key] || '';
+  } else {
+    const headers = { Accept: 'application/vnd.github.raw', 'User-Agent': 'apps-store-build' };
+    if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
+    const r = await fetch(`https://api.github.com/repos/${app.repo}/contents/${file}`, { headers });
+    if (r.ok) text = await r.text();
+  }
+  cache.set(key, text);
+  return text;
+}
+
+// "## 1.2.3 ..." sections of a CHANGELOG.md -> { "1.2.3": "- ...\n- ..." }
+export function parseChangelog(text) {
+  const out = {};
+  let cur = null;
+  for (const line of String(text).replace(/\r/g, '').split('\n')) {
+    const h = /^##\s+\[?v?(\d+(?:\.\d+)+)/.exec(line);
+    if (h) { cur = h[1]; out[cur] = ''; continue; }
+    if (/^#\s/.test(line)) { cur = null; continue; }
+    if (cur) out[cur] += line + '\n';
+  }
+  for (const k of Object.keys(out)) out[k] = out[k].trim();
+  return out;
+}
+
+const cmpVer = (a, b) => {
+  const x = a.split('.').map(Number), y = b.split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0);
+  return 0;
+};
+
+// Version history: release notes (ar/en/de) first, the repo's CHANGELOG.md fills the gaps.
+export function history(app, list, changelogText, content) {
+  if (content && content.history) {
+    return content.history.map((h) => ({ version: h.version || '', date: h.date, notes: { ar: h.ar, en: h.en, de: h.de } }));
+  }
+  const tag = new RegExp(app.tag);
+  const cl = parseChangelog(changelogText || '');
+  const byVer = new Map();
+  for (const r of list) {
+    if (r.draft || r.prerelease || !tag.test(r.tag_name)) continue;
+    const m = /(\d+(?:\.\d+)+)/.exec(r.tag_name);
+    if (!m) continue;
+    const notes = splitNotes(r.body || '');
+    byVer.set(m[1], { version: m[1], date: r.published_at, notes: notes.ar ? notes : null });
+  }
+  for (const v of Object.keys(cl)) if (!byVer.has(v)) byVer.set(v, { version: v, date: null, notes: null });
+  const out = [];
+  for (const h of byVer.values()) {
+    if (!h.notes && cl[h.version]) h.notes = { ar: cl[h.version], en: cl[h.version], de: cl[h.version] };
+    if (h.notes) out.push(h);
+  }
+  return out.sort((a, b) => cmpVer(a.version, b.version));
+}
+
 export function pick(app, list) {
   const tag = new RegExp(app.tag);
   const asset = new RegExp(app.asset);
@@ -66,6 +127,7 @@ export function pick(app, list) {
 export function splitNotes(body) {
   const parts = body.replace(/\r/g, '').split(/\n-{3,}\n/).map((s) => s.trim()).filter(Boolean);
   if (parts.length === 3) return { ar: parts[0], en: parts[1], de: parts[2] };
+  if (parts.length === 2) return { ar: parts[0], en: parts[1], de: parts[1] };
   const all = body.trim();
   return { ar: all, en: all, de: all };
 }
@@ -78,7 +140,7 @@ const T = (ar, en, de) => t({ ar, en, de });
 const TL = (ar, en, de) => LANGS.map((l, i) => `<span data-t="${l}">${esc([ar, en, de][i]).replace(/\{link:([^}]*)\}/g, (_, n) => `<bdi dir="ltr"><code>${esc(HOST)}/${n}</code></bdi>`)}</span>`).join('');
 
 function md(text) {
-  const lines = text.split('\n');
+  const lines = text.replace(/^#{1,6} .*\d+\.\d+.*\n/, '').split('\n');
   let html = '', inList = false;
   for (const raw of lines) {
     const line = raw.trim();
@@ -93,6 +155,37 @@ function md(text) {
   return html;
 }
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+
+function firstLine(text) {
+  const l = text.replace(/^#{1,6} .*\n/, '').split('\n').map((x) => x.replace(/^[-*]\s+/, '').trim()).find(Boolean) || '';
+  const c = l.replace(/\*\*|`/g, '').replace(/^(الإصدار|Version)\s+[\d.]+:\s*/, '');
+  const d = c.charAt(0).toUpperCase() + c.slice(1);
+  return d.length > 90 ? d.slice(0, 88).replace(/\s+\S*$/, '') + '…' : d;
+}
+
+function featuresHtml(feats) {
+  if (!feats || !feats.length) return '';
+  const tile = (f) => `<div class="feat"><span class="fi">${esc(f.i)}</span><div>${LANGS.map((l) => `<div data-t="${l}"><b>${esc(f[l][0])}</b><small>${esc(f[l][1])}</small></div>`).join('')}</div></div>`;
+  const SHOW = 4;
+  const more = feats.length > SHOW
+    ? `<details class="more"><summary>${T('عرض كل الميزات', 'Show all features', 'Alle Funktionen')} <span class="cnt">${feats.length}</span></summary><div class="feats">${feats.slice(SHOW).map(tile).join('')}</div></details>`
+    : '';
+  return `<section><h3>${T('الميزات', 'Features', 'Funktionen')}</h3><div class="feats">${feats.slice(0, SHOW).map(tile).join('')}</div>${more}</section>`;
+}
+
+function historyHtml(hist) {
+  if (!hist.length) return '';
+  const item = (h, i) => `<li><details${i === 0 ? ' open' : ''}><summary>
+    ${h.version ? `<b class="ver" dir="ltr">${esc(h.version)}</b>` : ''}${h.date ? `<time dir="ltr">${day(h.date)}</time>` : ''}
+    ${i === 0 ? `<span class="new">${T('الأحدث', 'Latest', 'Neu')}</span>` : ''}
+    <span class="sum">${LANGS.map((l) => `<span data-t="${l}" dir="auto">${esc(firstLine(h.notes[l]))}</span>`).join('')}</span>
+  </summary>${LANGS.map((l) => `<div class="notes" data-t="${l}">${md(h.notes[l])}</div>`).join('')}</details></li>`;
+  const SHOW = 5;
+  const rest = hist.length > SHOW
+    ? `<details class="more"><summary>${T('كل الإصدارات', 'All versions', 'Alle Versionen')} <span class="cnt">${hist.length}</span></summary><ol class="timeline">${hist.slice(SHOW).map((h, i) => item(h, i + SHOW)).join('')}</ol></details>`
+    : '';
+  return `<section><h3>${T('سجل الإصدارات', 'Version history', 'Versionsverlauf')}</h3><ol class="timeline">${hist.slice(0, SHOW).map(item).join('')}</ol>${rest}</section>`;
+}
 
 const mb = (n) => (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + ' MB';
 const day = (d) => d.slice(0, 10);
@@ -197,7 +290,7 @@ function indexPage(items) {
   return layout({ title: cfg.site.title.en, body: sections + tip, depth: 0 });
 }
 
-function appPage(app, rel) {
+function appPage(app, rel, hist, content) {
   const up = '../../';
   const short = `${SITE}/${app.n}`;
   const devices = app.devices.map((d) => `<span class="chip">${DEVICES[d][0]} ${T(DEVICES[d][1], DEVICES[d][2], DEVICES[d][3])}</span>`).join('');
@@ -214,9 +307,6 @@ function appPage(app, rel) {
       `على Fire TV: ثبّت تطبيق Downloader من المتجر واكتب فيه ${app.dl ? app.dl + ' أو ' : ''}{link:${app.n}}. على الجوال: افتح الرابط واسمح بالتثبيت من هذا المصدر.`,
       `On Fire TV: install the Downloader app from the store and type ${app.dl ? app.dl + ' or ' : ''}{link:${app.n}}. On a phone: open the link and allow installs from this source.`,
       `Auf dem Fire TV: Downloader-App aus dem Store installieren und ${app.dl ? app.dl + ' oder ' : ''}{link:${app.n}} eingeben. Auf dem Handy: Link öffnen und Installation aus dieser Quelle erlauben.`)}</p>`;
-  const notes = rel && rel.notes.ar
-    ? `<section><h3>${T('ما الجديد', "What's new", 'Neuigkeiten')}</h3>${LANGS.map((l) => `<div class="notes" data-t="${l}">${md(rel.notes[l])}</div>`).join('')}</section>`
-    : '';
   const info = rel
     ? `<section><h3>${T('معلومات', 'About', 'Info')}</h3><dl class="info">
       <dt>${T('الإصدار', 'Version', 'Version')}</dt><dd dir="ltr">${esc(rel.version)}</dd>
@@ -248,7 +338,8 @@ function appPage(app, rel) {
   ${stores}
   ${how}
   <section><h3>${T('عن التطبيق', 'About this app', 'Über diese App')}</h3><p>${t(app.desc)}</p></section>
-  ${notes}
+  ${featuresHtml(content && content.features)}
+  ${historyHtml(hist)}
   ${info}
 </article>`;
   return layout({ title: `${app.name.en} · ${cfg.site.title.en}`, body, depth: 2 });
@@ -389,10 +480,14 @@ async function main() {
   const items = [];
   const links = {};
   for (const app of cfg.apps) {
-    const rel = pick(app, await releases(app.repo));
+    const list = await releases(app.repo);
+    const rel = pick(app, list);
+    const cfile = path.join(root, 'content', app.slug + '.json');
+    const content = fs.existsSync(cfile) ? JSON.parse(fs.readFileSync(cfile, 'utf8')) : null;
+    const hist = history(app, list, content && content.history ? '' : await changelog(app), content);
     if (!rel) console.warn(`! ${app.slug}: no release matches tag ${app.tag} + asset ${app.asset}`);
     items.push({ app, rel });
-    write(`apps/${app.slug}/index.html`, appPage(app, rel));
+    write(`apps/${app.slug}/index.html`, appPage(app, rel, hist, content));
     write(`${app.n}/index.html`, redirectPage(app, rel));
     links[app.n] = { slug: app.slug, name: app.name.en, version: rel?.version ?? null, url: rel?.url ?? null };
     console.log(`${String(app.n).padStart(3)}  ${app.slug.padEnd(22)} ${rel ? rel.version.padEnd(10) + rel.file : '(none)'}`);
