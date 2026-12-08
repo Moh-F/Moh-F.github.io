@@ -18,6 +18,7 @@
       "platform": "android",
       "tag": "^v\\d",
       "asset": "-universal\\.apk$",
+      "tvAsset": "-armeabi-v7a\\.apk$",
       "changelog": "CHANGELOG.md",
       "icon": "icons/fa-iptv.png",
       "category": {

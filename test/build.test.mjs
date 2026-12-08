@@ -137,3 +137,19 @@ test('every Android/Tizen app in the fixture gets a history and features', () =>
     assert.match(html, /class="feats"/, a.slug);
   }
 });
+
+import { cleanPrivacy } from '../scripts/build.mjs';
+
+test('privacy text drops template hints and draft notes', () => {
+  const c = cleanPrivacy('# Privacy\n\nNo data. Add every other endpoint your app uses here.\n\n> Draft for a private app.\n');
+  assert.equal(c, 'No data.');
+});
+
+test('help page, privacy pages, TV variant and share previews are built', () => {
+  const site = new URL('../_site/', import.meta.url);
+  assert.ok(fs.existsSync(new URL('help/index.html', site)));
+  for (const a of cfg.apps) assert.ok(fs.existsSync(new URL(`apps/${a.slug}/privacy/index.html`, site)), a.slug);
+  const r1 = fs.readFileSync(new URL('1/index.html', site), 'utf8');
+  assert.match(r1, /armeabi-v7a\.apk/);
+  assert.match(r1, /og:image" content="https:\/\/moh-f\.github\.io\/icons\/fa-iptv\.png"/);
+});

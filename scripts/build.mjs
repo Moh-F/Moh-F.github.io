@@ -36,8 +36,8 @@ async function releases(repo) {
   return data;
 }
 
-async function changelog(app) {
-  const file = app.changelog || 'CHANGELOG.md';
+const changelog = (app) => repoFile(app, app.changelog || 'CHANGELOG.md');
+async function repoFile(app, file) {
   const key = `${app.repo}/${file}`;
   if (cache.has(key)) return cache.get(key);
   let text = '';
@@ -108,8 +108,11 @@ export function pick(app, list) {
     const downloads = matching.reduce((s, r) => s + (r.assets || []).filter((x) => asset.test(x.name)).reduce((t, x) => t + (x.download_count || 0), 0), 0);
     const fromName = app.versionFrom === 'name' || !/\d/.test(rel.tag_name) ? /(\d+(?:\.\d+)+)/.exec(rel.name || '') : null;
     const version = fromName ? fromName[1] : rel.tag_name.replace(/^[a-z-]*v/i, '');
+    const tv = app.tvAsset ? (rel.assets || []).find((x) => new RegExp(app.tvAsset).test(x.name)) : null;
     return {
       version,
+      tvUrl: tv ? tv.browser_download_url : null,
+      tvSize: tv ? tv.size : null,
       tag: rel.tag_name,
       date: rel.published_at,
       url: a.browser_download_url,
@@ -137,7 +140,7 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 const t = (obj, tag = 'span') => LANGS.map((l) => `<${tag} data-t="${l}">${esc(obj[l] ?? obj.en ?? '')}</${tag}>`).join('');
 const T = (ar, en, de) => t({ ar, en, de });
 // Like T, but the strings may hold {link:N} which becomes an LTR-isolated short link (keeps Arabic text readable).
-const TL = (ar, en, de) => LANGS.map((l, i) => `<span data-t="${l}">${esc([ar, en, de][i]).replace(/\{link:([^}]*)\}/g, (_, n) => `<bdi dir="ltr"><code>${esc(HOST)}/${n}</code></bdi>`)}</span>`).join('');
+const TL = (ar, en, de) => LANGS.map((l, i) => `<span data-t="${l}">${esc([ar, en, de][i]).replace(/&lt;(\/?b)&gt;/g, '<$1>').replace(/\{link:([^}]*)\}/g, (_, n) => `<bdi dir="ltr"><code>${esc(HOST)}/${n}</code></bdi>`)}</span>`).join('');
 
 function md(text) {
   const lines = text.replace(/^#{1,6} .*\d+\.\d+.*\n/, '').split('\n');
@@ -263,6 +266,7 @@ ${head}
 <body>
 <header class="top">
   <a class="brand" href="${up}"><img src="${up}assets/logo.svg" alt="">${t(cfg.site.title)}</a>
+  <a class="help" href="${up}help/">${T('كيف أثبّت؟', 'How to install', 'Anleitung')}</a>
   <nav class="langs"><button data-set="ar">ع</button><button data-set="en">EN</button><button data-set="de">DE</button></nav>
 </header>
 <main>
@@ -310,23 +314,95 @@ function indexPage(items) {
     image: `${SITE}/assets/logo.png`, url: `${SITE}/` }) });
 }
 
-function appPage(app, rel, hist, content) {
+// Privacy text: content/privacy/<slug>.md wins, else the repo's PRIVACY.md. Template hints are dropped.
+export function cleanPrivacy(text) {
+  return String(text || '').replace(/\r/g, '').split('\n')
+    .filter((l) => !/^>\s/.test(l.trim()))
+    .map((l) => l.replace(/\s*(Add every other endpoint your app uses here\.|Weitere Endpunkte hier ergänzen\.|أضف هنا أي اتصال آخر يستخدمه تطبيقك\.)/g, ''))
+    .join('\n').replace(/^# .*\n/, '').trim();
+}
+function privacyBody(text) {
+  const parts = {};
+  const re = /^## (العربية|English|Deutsch)\s*$/gm;
+  const keys = { 'العربية': 'ar', English: 'en', Deutsch: 'de' };
+  const marks = [...text.matchAll(re)];
+  if (marks.length === 3) {
+    marks.forEach((m, i) => { parts[keys[m[1]]] = text.slice(m.index + m[0].length, i + 1 < marks.length ? marks[i + 1].index : undefined).trim(); });
+    return LANGS.map((l) => `<div class="doc" data-t="${l}">${md(parts[l])}</div>`).join('');
+  }
+  return `<div class="doc" dir="auto">${md(text)}</div>`;
+}
+function privacyPage(app, text) {
+  const up = '../../../';
+  const body = `<article class="app">
+  <p><a href="../">← ${t(app.name)}</a></p>
+  <h1>${T('الخصوصية', 'Privacy', 'Datenschutz')}: ${t(app.name)}</h1>
+  ${privacyBody(text)}
+</article>`;
+  return layout({ title: `Privacy · ${app.name.en}`, body, depth: 3 });
+}
+function screensHtml(app, up) {
+  const dir = path.join(root, 'screens', app.slug);
+  if (!fs.existsSync(dir)) return '';
+  const files = fs.readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort();
+  if (!files.length) return '';
+  return `<div class="shots">${files.map((f) => `<button class="shot" data-shot="${up}screens/${app.slug}/${esc(f)}"><img src="${up}screens/${app.slug}/${esc(f)}" alt="" loading="lazy"></button>`).join('')}</div>`;
+}
+
+function helpPage() {
+  const step = (ar, en, de) => `<li>${TL(ar, en, de)}</li>`;
+  const sec = (icon, h, steps, id) => `<section class="guide" id="${id}"><h2><span class="gi">${icon}</span>${h}</h2><ol>${steps.join('')}</ol></section>`;
+  const body = `<article class="app">
+  <h1>${T('كيف أثبّت التطبيق؟', 'How do I install an app?', 'Wie installiere ich eine App?')}</h1>
+  <p class="dev">${T('خطوات بسيطة لكل جهاز. مرة واحدة فقط، وبعدها تتحدّث التطبيقات وحدها.', 'Simple steps for each device. Only once; after that the apps update themselves.', 'Einfache Schritte für jedes Gerät. Nur einmal; danach aktualisieren sich die Apps selbst.')}</p>
+  <nav class="chips jump"><a class="chip" href="#firetv">🔥 Fire TV</a><a class="chip" href="#googletv">📺 Google TV / Android TV</a><a class="chip" href="#phone">📱 ${T('جوال', 'Phone', 'Handy')}</a><a class="chip" href="#samsung">🖥️ Samsung TV</a></nav>
+  ${sec('🔥', 'Amazon Fire TV', [
+    step('من الشاشة الرئيسية ابحث عن <b>Downloader</b> وثبّته (مجاني، أيقونة برتقالية).', 'On the home screen search for <b>Downloader</b> and install it (free, orange icon).', 'Auf dem Startbildschirm nach <b>Downloader</b> suchen und installieren (kostenlos, orange).'),
+    step('الإعدادات ← My Fire TV ← خيارات المطوّر ← تثبيت التطبيقات غير المعروفة ← فعّل <b>Downloader</b>.', 'Settings → My Fire TV → Developer options → Install unknown apps → switch <b>Downloader</b> on.', 'Einstellungen → Mein Fire TV → Entwickleroptionen → Unbekannte Apps installieren → <b>Downloader</b> an.'),
+    step('لا ترى «خيارات المطوّر»؟ الإعدادات ← My Fire TV ← حول، واضغط OK على اسم الجهاز 7 مرات، ثم ارجع.', 'No “Developer options”? Settings → My Fire TV → About, press OK on the device name 7 times, then go back.', 'Keine „Entwickleroptionen“? Einstellungen → Mein Fire TV → Info, 7× OK auf den Gerätenamen, dann zurück.'),
+    step('افتح Downloader واكتب رقم التطبيق (مثلاً <b>9463687</b>) أو {link:1} ثم Go.', 'Open Downloader, type the app number (e.g. <b>9463687</b>) or {link:1}, then Go.', 'Downloader öffnen, App-Nummer (z. B. <b>9463687</b>) oder {link:1} eingeben, dann Go.'),
+    step('عند انتهاء التحميل اضغط <b>Install</b> ثم <b>Open</b>. يمكنك حذف الملف بعدها لتوفير المساحة.', 'When the download ends press <b>Install</b>, then <b>Open</b>. You may delete the file afterwards to save space.', 'Nach dem Download <b>Installieren</b>, dann <b>Öffnen</b>. Die Datei danach löschen spart Platz.'),
+  ], 'firetv')}
+  ${sec('📺', 'Google TV / Android TV', [
+    step('من Google Play ثبّت <b>Downloader</b> (من AFTVnews).', 'Install <b>Downloader</b> (by AFTVnews) from Google Play.', '<b>Downloader</b> (von AFTVnews) aus Google Play installieren.'),
+    step('الإعدادات ← النظام ← حول ← اضغط على «إصدار نظام التشغيل Android TV» 7 مرات لتفعيل وضع المطوّر.', 'Settings → System → About → press “Android TV OS build” 7 times to become a developer.', 'Einstellungen → System → Info → 7× auf „Android TV OS-Build“ drücken.'),
+    step('الإعدادات ← التطبيقات ← الأمان والقيود ← مصادر غير معروفة ← فعّل <b>Downloader</b>.', 'Settings → Apps → Security & restrictions → Unknown sources → switch <b>Downloader</b> on.', 'Einstellungen → Apps → Sicherheit & Einschränkungen → Unbekannte Quellen → <b>Downloader</b> an.'),
+    step('افتح Downloader واكتب رقم التطبيق أو الرابط القصير، ثم Install.', 'Open Downloader, type the app number or short link, then Install.', 'Downloader öffnen, Nummer oder Kurzlink eingeben, dann Installieren.'),
+  ], 'googletv')}
+  ${sec('📱', T('جوال أو تابلت Android', 'Android phone or tablet', 'Android-Handy oder Tablet'), [
+    step('افتح الرابط القصير في المتصفح، مثلاً {link:3}، أو امسح رمز QR من صفحة التطبيق.', 'Open the short link in the browser, e.g. {link:3}, or scan the QR code on the app page.', 'Kurzlink im Browser öffnen, z. B. {link:3}, oder den QR-Code der App-Seite scannen.'),
+    step('عند انتهاء التحميل اضغط على الملف ← إذا سألك اختر «الإعدادات» ← فعّل «السماح من هذا المصدر» ← ارجع.', 'When the download ends tap the file → if asked tap “Settings” → allow “from this source” → go back.', 'Nach dem Download die Datei antippen → bei Nachfrage „Einstellungen“ → „Aus dieser Quelle zulassen“ → zurück.'),
+    step('اضغط <b>تثبيت</b>. إذا ظهر Play Protect اختر «التثبيت على أي حال»: التطبيق موقّع لكنه ليس من Google Play.', 'Tap <b>Install</b>. If Play Protect appears choose “Install anyway”: the app is signed but not from Google Play.', '<b>Installieren</b> tippen. Bei Play Protect „Trotzdem installieren“: die App ist signiert, aber nicht aus Google Play.'),
+  ], 'phone')}
+  ${sec('🖥️', 'Samsung Smart TV', [
+    step('تلفاز Samsung لا يثبّت الملفات من متصفحه. يلزم كمبيوتر بنظام Windows على نفس الشبكة، مرة واحدة.', 'A Samsung TV cannot install files from its browser. You need a Windows PC on the same network, once.', 'Ein Samsung-TV installiert nichts aus dem Browser. Einmalig wird ein Windows-PC im selben Netz gebraucht.'),
+    step('على التلفاز: التطبيقات ← اضغط 1 2 3 4 5 ← فعّل <b>Developer mode</b> واكتب عنوان IP للكمبيوتر، ثم أعد تشغيل التلفاز.', 'On the TV: Apps → press 1 2 3 4 5 → turn <b>Developer mode</b> on and enter the PC’s IP address, then restart the TV.', 'Am TV: Apps → 1 2 3 4 5 drücken → <b>Developer mode</b> an, IP-Adresse des PCs eintragen, TV neu starten.'),
+    step('على الكمبيوتر حمّل ملف التطبيق من {link:5} أو {link:6} واتبع «شرح التثبيت» في صفحة التطبيق.', 'On the PC download the app file from {link:5} or {link:6} and follow the “Install guide” on the app page.', 'Am PC die App-Datei von {link:5} oder {link:6} laden und der „Installationsanleitung“ auf der App-Seite folgen.'),
+  ], 'samsung')}
+  <section class="tip"><h2>${T('بعد التثبيت', 'After installing', 'Nach der Installation')}</h2><p>${T('كل التطبيقات تبحث عن الإصدار الجديد وتحدّث نفسها، فلا تحتاج تكرار هذه الخطوات.', 'Every app looks for new versions and updates itself, so you never repeat these steps.', 'Jede App sucht selbst nach neuen Versionen und aktualisiert sich, die Schritte sind also einmalig.')}</p></section>
+</article>`;
+  return layout({ title: 'Install guide · ' + cfg.site.title.en, body, depth: 1, head: og({ title: 'كيف أثبّت التطبيق؟ · How to install', desc: 'Fire TV · Google TV · Android · Samsung TV', image: `${SITE}/assets/logo.png`, url: `${SITE}/help/` }) });
+}
+
+function appPage(app, rel, hist, content, privacy) {
   const up = '../../';
   const short = `${SITE}/${app.n}`;
   const devices = app.devices.map((d) => `<span class="chip">${DEVICES[d][0]} ${T(DEVICES[d][1], DEVICES[d][2], DEVICES[d][3])}</span>`).join('');
   const install = rel
-    ? `<a class="install" href="${esc(rel.url)}" download>${T('تثبيت', 'Install', 'Installieren')} <small dir="ltr">${mb(rel.size)}</small></a>`
+    ? `<a class="install" href="${esc(rel.url)}"${rel.tvUrl ? ` data-tv="${esc(rel.tvUrl)}" data-tv-size="${mb(rel.tvSize)}"` : ''} download>${T('تثبيت', 'Install', 'Installieren')} <small dir="ltr">${mb(rel.size)}</small></a>`
     : `<span class="install off">${T('لا يوجد إصدار بعد', 'No release yet', 'Noch keine Version')}</span>`;
   const how = app.platform === 'tizen'
     ? `<p class="how">${T(
       'تلفاز Samsung لا يثبّت الملفات من المتصفح: نزّل ملف .wgt على الكمبيوتر وثبّته على التلفاز كما في الشرح.',
       'A Samsung TV cannot install files from its browser: download the .wgt on a computer and install it on the TV as shown in the guide.',
       'Ein Samsung-TV installiert keine Dateien aus dem Browser: lade die .wgt am Computer und installiere sie wie in der Anleitung.')}
+      <a href="${up}help/#samsung">${T('كيف أثبّت؟', 'How to install', 'Anleitung')}</a> ·
       ${app.guide ? `<a href="${esc(app.guide)}">${T('شرح التثبيت', 'Install guide', 'Installationsanleitung')}</a>` : ''}</p>`
     : `<p class="how">${TL(
       `على Fire TV: ثبّت تطبيق Downloader من المتجر واكتب فيه ${app.dl ? app.dl + ' أو ' : ''}{link:${app.n}}. على الجوال: افتح الرابط واسمح بالتثبيت من هذا المصدر.`,
       `On Fire TV: install the Downloader app from the store and type ${app.dl ? app.dl + ' or ' : ''}{link:${app.n}}. On a phone: open the link and allow installs from this source.`,
-      `Auf dem Fire TV: Downloader-App aus dem Store installieren und ${app.dl ? app.dl + ' oder ' : ''}{link:${app.n}} eingeben. Auf dem Handy: Link öffnen und Installation aus dieser Quelle erlauben.`)}</p>`;
+      `Auf dem Fire TV: Downloader-App aus dem Store installieren und ${app.dl ? app.dl + ' oder ' : ''}{link:${app.n}} eingeben. Auf dem Handy: Link öffnen und Installation aus dieser Quelle erlauben.`)}
+      <a href="${up}help/">${T('خطوات التثبيت بالتفصيل', 'Step-by-step install guide', 'Schritt-für-Schritt-Anleitung')}</a></p>`;
   const info = rel
     ? `<section><h3>${T('معلومات', 'About', 'Info')}</h3><dl class="info">
       <dt>${T('الإصدار', 'Version', 'Version')}</dt><dd dir="ltr">${esc(rel.version)}</dd>
@@ -334,6 +410,7 @@ function appPage(app, rel, hist, content) {
       <dt>${T('الحجم', 'Size', 'Größe')}</dt><dd dir="ltr">${mb(rel.size)}</dd>
       <dt>${T('التنزيلات', 'Downloads', 'Downloads')}</dt><dd dir="ltr">${count(rel.downloads)}</dd>
       ${app.minAndroid ? `<dt>${T('يتطلب', 'Requires', 'Benötigt')}</dt><dd dir="ltr">Android ${esc(app.minAndroid)}+</dd>` : ''}
+      ${privacy ? `<dt>${T('الخصوصية', 'Privacy', 'Datenschutz')}</dt><dd><a href="privacy/">${T('سياسة الخصوصية', 'Privacy policy', 'Datenschutzerklärung')}</a></dd>` : ''}
       <dt>${T('الملف', 'File', 'Datei')}</dt><dd dir="ltr"><a href="${esc(rel.page)}">${esc(rel.file)}</a></dd>
     </dl></section>`
     : '';
@@ -357,6 +434,7 @@ function appPage(app, rel, hist, content) {
   </div>
   ${stores}
   ${how}
+  ${screensHtml(app, up)}
   <section><h3>${T('عن التطبيق', 'About this app', 'Über diese App')}</h3><p>${t(app.desc)}</p></section>
   ${featuresHtml(content && content.features)}
   ${historyHtml(hist)}
@@ -370,6 +448,7 @@ function redirectPage(app, rel) {
   return `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>${esc(app.name.en)}${rel ? ' ' + esc(rel.version) : ''}</title>
+${rel && rel.tvUrl ? `<script>if (/AFT|\\bTV\\b|BRAVIA|Chromecast|Leanback|SHIELD|SmartTV/i.test(navigator.userAgent)) location.replace(${JSON.stringify(rel.tvUrl)});</script>` : ''}
 <meta http-equiv="refresh" content="0; url=${esc(target)}">
 <link rel="canonical" href="${esc(target)}">
 ${ogApp(app, rel, `${SITE}/${app.n}`)}
@@ -493,6 +572,7 @@ async function main() {
   fs.mkdirSync(out, { recursive: true });
   fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
   fs.cpSync(path.join(root, 'icons'), path.join(out, 'icons'), { recursive: true });
+  if (fs.existsSync(path.join(root, 'screens'))) fs.cpSync(path.join(root, 'screens'), path.join(out, 'screens'), { recursive: true });
   for (const app of cfg.apps) if (!app.icon) {
     app.icon = `icons/auto-${app.slug}.svg`;
     fs.writeFileSync(path.join(out, app.icon), letterIcon(app));
@@ -508,12 +588,16 @@ async function main() {
     const hist = history(app, list, content && content.history ? '' : await changelog(app), content);
     if (!rel) console.warn(`! ${app.slug}: no release matches tag ${app.tag} + asset ${app.asset}`);
     items.push({ app, rel });
-    write(`apps/${app.slug}/index.html`, appPage(app, rel, hist, content));
+    const pfile = path.join(root, 'content', 'privacy', app.slug + '.md');
+    const privacy = cleanPrivacy(fs.existsSync(pfile) ? fs.readFileSync(pfile, 'utf8') : await repoFile(app, app.privacy || 'PRIVACY.md'));
+    if (privacy) write(`apps/${app.slug}/privacy/index.html`, privacyPage(app, privacy));
+    write(`apps/${app.slug}/index.html`, appPage(app, rel, hist, content, privacy));
     write(`${app.n}/index.html`, redirectPage(app, rel));
     links[app.n] = { slug: app.slug, name: app.name.en, version: rel?.version ?? null, url: rel?.url ?? null };
     console.log(`${String(app.n).padStart(3)}  ${app.slug.padEnd(22)} ${rel ? rel.version.padEnd(10) + rel.file : '(none)'}`);
   }
   write('index.html', indexPage(items));
+  write('help/index.html', helpPage());
   write('links.json', JSON.stringify({ updated: new Date().toISOString(), links }, null, 2) + '\n');
   write('404.html', layout({ title: 'Not found', depth: 0, head: `<base href="${SITE}/">`,
     body: `<section class="tip"><h2>${T('غير موجود', 'Not found', 'Nicht gefunden')}</h2><p><a href="${SITE}/">${T('العودة إلى المتجر', 'Back to the store', 'Zurück zum Store')}</a></p></section>` }));

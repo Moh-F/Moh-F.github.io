@@ -19,6 +19,16 @@
   }
   set(pick());
 
+  // TVs get the smaller TV build where an app has one.
+  var isTV = /AFT|\bTV\b|BRAVIA|Chromecast|Leanback|SHIELD|SmartTV/i.test(navigator.userAgent);
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!isTV) return;
+    [].forEach.call(document.querySelectorAll('[data-tv]'), function (a) {
+      a.href = a.getAttribute('data-tv');
+      var sm = a.querySelector('small'); if (sm) sm.textContent = a.getAttribute('data-tv-size');
+    });
+  });
+
   var toastEl, toastT;
   function toast(text) {
     if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
@@ -66,6 +76,7 @@
     if ((b = e.target.closest('[data-set]'))) { set(b.getAttribute('data-set')); return; }
     if ((b = e.target.closest('[data-copy]'))) { e.preventDefault(); copy(b.getAttribute('data-copy'), b); return; }
     if ((b = e.target.closest('[data-share]'))) { e.preventDefault(); share(b); return; }
+    if ((b = e.target.closest('[data-shot]'))) { sheet('<img class="shot-big" src="' + b.getAttribute('data-shot') + '" alt=""><button class="ib wide" data-close>' + MSG.close[lang()] + '</button>'); e.preventDefault(); return; }
     if ((b = e.target.closest('[data-zoom]'))) { sheet('<div class="qr-big">' + b.innerHTML + '</div><p class="qr-url" dir="ltr">' + b.title.replace(/^https?:\/\//, '') + '</p><button class="ib wide" data-close>' + MSG.close[lang()] + '</button>'); }
   });
   // TV remotes: arrow keys move the focus to the nearest button/link in that direction.

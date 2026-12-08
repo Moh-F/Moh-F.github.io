@@ -109,3 +109,18 @@ details.more[open]>summary::after{transform:rotate(180deg)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:12px}
 .card:focus-visible{outline:3px solid var(--acc);outline-offset:2px;transform:scale(1.02)}
 .install:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--go)}
+.top{gap:.6em}.help{margin-inline-start:auto;color:var(--dim);font-size:.9em;border:1px solid var(--line);border-radius:99px;padding:.25em .9em}
+.help:hover{color:var(--acc);border-color:var(--acc)}
+.guide{border-top:1px solid var(--line);margin-top:1.2em}
+.guide h2{display:flex;align-items:center;gap:.5em}.gi{font-size:1.3em}
+.guide ol{counter-reset:s;list-style:none;padding:0;margin:0}
+.guide ol>li{counter-increment:s;position:relative;padding:.55em 0;padding-inline-start:2.6em;border-bottom:1px dashed var(--line)}
+.guide ol>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:1.8em;height:1.8em;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;display:flex;align-items:center;justify-content:center}
+.jump{margin:.6em 0}
+.shots{display:flex;gap:.6em;overflow-x:auto;padding:.4em 0 .8em;scroll-snap-type:x mandatory}
+.shot{flex:none;border:1px solid var(--line);border-radius:14px;padding:0;background:none;cursor:zoom-in;scroll-snap-align:start;overflow:hidden}
+.shot img{height:200px;display:block}
+.sheet:has(.shot-big){width:min(1100px,100%)}
+.shot-big{width:100%;border-radius:12px;display:block}
+.doc{line-height:1.7}.doc h4{margin:1em 0 .3em}
+@media (max-width:560px){.help{display:none}.shot img{height:160px}}
