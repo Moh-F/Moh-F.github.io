@@ -124,3 +124,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .shot-big{width:100%;border-radius:12px;display:block}
 .doc{line-height:1.7}.doc h4{margin:1em 0 .3em}
 @media (max-width:560px){.help{display:none}.shot img{height:160px}}
+[hidden]{display:none!important}
+.ico{position:relative;flex:none;display:block;line-height:0}
+.badge{position:absolute;top:-9px;inset-inline-start:-9px;z-index:1;background:#047857;color:#fff;border:2px solid var(--panel);border-radius:99px;padding:.15em .7em;font-size:.78rem;font-weight:700;line-height:1.5;white-space:nowrap;box-shadow:0 2px 8px #0005}
+.badge.up{background:#c2410c}
+.ago{color:var(--text);font-weight:600}

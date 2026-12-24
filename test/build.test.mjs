@@ -155,3 +155,35 @@ test('help page, privacy pages, TV variant and share previews are built', () => 
   assert.match(r1, /og:image" content="https:\/\/moh-f\.github\.io\/og\/fa-iptv\.jpg"/);
   assert.doesNotMatch(r1, /rel="canonical"/);
 });
+
+import '../assets/news.js';
+import { firstRelease } from '../scripts/build.mjs';
+const { badge, newest, ago } = globalThis.StoreNews;
+
+test('badge: update for 7 days, new app for 14, gone once that version was seen', () => {
+  const now = Date.parse('2026-12-24T12:00:00Z');
+  const r = { v: '1.2.0', d: '2026-12-20T12:00:00Z', first: '2026-11-27T00:00:00Z' };
+  assert.equal(badge(r, undefined, now), 'update');
+  assert.equal(badge(r, '1.1.0', now), 'update', 'a newer version brings it back');
+  assert.equal(badge(r, '1.2.0', now), '');
+  assert.equal(badge({ ...r, d: '2026-12-17T11:00:00Z' }, undefined, now), '');
+  assert.equal(badge({ ...r, first: '2026-12-20T12:00:00Z' }, undefined, now), 'new');
+  assert.equal(badge({ v: '1', d: '2026-12-12T12:00:00Z', first: '2026-12-12T12:00:00Z' }, undefined, now), 'new');
+  assert.equal(badge({ ...r, first: null }, undefined, now), 'update');
+  assert.equal(badge({}, undefined, now), '');
+});
+
+test('the live lookup in the browser picks the same release as the build', () => {
+  for (const a of cfg.apps) {
+    const list = fixture[a.repo];
+    if (!list) continue;
+    const b = pick(a, list), n = newest(a, list);
+    assert.deepEqual([n.v, n.d, n.url, n.tv || null], [b.version, b.date, b.url, b.tvUrl], a.slug);
+  }
+});
+
+test('first release date is unknown for a rolling tag; relative time uses western digits', () => {
+  assert.equal(firstRelease(app('mawaqit-home'), fixture['Moh-F/Mawaqit-Home']), null);
+  assert.ok(firstRelease(app('fa-iptv'), fixture['Moh-F/FA-IPTV']));
+  assert.match(ago('2026-12-24T00:00:00Z', 'ar', Date.parse('2026-12-24T05:00:00Z')), /5/);
+});

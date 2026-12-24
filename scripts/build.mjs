@@ -126,6 +126,14 @@ export function pick(app, list) {
   return null;
 }
 
+// Date of the app's first release, or null when it cannot be known (a rolling tag such as "latest", or a cut-off list).
+export function firstRelease(app, list) {
+  const tag = new RegExp(app.tag);
+  const own = list.filter((r) => !r.draft && !r.prerelease && tag.test(r.tag_name));
+  if (list.length >= 100 || !own.length || own.some((r) => !/\d/.test(r.tag_name))) return null;
+  return own.map((r) => r.published_at).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+}
+
 // Release notes are "ar --- en --- de" in Moh's repos. Anything else is shown as-is in every language.
 export function splitNotes(body) {
   const parts = body.replace(/\r/g, '').split(/\n-{3,}\n/).map((s) => s.trim()).filter(Boolean);
@@ -265,6 +273,7 @@ function layout({ title, body, depth, head = '' }) {
 <link rel="icon" href="${up}assets/logo.svg">
 ${head}
 <script src="${up}assets/lang.js"></script>
+<script src="${up}assets/news.js"></script>
 </head>
 <body>
 <header class="top">
@@ -281,13 +290,21 @@ ${body}
 `;
 }
 
+// What assets/news.js needs to show the badge and to look for a newer release live.
+const newsData = (app, rel) => `data-app="${esc(JSON.stringify({
+  slug: app.slug, repo: app.repo, tag: app.tag, asset: app.asset, tvAsset: app.tvAsset, versionFrom: app.versionFrom,
+  v: rel?.version, d: rel?.date, first: rel?.first,
+}))}"`;
+const iconHtml = (app, up, big) => `<span class="ico"><img class="icon${big ? ' big' : ''}" src="${up}${app.icon}" alt=""${big ? '' : ' loading="lazy"'}>
+    <span class="badge" data-badge="new" hidden>${T('جديد', 'New', 'Neu')}</span><span class="badge up" data-badge="update" hidden>${T('تحديث', 'Update', 'Update')}</span></span>`;
+
 function card(app, rel, up) {
-  return `<a class="card" href="${up}apps/${app.slug}/">
-  <img class="icon" src="${up}${app.icon}" alt="" loading="lazy">
+  return `<a class="card" ${newsData(app, rel)} href="${up}apps/${app.slug}/">
+  ${iconHtml(app, up)}
   <div class="meta">
     <b>${t(app.name)}</b>
     <small>${t(app.short)}</small>
-    <small class="sub">${t(app.category)}${rel ? ` · v${esc(rel.version)}` : ''}</small>
+    <small class="sub">${t(app.category)}${rel ? ` · <bdi dir="ltr">v<span data-f="version">${esc(rel.version)}</span></bdi>` : ''}<span class="ago" hidden> · ${T('', '', '')}</span></small>
   </div>
   <span class="num" title="${esc(HOST)}/${app.n}">${app.n}</span>
 </a>`;
@@ -408,19 +425,19 @@ function appPage(app, rel, hist, content, privacy) {
       <a href="${up}help/">${T('خطوات التثبيت بالتفصيل', 'Step-by-step install guide', 'Schritt-für-Schritt-Anleitung')}</a></p>`;
   const info = rel
     ? `<section><h3>${T('معلومات', 'About', 'Info')}</h3><dl class="info">
-      <dt>${T('الإصدار', 'Version', 'Version')}</dt><dd dir="ltr">${esc(rel.version)}</dd>
-      <dt>${T('آخر تحديث', 'Updated', 'Aktualisiert')}</dt><dd dir="ltr">${day(rel.date)}</dd>
-      <dt>${T('الحجم', 'Size', 'Größe')}</dt><dd dir="ltr">${mb(rel.size)}</dd>
+      <dt>${T('الإصدار', 'Version', 'Version')}</dt><dd dir="ltr" data-f="version">${esc(rel.version)}</dd>
+      <dt>${T('آخر تحديث', 'Updated', 'Aktualisiert')}</dt><dd dir="ltr" data-f="date">${day(rel.date)}</dd>
+      <dt>${T('الحجم', 'Size', 'Größe')}</dt><dd dir="ltr" data-f="size">${mb(rel.size)}</dd>
       <dt>${T('التنزيلات', 'Downloads', 'Downloads')}</dt><dd dir="ltr">${count(rel.downloads)}</dd>
       ${app.minAndroid ? `<dt>${T('يتطلب', 'Requires', 'Benötigt')}</dt><dd dir="ltr">Android ${esc(app.minAndroid)}+</dd>` : ''}
       ${privacy ? `<dt>${T('الخصوصية', 'Privacy', 'Datenschutz')}</dt><dd><a href="privacy/">${T('سياسة الخصوصية', 'Privacy policy', 'Datenschutzerklärung')}</a></dd>` : ''}
-      <dt>${T('الملف', 'File', 'Datei')}</dt><dd dir="ltr"><a href="${esc(rel.page)}">${esc(rel.file)}</a></dd>
+      <dt>${T('الملف', 'File', 'Datei')}</dt><dd dir="ltr"><a data-f="file" href="${esc(rel.page)}">${esc(rel.file)}</a></dd>
     </dl></section>`
     : '';
   const stores = app.stores ? `<div class="stores">${Object.entries(app.stores).map(([k, u]) => `<a class="chip" href="${esc(u)}">${esc(k)}</a>`).join('')}</div>` : '';
-  const body = `<article class="app">
+  const body = `<article class="app" data-page ${newsData(app, rel)}>
   <div class="hero">
-    <img class="icon big" src="${up}${app.icon}" alt="">
+    ${iconHtml(app, up, true)}
     <div>
       <h1>${t(app.name)}</h1>
       <p class="dev">${esc(app.developer || cfg.site.developer)} · ${t(app.category)}</p>
@@ -600,6 +617,7 @@ async function main() {
   for (const app of cfg.apps) {
     const list = await releases(app.repo);
     const rel = pick(app, list);
+    if (rel) rel.first = firstRelease(app, list);
     const cfile = path.join(root, 'content', app.slug + '.json');
     const content = fs.existsSync(cfile) ? JSON.parse(fs.readFileSync(cfile, 'utf8')) : null;
     const hist = history(app, list, content && content.history ? '' : await changelog(app), content);
