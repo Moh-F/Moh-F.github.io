@@ -17,6 +17,7 @@ Built by `scripts/build.mjs` from `apps.json` + GitHub Releases; `.github/workfl
 - Share previews: `og/<slug>.jpg` cards (1200x630) drawn by `node scripts/og-cards.js` (Playwright, run locally, commit); redirect pages have og tags, JS redirect, meta refresh only in noscript, no canonical (crawlers followed it to the APK).
 - Store page: search (names, numbers, Arabic letter forms) + device filter in `assets/find.js`, "Latest updates" (4), installable (manifest + `assets/sw.js`, network first).
 - Icon badges (`assets/news.js`): "Update" 7 days after a release, "New" for an app's first 14 days; hidden per version once the visitor opens the app page (localStorage `seen`). Release data is refreshed live in the browser (cache 15 min), since schedules run only every ~5 h; `newest()` must choose the same release as `pick()` (tested).
+- User guides: `content/guides/<slug>.json` is the only source, for the page `/apps/<slug>/guide/` and for `/guides/<slug>.json` (meant for a help screen inside the apps, not built yet). Button names are `[[string_key]]`, filled by `scripts/guide-labels.mjs`; `checked` = app version verified. Published features only, no screenshots. Topic ids are public links: do not rename them.
 - Release notes in app repos are `ar --- en --- de`; anything else is shown as-is.
 
 ## Store app (`android/`, "Moh Store" / «متجر Moh», `com.mohdev.store`)
