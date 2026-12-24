@@ -1,0 +1,336 @@
+{
+ "checked": "1.14.0",
+ "ui": "ar",
+ "intro": {
+  "ar": "لوحة أوقات صلاة لتلفاز Samsung، ترفع الأذان وتقرأ القرآن. أي سهم أو OK يُظهر الشريط، والزر الأحمر يفتح [[settings]].",
+  "en": "A prayer times board for Samsung TVs that plays the adhan and the Quran. Any arrow or OK shows the strip, the red key opens [[settings]]. The app itself is in Arabic only, so every button is written here with its meaning and the Arabic words on the screen.",
+  "de": "Eine Gebetszeiten-Tafel für Samsung-TVs, die Adhan und Koran abspielt. Jede Pfeiltaste oder OK zeigt die Leiste, die rote Taste öffnet [[settings]]. Die App selbst gibt es nur auf Arabisch. Jede Taste steht hier deshalb mit ihrer Bedeutung und den arabischen Wörtern vom Bildschirm."
+ },
+ "topics": [
+  {
+   "id": "mosque",
+   "i": "🕌",
+   "title": {
+    "ar": "اختيار مسجدك",
+    "en": "Choose your mosque",
+    "de": "Deine Moschee wählen"
+   },
+   "steps": [
+    {
+     "ar": "ابحث عن مسجدك على mawaqit.net وانسخ رابط صفحته.",
+     "en": "Find your mosque on mawaqit.net and note the address of its page.",
+     "de": "Moschee auf mawaqit.net suchen und die Adresse ihrer Seite notieren."
+    },
+    {
+     "ar": "اضغط الزر الأحمر، ثم [[screen]] ← [[link]] واكتب الرابط.",
+     "en": "Press the red key, then [[screen]] → [[link]] and enter the address.",
+     "de": "Rote Taste drücken, dann [[screen]] → [[link]] und die Adresse eingeben."
+    },
+    {
+     "ar": "تظهر أوقات المسجد خلال لحظات. الزر الأزرق يحدّثها يدوياً.",
+     "en": "The mosque’s times appear in a moment. The blue key refreshes them by hand.",
+     "de": "Die Zeiten erscheinen gleich. Die blaue Taste lädt sie von Hand neu."
+    }
+   ]
+  },
+  {
+   "id": "remote",
+   "i": "🎮",
+   "title": {
+    "ar": "أزرار الريموت",
+    "en": "Remote control keys",
+    "de": "Tasten der Fernbedienung"
+   },
+   "steps": [
+    {
+     "ar": "الأحمر: [[settings]]. الأخضر: القرآن. الأصفر: الأذكار. الأزرق: تحديث الأوقات.",
+     "en": "Red: [[settings]]. Green: Quran. Yellow: adhkar. Blue: refresh the times.",
+     "de": "Rot: [[settings]]. Grün: Koran. Gelb: Adhkar. Blau: Zeiten neu laden."
+    },
+    {
+     "ar": "Info يعرض أوقات اليوم كاملة مع الإقامة.",
+     "en": "Info lists all of today’s times with the iqama.",
+     "de": "Info zeigt alle Zeiten von heute mit Iqama."
+    },
+    {
+     "ar": "زر الرجوع لا يغلق التطبيق، حتى يبقى جاهزاً للأذان.",
+     "en": "Back does not close the app, so it stays ready for the adhan.",
+     "de": "Zurück schließt die App nicht, damit sie für den Adhan bereit bleibt."
+    }
+   ]
+  },
+  {
+   "id": "adhan",
+   "i": "🔊",
+   "title": {
+    "ar": "الأذان وصوته",
+    "en": "The adhan and its volume",
+    "de": "Adhan und Lautstärke"
+   },
+   "steps": [
+    {
+     "ar": "الأذان مفعّل من البداية. خياراته في [[settings]] ← [[adhan]].",
+     "en": "The adhan is on from the start. Its options are in [[settings]] → [[adhan]].",
+     "de": "Der Adhan ist von Anfang an ein. Seine Optionen: [[settings]] → [[adhan]]."
+    },
+    {
+     "ar": "اختر [[voice]] و[[fajrVoice]] و[[which]].",
+     "en": "Choose [[voice]], [[fajrVoice]] and [[which]].",
+     "de": "[[voice]], [[fajrVoice]] und [[which]] wählen."
+    },
+    {
+     "ar": "[[tvVol]] رقم من عدّاد التلفاز نفسه، ويرجع الصوت كما كان بعد الأذان.",
+     "en": "[[tvVol]] is a number on the TV’s own volume scale; the volume goes back afterwards.",
+     "de": "[[tvVol]] ist eine Zahl der TV-Lautstärke. Danach ist sie wieder wie vorher."
+    },
+    {
+     "ar": "جرّبه من [[tv]] ← [[test]].",
+     "en": "Try it in [[tv]] → [[test]].",
+     "de": "Ausprobieren: [[tv]] → [[test]]."
+    }
+   ],
+   "note": {
+    "ar": "زر الرجوع يوقف الأذان.",
+    "en": "Back stops the adhan.",
+    "de": "Zurück stoppt den Adhan."
+   }
+  },
+  {
+   "id": "auto-open",
+   "i": "⏰",
+   "title": {
+    "ar": "الأذان وأنت تشاهد شيئاً آخر",
+    "en": "Adhan while you watch something else",
+    "de": "Adhan, während etwas anderes läuft"
+   },
+   "steps": [
+    {
+     "ar": "اترك [[autoOpen]] مفعّلاً في [[adhan]]. يفتح التطبيق قبل الأذان بثوانٍ.",
+     "en": "Leave [[autoOpen]] on in [[adhan]]. The app opens a few seconds before the adhan.",
+     "de": "[[autoOpen]] in [[adhan]] eingeschaltet lassen. Die App öffnet einige Sekunden vor dem Adhan."
+    },
+    {
+     "ar": "[[goBack]] يعيدك بعده إلى ما كنت تشاهده.",
+     "en": "[[goBack]] then returns you to what you were watching.",
+     "de": "[[goBack]] bringt dich danach zurück."
+    },
+    {
+     "ar": "للتأكد اختر [[tryOpen]] من الشريط، ثم افتح أي تطبيق وانتظر دقيقتين.",
+     "en": "To check, choose [[tryOpen]] in the strip, open any other app and wait two minutes.",
+     "de": "Zum Prüfen [[tryOpen]] in der Leiste wählen, eine andere App öffnen und zwei Minuten warten."
+    }
+   ],
+   "note": {
+    "ar": "لازم يكون التلفاز شغّالاً. التطبيق لا يستطيع إيقاظه من وضع الاستعداد.",
+    "en": "The TV must be on. The app cannot wake it from standby.",
+    "de": "Der TV muss an sein. Die App kann ihn nicht aus dem Standby wecken."
+   }
+  },
+  {
+   "id": "quran",
+   "i": "📖",
+   "title": {
+    "ar": "الاستماع للقرآن وجدولته",
+    "en": "Listen to and schedule the Quran",
+    "de": "Koran hören und planen"
+   },
+   "steps": [
+    {
+     "ar": "الزر الأخضر يفتح القرآن مباشرة.",
+     "en": "The green key opens the Quran directly.",
+     "de": "Die grüne Taste öffnet direkt den Koran."
+    },
+    {
+     "ar": "لقراءة يومية: [[settings]] ← [[quran]] ← [[addSched]]، واختر السورة والوقت والأيام.",
+     "en": "For a daily recitation: [[settings]] → [[quran]] → [[addSched]], then choose surah, time and days.",
+     "de": "Für tägliches Hören: [[settings]] → [[quran]] → [[addSched]], dann Sure, Uhrzeit und Tage wählen."
+    },
+    {
+     "ar": "أثناء القراءة: OK إيقاف مؤقت، والأسهم للآية التالية أو السابقة، والرجوع ينهيها.",
+     "en": "While it plays: OK pauses, the arrows go to the next or previous verse, Back ends it.",
+     "de": "Während der Wiedergabe: OK pausiert, die Pfeile wechseln den Vers, Zurück beendet."
+    }
+   ],
+   "note": {
+    "ar": "لتغيير القارئ: [[quran]] ← [[reciter]].",
+    "en": "To change the reciter: [[quran]] → [[reciter]].",
+    "de": "Rezitator ändern: [[quran]] → [[reciter]]."
+   }
+  },
+  {
+   "id": "look",
+   "i": "🎨",
+   "title": {
+    "ar": "شكل الشاشة وحمايتها",
+    "en": "Look and screen protection",
+    "de": "Aussehen und Bildschirmschutz"
+   },
+   "steps": [
+    {
+     "ar": "[[screen]] لإظهار البطاقات وتغيير حجمها والخلفية.",
+     "en": "[[screen]] shows cards and sets their size and the background.",
+     "de": "[[screen]] zeigt Karten und bestimmt Größe und Hintergrund."
+    },
+    {
+     "ar": "[[theme]] للألوان ونوع الخط.",
+     "en": "[[theme]] holds the colours and the typeface.",
+     "de": "[[theme]] enthält Farben und Schriftart."
+    },
+    {
+     "ar": "[[protect]] للتعتيم ليلاً وحماية الشاشة من العلامات الثابتة.",
+     "en": "[[protect]] dims at night and protects the screen from burn-in.",
+     "de": "[[protect]] dimmt nachts und schützt vor Einbrennen."
+    }
+   ]
+  },
+  {
+   "id": "ramadan",
+   "i": "🌙",
+   "title": {
+    "ar": "رمضان",
+    "en": "Ramadan",
+    "de": "Ramadan"
+   },
+   "steps": [
+    {
+     "ar": "افتح [[settings]] ← [[ramadan]].",
+     "en": "Open [[settings]] → [[ramadan]].",
+     "de": "[[settings]] → [[ramadan]] öffnen."
+    },
+    {
+     "ar": "اختر أن يعمل تلقائياً في الشهر، أو دائماً، أو أبداً.",
+     "en": "Choose whether it works automatically during the month, always or never.",
+     "de": "Wählen, ob er automatisch im Monat, immer oder nie aktiv ist."
+    }
+   ]
+  },
+  {
+   "id": "trouble",
+   "i": "🛠️",
+   "title": {
+    "ar": "الأوقات لا تظهر أو تريد التحديث",
+    "en": "No times, or you want to update",
+    "de": "Keine Zeiten oder Update gewünscht"
+   },
+   "steps": [
+    {
+     "ar": "رسالة حمراء تعني أن صفحة المسجد لم تُقرأ. راجع الإنترنت، ثم [[screen]] ← [[link]].",
+     "en": "A red message means the mosque’s page could not be read. Check the internet, then [[screen]] → [[link]].",
+     "de": "Eine rote Meldung heißt: Die Seite der Moschee konnte nicht gelesen werden. Internet prüfen, dann [[screen]] → [[link]]."
+    },
+    {
+     "ar": "التطبيق يحدّث نفسه. لتحديثه فوراً: [[settings]] ← [[update]] ← [[updNow]].",
+     "en": "The app updates itself. To do it now: [[settings]] → [[update]] → [[updNow]].",
+     "de": "Die App aktualisiert sich selbst. Sofort: [[settings]] → [[update]] → [[updNow]]."
+    }
+   ]
+  }
+ ],
+ "labels": {
+  "addSched": {
+   "ar": "إضافة قراءة مجدولة",
+   "en": "Add a scheduled recitation · إضافة قراءة مجدولة",
+   "de": "Geplante Rezitation hinzufügen · إضافة قراءة مجدولة"
+  },
+  "adhan": {
+   "ar": "الأذان والدعاء",
+   "en": "Adhan & du’a · الأذان والدعاء",
+   "de": "Adhan & Dua · الأذان والدعاء"
+  },
+  "autoOpen": {
+   "ar": "فتح التطبيق تلقائياً وقت الأذان",
+   "en": "Open the app at adhan time · فتح التطبيق تلقائياً وقت الأذان",
+   "de": "App zum Adhan öffnen · فتح التطبيق تلقائياً وقت الأذان"
+  },
+  "fajrVoice": {
+   "ar": "صوت أذان الفجر",
+   "en": "Fajr adhan voice · صوت أذان الفجر",
+   "de": "Stimme beim Fadschr · صوت أذان الفجر"
+  },
+  "goBack": {
+   "ar": "الرجوع لما كان يُعرض بعد الأذان",
+   "en": "Return after the adhan · الرجوع لما كان يُعرض بعد الأذان",
+   "de": "Nach dem Adhan zurückkehren · الرجوع لما كان يُعرض بعد الأذان"
+  },
+  "link": {
+   "ar": "رابط صفحة المسجد (Mawaqit)",
+   "en": "Mosque page address · رابط صفحة المسجد (Mawaqit)",
+   "de": "Adresse der Moschee-Seite · رابط صفحة المسجد (Mawaqit)"
+  },
+  "protect": {
+   "ar": "حماية الشاشة والتعتيم الليلي",
+   "en": "Screen protection & night dimming · حماية الشاشة والتعتيم الليلي",
+   "de": "Bildschirmschutz & Nachtdimmen · حماية الشاشة والتعتيم الليلي"
+  },
+  "quran": {
+   "ar": "القرآن الكريم",
+   "en": "Quran · القرآن الكريم",
+   "de": "Koran · القرآن الكريم"
+  },
+  "ramadan": {
+   "ar": "وضع رمضان",
+   "en": "Ramadan mode · وضع رمضان",
+   "de": "Ramadan-Modus · وضع رمضان"
+  },
+  "reciter": {
+   "ar": "القارئ الافتراضي",
+   "en": "Default reciter · القارئ الافتراضي",
+   "de": "Standard-Rezitator · القارئ الافتراضي"
+  },
+  "screen": {
+   "ar": "الشاشة والبطاقات",
+   "en": "Screen & cards · الشاشة والبطاقات",
+   "de": "Bildschirm & Karten · الشاشة والبطاقات"
+  },
+  "settings": {
+   "ar": "الإعدادات",
+   "en": "Settings · الإعدادات",
+   "de": "Einstellungen · الإعدادات"
+  },
+  "test": {
+   "ar": "تجربة الأذان الآن",
+   "en": "Test the adhan now · تجربة الأذان الآن",
+   "de": "Adhan jetzt testen · تجربة الأذان الآن"
+  },
+  "theme": {
+   "ar": "المظهر والخطوط",
+   "en": "Look & fonts · المظهر والخطوط",
+   "de": "Aussehen & Schrift · المظهر والخطوط"
+  },
+  "tryOpen": {
+   "ar": "تجربة الفتح التلقائي",
+   "en": "Test automatic opening · تجربة الفتح التلقائي",
+   "de": "Automatisches Öffnen testen · تجربة الفتح التلقائي"
+  },
+  "tv": {
+   "ar": "التلفاز والريموت",
+   "en": "TV & remote · التلفاز والريموت",
+   "de": "TV & Fernbedienung · التلفاز والريموت"
+  },
+  "tvVol": {
+   "ar": "صوت التلفاز وقت الأذان",
+   "en": "TV volume for the adhan · صوت التلفاز وقت الأذان",
+   "de": "TV-Lautstärke beim Adhan · صوت التلفاز وقت الأذان"
+  },
+  "updNow": {
+   "ar": "تحديث الآن",
+   "en": "Update now · تحديث الآن",
+   "de": "Jetzt aktualisieren · تحديث الآن"
+  },
+  "update": {
+   "ar": "تحديث التطبيق",
+   "en": "App update · تحديث التطبيق",
+   "de": "App-Update · تحديث التطبيق"
+  },
+  "voice": {
+   "ar": "صوت الأذان",
+   "en": "Adhan voice · صوت الأذان",
+   "de": "Adhan-Stimme · صوت الأذان"
+  },
+  "which": {
+   "ar": "الصلوات التي يُرفع لها الأذان",
+   "en": "Prayers with adhan · الصلوات التي يُرفع لها الأذان",
+   "de": "Gebete mit Adhan · الصلوات التي يُرفع لها الأذان"
+  }
+ }
+}
