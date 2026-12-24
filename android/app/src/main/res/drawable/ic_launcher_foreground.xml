@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="64" android:viewportHeight="64">
+    <!-- the shopping bag of the online store (assets/logo.svg), inside the safe zone -->
+    <group android:pivotX="32" android:pivotY="32" android:scaleX="0.8" android:scaleY="0.8" android:translateY="-1">
+        <path android:pathData="M18 24h28l-3 24a4 4 0 0 1-4 3.5H25A4 4 0 0 1 21 48z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="18" android:startY="20" android:endX="46" android:endY="52" android:startColor="#FF22D3EE" android:endColor="#FF34D399" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M25 24v-3a7 7 0 0 1 14 0v3" android:strokeColor="#22D3EE" android:strokeWidth="4" android:strokeLineCap="round" />
+        <path android:pathData="M32 31v11m-5-5 5 5 5-5" android:strokeColor="#0B1220" android:strokeWidth="3.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+</vector>

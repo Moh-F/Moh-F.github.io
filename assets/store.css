@@ -129,3 +129,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .badge{position:absolute;top:-9px;inset-inline-start:-9px;z-index:1;background:#047857;color:#fff;border:2px solid var(--panel);border-radius:99px;padding:.15em .7em;font-size:.78rem;font-weight:700;line-height:1.5;white-space:nowrap;box-shadow:0 2px 8px #0005}
 .badge.up{background:#c2410c}
 .ago{color:var(--text);font-weight:600}
+.finder{margin:.4em 0 1em;display:flex;flex-direction:column;gap:.7em}
+.finder input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:99px;padding:.75em 1.3em;font:inherit;outline:none}
+.finder input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.finder button.chip{background:none;font:inherit;font-size:.88em;cursor:pointer;padding:.35em 1em}
+.finder button.chip.on{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.none{text-align:center;color:var(--dim);padding:2em}
+.inapp{border-color:var(--go);color:var(--go);font-weight:600}
+.getapp{display:flex;align-items:center;gap:1.1em;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 22%,var(--panel)),color-mix(in srgb,var(--go) 22%,var(--panel)));border:1px solid var(--line);border-radius:22px;padding:1.1em 1.3em;margin-bottom:1.2em}
+.getapp img{width:72px;height:72px;border-radius:22%;flex:none}
+.getapp h2{margin:0}.getapp p{margin:.1em 0;color:var(--dim)}
+.getapp-go{margin-inline-start:auto;display:flex;flex-direction:column;align-items:center;gap:.4em}
+.news{display:flex;gap:.8em;padding:.8em;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.news:hover{border-color:var(--acc)}
+.news img{width:44px;height:44px;border-radius:22%;flex:none}
+.news small{color:var(--dim)}.news p{margin:.2em 0 0;color:var(--dim);font-size:.88em;line-height:1.5}
+@media (max-width:560px){.getapp{flex-wrap:wrap}.getapp>div:nth-child(2){flex:1}.getapp-go{width:100%;align-items:stretch;text-align:center}.finder .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-1.2em;padding-inline:1.2em;scrollbar-width:none}.finder .chip{white-space:nowrap}}

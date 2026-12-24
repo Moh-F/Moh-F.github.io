@@ -15,9 +15,22 @@
   function set(l) {
     var h = document.documentElement;
     h.setAttribute('data-l', l); h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr';
+    hints();
     try { localStorage.setItem('lang', l); } catch (e) {}
   }
+  // Placeholders cannot hold three languages like the texts do.
+  function hints() { [].forEach.call(document.querySelectorAll('[data-hint-ar]'), function (i) { i.placeholder = i.getAttribute('data-hint-' + lang()); }); }
   set(pick());
+  document.addEventListener('DOMContentLoaded', hints);
+  // "Open in the store app" works on Android only.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (/Android/i.test(navigator.userAgent)) [].forEach.call(document.querySelectorAll('[data-android]'), function (a) { a.hidden = false; });
+  });
+  // Can be installed like an app, and the last visit still opens without internet.
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    var me = document.currentScript && document.currentScript.src;
+    if (me) navigator.serviceWorker.register(me.replace(/assets\/lang\.js.*$/, 'sw.js')).catch(function () {});
+  }
 
   // TVs get the smaller TV build where an app has one.
   var isTV = /AFT|\bTV\b|BRAVIA|Chromecast|Leanback|SHIELD|SmartTV/i.test(navigator.userAgent);
@@ -84,7 +97,7 @@
   var DIRS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
   function focusables() {
     var root = document.querySelector('.overlay') || document;
-    return [].filter.call(root.querySelectorAll('a[href],button,summary'), function (el) {
+    return [].filter.call(root.querySelectorAll('a[href],button,summary,input'), function (el) {
       var r = el.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0) || el.closest('[data-t]:not([data-t="' + lang() + '"])')) return false;
       for (var d = el.parentElement; d; d = d.parentElement) {  // skip what sits inside a closed <details>
@@ -116,7 +129,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || e.key === 'Backspace' && document.querySelector('.overlay')) { close(); return; }
     var t = e.target;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     var d = DIRS[e.key];
     if (d && move(d[0], d[1])) e.preventDefault();
   });
