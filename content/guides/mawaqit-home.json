@@ -1,0 +1,503 @@
+{
+ "checked": "2.1.404",
+ "ui": "ar",
+ "intro": {
+  "ar": "شاشة رئيسية لجهازك تعرض أوقات مسجدك وتطبيقاتك، وترفع الأذان. كل الخيارات في [[settings]].",
+  "en": "A home screen with your mosque’s prayer times and your apps that also plays the adhan. All options are in [[settings]]. The app itself is in Arabic only, so every button is written here with its meaning and the Arabic words on the screen.",
+  "de": "Ein Startbildschirm mit den Gebetszeiten deiner Moschee und deinen Apps, der auch den Adhan abspielt. Alle Optionen stehen in [[settings]]. Die App selbst gibt es nur auf Arabisch. Jede Taste steht hier deshalb mit ihrer Bedeutung und den arabischen Wörtern vom Bildschirm."
+ },
+ "topics": [
+  {
+   "id": "mosque",
+   "i": "🕌",
+   "title": {
+    "ar": "فتح الإعدادات واختيار مسجدك",
+    "en": "Open the settings and choose your mosque",
+    "de": "Einstellungen öffnen und Moschee wählen"
+   },
+   "steps": [
+    {
+     "ar": "ابحث عن مسجدك على mawaqit.net وانسخ رابط صفحته.",
+     "en": "Find your mosque on mawaqit.net and copy the address of its page.",
+     "de": "Moschee auf mawaqit.net suchen und die Adresse ihrer Seite kopieren."
+    },
+    {
+     "ar": "في التطبيق افتح تصنيف الإعدادات ⚙ في شريط التطبيقات، ثم [[settings]].",
+     "en": "In the app open the settings category ⚙ of the app strip, then [[settings]].",
+     "de": "In der App die Kategorie Einstellungen ⚙ der App-Leiste öffnen, dann [[settings]]."
+    },
+    {
+     "ar": "اختر [[prayer]] ← [[link]] واكتب الرابط كاملاً مع https://",
+     "en": "Choose [[prayer]] → [[link]] and enter the full address including https://",
+     "de": "[[prayer]] → [[link]] wählen und die ganze Adresse mit https:// eingeben."
+    }
+   ],
+   "note": {
+    "ar": "الأوقات تأتي من صفحة المسجد فقط. التطبيق لا يحسب أوقاتاً بديلة.",
+    "en": "Times come only from the mosque’s page. The app never calculates its own.",
+    "de": "Die Zeiten kommen nur von der Seite der Moschee. Die App berechnet keine eigenen."
+   }
+  },
+  {
+   "id": "adhan",
+   "i": "🔊",
+   "title": {
+    "ar": "تشغيل الأذان",
+    "en": "Turn the adhan on",
+    "de": "Adhan einschalten"
+   },
+   "steps": [
+    {
+     "ar": "الأذان متوقف في البداية. افتح [[settings]] ← [[prayer]] ← [[adhanMenu]].",
+     "en": "The adhan is off at first. Open [[settings]] → [[prayer]] → [[adhanMenu]].",
+     "de": "Der Adhan ist zuerst aus. [[settings]] → [[prayer]] → [[adhanMenu]] öffnen."
+    },
+    {
+     "ar": "فعّل [[adhanOn]]، ثم اختر [[voice]] و[[which]].",
+     "en": "Switch on [[adhanOn]], then choose [[voice]] and [[which]].",
+     "de": "[[adhanOn]] einschalten, dann [[voice]] und [[which]] wählen."
+    },
+    {
+     "ar": "اسمح بـ [[overlay]] ليظهر الأذان فوق التطبيقات الأخرى.",
+     "en": "Allow [[overlay]] so the adhan can appear over other apps.",
+     "de": "[[overlay]] erlauben, damit der Adhan über anderen Apps erscheint."
+    },
+    {
+     "ar": "جرّبه بـ [[test]].",
+     "en": "Try it with [[test]].",
+     "de": "Mit [[test]] ausprobieren."
+    }
+   ],
+   "note": {
+    "ar": "زر الرجوع يوقف الأذان. بعده يعود التطبيق الذي كان مفتوحاً.",
+    "en": "Back stops the adhan. Afterwards the app you were using comes back.",
+    "de": "Zurück stoppt den Adhan. Danach erscheint wieder die vorher geöffnete App."
+   }
+  },
+  {
+   "id": "volume",
+   "i": "🔉",
+   "title": {
+    "ar": "مستوى صوت الأذان",
+    "en": "Adhan volume",
+    "de": "Lautstärke des Adhans"
+   },
+   "steps": [
+    {
+     "ar": "في [[adhanMenu]] افتح [[tvVol]] واختر الرقم كما يظهر على عدّاد التلفاز.",
+     "en": "In [[adhanMenu]] open [[tvVol]] and choose the number as shown on the TV’s own volume display.",
+     "de": "In [[adhanMenu]] [[tvVol]] öffnen und die Zahl wie in der Lautstärkeanzeige des TVs wählen."
+    },
+    {
+     "ar": "لصوت أهدأ فجراً استخدم [[fajrVol]].",
+     "en": "For a quieter Fajr use [[fajrVol]].",
+     "de": "Für einen leiseren Fadschr [[fajrVol]] benutzen."
+    },
+    {
+     "ar": "جرّب المستوى بـ [[test]]. يرجع الصوت كما كان بعد الأذان.",
+     "en": "Check the level with [[test]]. The volume goes back afterwards.",
+     "de": "Mit [[test]] prüfen. Danach ist die Lautstärke wieder wie vorher."
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "i": "☰",
+   "title": {
+    "ar": "ترتيب التطبيقات والمفضلة",
+    "en": "Arrange apps and favourites",
+    "de": "Apps und Favoriten ordnen"
+   },
+   "steps": [
+    {
+     "ar": "اضغط OK مطوّلاً على أي تطبيق في الشريط.",
+     "en": "Hold OK on any app in the strip.",
+     "de": "OK auf einer App in der Leiste gedrückt halten."
+    },
+    {
+     "ar": "اختر [[addFav]] أو [[move]] أو [[hide]].",
+     "en": "Choose [[addFav]], [[move]] or [[hide]].",
+     "de": "[[addFav]], [[move]] oder [[hide]] wählen."
+    },
+    {
+     "ar": "حجم الأيقونات وشكل الشريط من [[settings]] ← [[strip]].",
+     "en": "Icon size and strip style are in [[settings]] → [[strip]].",
+     "de": "Symbolgröße und Aussehen der Leiste: [[settings]] → [[strip]]."
+    }
+   ]
+  },
+  {
+   "id": "quran",
+   "i": "📖",
+   "title": {
+    "ar": "الاستماع للقرآن وجدولته",
+    "en": "Listen to and schedule the Quran",
+    "de": "Koran hören und planen"
+   },
+   "steps": [
+    {
+     "ar": "للاستماع الآن: [[settings]] ← [[quran]] ← [[listen]].",
+     "en": "To listen now: [[settings]] → [[quran]] → [[listen]].",
+     "de": "Jetzt hören: [[settings]] → [[quran]] → [[listen]]."
+    },
+    {
+     "ar": "لقراءة في وقت ثابت: [[schedule]] ← [[addSched]]، ثم اختر السورة والوقت والأيام.",
+     "en": "For a fixed time: [[schedule]] → [[addSched]], then choose surah, time and days.",
+     "de": "Zu fester Zeit: [[schedule]] → [[addSched]], dann Sure, Uhrzeit und Tage wählen."
+    },
+    {
+     "ar": "[[templates]] تحتوي جداول شائعة مثل الكهف يوم الجمعة.",
+     "en": "[[templates]] offers common schedules such as Al-Kahf on Friday.",
+     "de": "[[templates]] enthält übliche Pläne wie Al-Kahf am Freitag."
+    },
+    {
+     "ar": "أثناء القراءة: OK إيقاف مؤقت، والرجوع ينهيها.",
+     "en": "While it plays: OK pauses, Back ends it.",
+     "de": "Während der Wiedergabe: OK pausiert, Zurück beendet."
+    }
+   ],
+   "note": {
+    "ar": "أذكار الصباح والمساء والنوم في نفس المكان تحت [[azkar]].",
+    "en": "Morning, evening and bedtime adhkar are in the same place under [[azkar]].",
+    "de": "Die Adhkar für Morgen, Abend und Schlaf stehen am selben Ort unter [[azkar]]."
+   }
+  },
+  {
+   "id": "look",
+   "i": "🎨",
+   "title": {
+    "ar": "الطقس والخلفية والخط",
+    "en": "Weather, background and font",
+    "de": "Wetter, Hintergrund und Schrift"
+   },
+   "steps": [
+    {
+     "ar": "افتح [[settings]] ← [[screen]].",
+     "en": "Open [[settings]] → [[screen]].",
+     "de": "[[settings]] → [[screen]] öffnen."
+    },
+    {
+     "ar": "[[weather]] لإظهارها أو تغيير شكلها ومدينتها، و[[font]] لنوع الخط وحجمه ولون التحديد.",
+     "en": "[[weather]] shows, hides or restyles the card and sets its city; [[font]] holds typeface, size and selection colour.",
+     "de": "[[weather]] zeigt, verbirgt oder ändert die Karte und ihren Ort, [[font]] enthält Schriftart, Größe und Auswahlfarbe."
+    },
+    {
+     "ar": "التغيير يظهر مباشرة بجانب القائمة.",
+     "en": "Changes show right away beside the menu.",
+     "de": "Änderungen sind sofort neben dem Menü zu sehen."
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "i": "🌙",
+   "title": {
+    "ar": "التعتيم وحماية الشاشة",
+    "en": "Dimming and screen protection",
+    "de": "Dimmen und Bildschirmschutz"
+   },
+   "steps": [
+    {
+     "ar": "افتح [[settings]] ← [[sleep]].",
+     "en": "Open [[settings]] → [[sleep]].",
+     "de": "[[settings]] → [[sleep]] öffnen."
+    },
+    {
+     "ar": "[[night]] يخفّف الإضاءة ليلاً. تستطيع إيقافه من نفس السطر.",
+     "en": "[[night]] lowers the light at night. The same line turns it off.",
+     "de": "[[night]] dunkelt nachts ab. In derselben Zeile ausschaltbar."
+    },
+    {
+     "ar": "[[dream]] تعرض أوقات الصلاة حين تترك الجهاز فترة.",
+     "en": "[[dream]] shows the prayer times when the device is left alone for a while.",
+     "de": "[[dream]] zeigt die Gebetszeiten, wenn das Gerät eine Weile ruht."
+    }
+   ],
+   "note": {
+    "ar": "لا تعتيم حول وقت الأذان.",
+    "en": "There is no dimming around the adhan.",
+    "de": "Rund um den Adhan wird nicht gedimmt."
+   }
+  },
+  {
+   "id": "home",
+   "i": "🏠",
+   "title": {
+    "ar": "جعله الشاشة الرئيسية للجهاز",
+    "en": "Make it the device’s home screen",
+    "de": "Als Startbildschirm festlegen"
+   },
+   "steps": [
+    {
+     "ar": "افتح [[settings]] ← [[device]].",
+     "en": "Open [[settings]] → [[device]].",
+     "de": "[[settings]] → [[device]] öffnen."
+    },
+    {
+     "ar": "فعّل [[isHome]] و[[homeKey]].",
+     "en": "Turn on [[isHome]] and [[homeKey]].",
+     "de": "[[isHome]] und [[homeKey]] einschalten."
+    },
+    {
+     "ar": "ليفتح وحده بعد تشغيل الجهاز اترك [[boot]] مفعّلاً.",
+     "en": "Leave [[boot]] on so it opens by itself after the device starts.",
+     "de": "[[boot]] eingeschaltet lassen, damit sie nach dem Start von selbst öffnet."
+    }
+   ]
+  },
+  {
+   "id": "backup",
+   "i": "💾",
+   "title": {
+    "ar": "نسخة احتياطية من إعداداتك",
+    "en": "Back up your settings",
+    "de": "Einstellungen sichern"
+   },
+   "steps": [
+    {
+     "ar": "افتح [[settings]] ← [[sync]] ← [[backup]].",
+     "en": "Open [[settings]] → [[sync]] → [[backup]].",
+     "de": "[[settings]] → [[sync]] → [[backup]] öffnen."
+    },
+    {
+     "ar": "[[backupNow]] يحفظ كل شيء في ملف على الجهاز.",
+     "en": "[[backupNow]] saves everything to a file on the device.",
+     "de": "[[backupNow]] speichert alles in eine Datei auf dem Gerät."
+    },
+    {
+     "ar": "للاسترجاع اختر [[restore]].",
+     "en": "To bring it back choose [[restore]].",
+     "de": "Zum Wiederherstellen [[restore]] wählen."
+    }
+   ],
+   "note": {
+    "ar": "مفاتيح الوصول وروابط Alexa وHome Assistant لا تُحفظ في النسخة. تكتبها من جديد على جهاز آخر.",
+    "en": "Access keys and the Alexa and Home Assistant links are not part of the backup. Enter them again on another device.",
+    "de": "Zugangsschlüssel sowie Alexa- und Home-Assistant-Links sind nicht in der Sicherung. Auf einem anderen Gerät neu eingeben."
+   }
+  },
+  {
+   "id": "trouble",
+   "i": "🛠️",
+   "title": {
+    "ar": "رسالة حمراء أو الأذان لا يعمل",
+    "en": "Red message or no adhan",
+    "de": "Rote Meldung oder kein Adhan"
+   },
+   "steps": [
+    {
+     "ar": "رسالة حمراء أعلى الشاشة تعني أن صفحة المسجد لم تُقرأ. راجع الإنترنت، ثم الرابط في [[link]].",
+     "en": "A red message at the top means the mosque’s page could not be read. Check the internet, then the address in [[link]].",
+     "de": "Eine rote Meldung oben heißt: Die Seite der Moschee konnte nicht gelesen werden. Internet prüfen, dann die Adresse in [[link]]."
+    },
+    {
+     "ar": "الأذان صامت؟ تأكد من [[adhanOn]] و[[overlay]]، ثم [[test]].",
+     "en": "No adhan? Check [[adhanOn]] and [[overlay]], then [[test]].",
+     "de": "Kein Adhan? [[adhanOn]] und [[overlay]] prüfen, dann [[test]]."
+    },
+    {
+     "ar": "[[status]] في [[maint]] تعرض كل شيء في مكان واحد.",
+     "en": "[[status]] in [[maint]] shows everything in one place.",
+     "de": "[[status]] in [[maint]] zeigt alles auf einen Blick."
+    },
+    {
+     "ar": "حدّث التطبيق من [[maint]] ← [[checkUpd]].",
+     "en": "Update the app in [[maint]] → [[checkUpd]].",
+     "de": "App aktualisieren: [[maint]] → [[checkUpd]]."
+    }
+   ]
+  }
+ ],
+ "labels": {
+  "addFav": {
+   "ar": "إضافة إلى المفضلة",
+   "en": "Add to favourites · إضافة إلى المفضلة",
+   "de": "Zu Favoriten · إضافة إلى المفضلة"
+  },
+  "addSched": {
+   "ar": "إضافة جدول",
+   "en": "Add a schedule · إضافة جدول",
+   "de": "Plan hinzufügen · إضافة جدول"
+  },
+  "adhanMenu": {
+   "ar": "الأذان وصوت المؤذن والتنبيه قبل الصلاة",
+   "en": "Adhan, muezzin and reminder · الأذان وصوت المؤذن والتنبيه قبل الصلاة",
+   "de": "Adhan, Muezzin und Erinnerung · الأذان وصوت المؤذن والتنبيه قبل الصلاة"
+  },
+  "adhanOn": {
+   "ar": "تشغيل الأذان وقت الصلاة",
+   "en": "Play the adhan at prayer time · تشغيل الأذان وقت الصلاة",
+   "de": "Adhan zur Gebetszeit abspielen · تشغيل الأذان وقت الصلاة"
+  },
+  "azkar": {
+   "ar": "الأذكار",
+   "en": "Adhkar · الأذكار",
+   "de": "Adhkar · الأذكار"
+  },
+  "backup": {
+   "ar": "النسخ الاحتياطي وملفات التعريف",
+   "en": "Backup & profiles · النسخ الاحتياطي وملفات التعريف",
+   "de": "Sicherung & Profile · النسخ الاحتياطي وملفات التعريف"
+  },
+  "backupNow": {
+   "ar": "نسخ احتياطي كامل إلى ملف الآن",
+   "en": "Full backup to a file now · نسخ احتياطي كامل إلى ملف الآن",
+   "de": "Jetzt alles in Datei sichern · نسخ احتياطي كامل إلى ملف الآن"
+  },
+  "boot": {
+   "ar": "التشغيل عند إقلاع الجهاز",
+   "en": "Start with the device · التشغيل عند إقلاع الجهاز",
+   "de": "Mit dem Gerät starten · التشغيل عند إقلاع الجهاز"
+  },
+  "checkUpd": {
+   "ar": "فحص التحديث الآن",
+   "en": "Check for updates now · فحص التحديث الآن",
+   "de": "Jetzt nach Updates suchen · فحص التحديث الآن"
+  },
+  "device": {
+   "ar": "التلفاز والجهاز",
+   "en": "TV & device · التلفاز والجهاز",
+   "de": "TV & Gerät · التلفاز والجهاز"
+  },
+  "dream": {
+   "ar": "شاشة توقف الجهاز",
+   "en": "Device screen saver · شاشة توقف الجهاز",
+   "de": "Bildschirmschoner des Geräts · شاشة توقف الجهاز"
+  },
+  "fajrVol": {
+   "ar": "صوت التلفاز لأذان الفجر",
+   "en": "TV volume for Fajr · صوت التلفاز لأذان الفجر",
+   "de": "TV-Lautstärke beim Fadschr · صوت التلفاز لأذان الفجر"
+  },
+  "font": {
+   "ar": "الخط والألوان",
+   "en": "Font & colours · الخط والألوان",
+   "de": "Schrift & Farben · الخط والألوان"
+  },
+  "hide": {
+   "ar": "إخفاء من اللانشر",
+   "en": "Hide from the launcher · إخفاء من اللانشر",
+   "de": "Im Launcher ausblenden · إخفاء من اللانشر"
+  },
+  "homeKey": {
+   "ar": "زر Home في جهاز التحكم يفتح Mawaqit Home",
+   "en": "Home key opens Mawaqit Home · زر Home في جهاز التحكم يفتح Mawaqit Home",
+   "de": "Home-Taste öffnet Mawaqit Home · زر Home في جهاز التحكم يفتح Mawaqit Home"
+  },
+  "isHome": {
+   "ar": "Mawaqit Home هو الشاشة الرئيسية",
+   "en": "Mawaqit Home is the home screen · Mawaqit Home هو الشاشة الرئيسية",
+   "de": "Mawaqit Home ist der Startbildschirm · Mawaqit Home هو الشاشة الرئيسية"
+  },
+  "link": {
+   "ar": "رابط صفحة المسجد (mawaqit)",
+   "en": "Mosque page address · رابط صفحة المسجد (mawaqit)",
+   "de": "Adresse der Moschee-Seite · رابط صفحة المسجد (mawaqit)"
+  },
+  "listen": {
+   "ar": "استمع إلى القرآن الآن",
+   "en": "Listen to the Quran now · استمع إلى القرآن الآن",
+   "de": "Koran jetzt hören · استمع إلى القرآن الآن"
+  },
+  "maint": {
+   "ar": "الصيانة والتحديثات",
+   "en": "Maintenance & updates · الصيانة والتحديثات",
+   "de": "Wartung & Updates · الصيانة والتحديثات"
+  },
+  "move": {
+   "ar": "تحريك",
+   "en": "Move · تحريك",
+   "de": "Verschieben · تحريك"
+  },
+  "night": {
+   "ar": "التعتيم الليلي بين العشاء والفجر",
+   "en": "Night dimming from Isha to Fajr · التعتيم الليلي بين العشاء والفجر",
+   "de": "Nachts dimmen, Ischa bis Fadschr · التعتيم الليلي بين العشاء والفجر"
+  },
+  "overlay": {
+   "ar": "الظهور فوق التطبيقات",
+   "en": "Show over other apps · الظهور فوق التطبيقات",
+   "de": "Über anderen Apps anzeigen · الظهور فوق التطبيقات"
+  },
+  "prayer": {
+   "ar": "الصلاة والأذان",
+   "en": "Prayer & adhan · الصلاة والأذان",
+   "de": "Gebet & Adhan · الصلاة والأذان"
+  },
+  "quran": {
+   "ar": "القرآن والأذكار",
+   "en": "Quran & adhkar · القرآن والأذكار",
+   "de": "Koran & Adhkar · القرآن والأذكار"
+  },
+  "restore": {
+   "ar": "استعادة من الملف",
+   "en": "Restore from the file · استعادة من الملف",
+   "de": "Aus Datei wiederherstellen · استعادة من الملف"
+  },
+  "schedule": {
+   "ar": "القراءة المجدولة",
+   "en": "Scheduled recitation · القراءة المجدولة",
+   "de": "Geplante Rezitation · القراءة المجدولة"
+  },
+  "screen": {
+   "ar": "الشاشة والمظهر",
+   "en": "Screen & look · الشاشة والمظهر",
+   "de": "Bildschirm & Aussehen · الشاشة والمظهر"
+  },
+  "settings": {
+   "ar": "إعدادات Mawaqit Home",
+   "en": "Mawaqit Home settings · إعدادات Mawaqit Home",
+   "de": "Mawaqit-Home-Einstellungen · إعدادات Mawaqit Home"
+  },
+  "sleep": {
+   "ar": "التعتيم وحماية الشاشة",
+   "en": "Dimming & screen protection · التعتيم وحماية الشاشة",
+   "de": "Dimmen & Bildschirmschutz · التعتيم وحماية الشاشة"
+  },
+  "status": {
+   "ar": "لوحة الحالة",
+   "en": "Status board · لوحة الحالة",
+   "de": "Statusübersicht · لوحة الحالة"
+  },
+  "strip": {
+   "ar": "شريط التطبيقات",
+   "en": "App strip · شريط التطبيقات",
+   "de": "App-Leiste · شريط التطبيقات"
+  },
+  "sync": {
+   "ar": "المزامنة والنسخ الاحتياطي",
+   "en": "Sync & backup · المزامنة والنسخ الاحتياطي",
+   "de": "Synchronisierung & Sicherung · المزامنة والنسخ الاحتياطي"
+  },
+  "templates": {
+   "ar": "قوالب جاهزة",
+   "en": "Ready-made schedules · قوالب جاهزة",
+   "de": "Fertige Pläne · قوالب جاهزة"
+  },
+  "test": {
+   "ar": "تجربة الأذان الآن",
+   "en": "Test the adhan now · تجربة الأذان الآن",
+   "de": "Adhan jetzt testen · تجربة الأذان الآن"
+  },
+  "tvVol": {
+   "ar": "صوت التلفاز وقت الأذان",
+   "en": "TV volume for the adhan · صوت التلفاز وقت الأذان",
+   "de": "TV-Lautstärke beim Adhan · صوت التلفاز وقت الأذان"
+  },
+  "voice": {
+   "ar": "صوت المؤذن",
+   "en": "Muezzin’s voice · صوت المؤذن",
+   "de": "Stimme des Muezzins · صوت المؤذن"
+  },
+  "weather": {
+   "ar": "بطاقة الطقس",
+   "en": "Weather card · بطاقة الطقس",
+   "de": "Wetterkarte · بطاقة الطقس"
+  },
+  "which": {
+   "ar": "الصلوات المفعّلة",
+   "en": "Prayers with adhan · الصلوات المفعّلة",
+   "de": "Gebete mit Adhan · الصلوات المفعّلة"
+  }
+ }
+}

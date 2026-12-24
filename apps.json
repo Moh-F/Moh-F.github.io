@@ -9,11 +9,49 @@
       "de": "Moh Apps"
     }
   },
+  "store": {
+    "n": 0,
+    "slug": "moh-store",
+    "repo": "Moh-F/Moh-F.github.io",
+    "platform": "android",
+    "package": "com.mohdev.store",
+    "tag": "^store-v",
+    "asset": "\\.apk$",
+    "changelog": "android/CHANGELOG.md",
+    "icon": "assets/app-192.png",
+    "category": {
+      "ar": "متجر",
+      "en": "Store",
+      "de": "Store"
+    },
+    "devices": [
+      "phone",
+      "tv",
+      "firetv"
+    ],
+    "minAndroid": "7.0",
+    "name": {
+      "ar": "متجر Moh",
+      "en": "Moh Store",
+      "de": "Moh Store"
+    },
+    "short": {
+      "ar": "كل تطبيقات Moh في مكان واحد: تثبيت وتحديث وإزالة",
+      "en": "All Moh apps in one place: install, update and remove",
+      "de": "Alle Moh-Apps an einem Ort: installieren, aktualisieren, entfernen"
+    },
+    "desc": {
+      "ar": "متجر للجوال والتابلت و Android TV و Google TV و Fire TV. يعرف ما هو مثبّت على جهازك، وينبّهك عند صدور إصدار جديد، ويثبّت ويحدّث بضغطة من اللمس أو الريموت، ويعرض كل التطبيقات الأخرى على جهازك لفتحها أو إزالتها.",
+      "en": "A store for phones, tablets, Android TV, Google TV and Fire TV. It knows what is installed on your device, tells you about new versions, installs and updates with one press by touch or remote, and lists every other app on the device to open or remove it.",
+      "de": "Ein Store für Smartphone, Tablet, Android TV, Google TV und Fire TV. Er weiß, was installiert ist, meldet neue Versionen, installiert und aktualisiert mit einem Druck per Touch oder Fernbedienung und listet alle anderen Apps zum Öffnen oder Entfernen."
+    }
+  },
   "apps": [
     {
       "n": 1,
       "dl": "9463687",
       "slug": "fa-iptv",
+      "package": "com.mohdev.faiptv",
       "repo": "Moh-F/FA-IPTV",
       "platform": "android",
       "tag": "^v\\d",
@@ -52,6 +90,7 @@
       "n": 2,
       "dl": "2854950",
       "slug": "mawaqit-home",
+      "package": "com.moh.mawaqithome",
       "repo": "Moh-F/Mawaqit-Home",
       "platform": "android",
       "tag": "^latest$",
@@ -89,6 +128,7 @@
       "n": 3,
       "dl": "6253470",
       "slug": "device-agent",
+      "package": "com.mohdev.deviceagent",
       "repo": "Moh-F/Device-Agent",
       "platform": "android",
       "tag": "^v\\d",
@@ -126,6 +166,7 @@
       "n": 4,
       "dl": "5697087",
       "slug": "mawaqit-alathan",
+      "package": "com.mohdev.alathan",
       "repo": "Moh-F/Mawaqit-Alathan",
       "platform": "android",
       "tag": "^v\\d",

@@ -1,0 +1,252 @@
+{
+ "checked": "1.0.5",
+ "intro": {
+  "ar": "شاشة لأوقات الصلاة من صفحة مسجدك على mawaqit.net. افتح الإعدادات بزر OK أو زر القائمة.",
+  "en": "A prayer times screen fed by your mosque’s page on mawaqit.net. Press OK or Menu to open the settings.",
+  "de": "Ein Gebetszeiten-Bildschirm mit den Zeiten deiner Moschee von mawaqit.net. OK oder Menü öffnet die Einstellungen."
+ },
+ "topics": [
+  {
+   "id": "mosque",
+   "i": "🕌",
+   "title": {
+    "ar": "اختيار مسجدك",
+    "en": "Choose your mosque",
+    "de": "Deine Moschee wählen"
+   },
+   "steps": [
+    {
+     "ar": "ابحث عن مسجدك على mawaqit.net من الجوال أو الكمبيوتر وانسخ رابط صفحته.",
+     "en": "Find your mosque on mawaqit.net on a phone or computer and copy the address of its page.",
+     "de": "Moschee am Handy oder Computer auf mawaqit.net suchen und die Adresse ihrer Seite kopieren."
+    },
+    {
+     "ar": "في التطبيق اضغط OK، ثم افتح [[f.mosqueUrl]] واكتب الرابط. يبدأ بـ https://mawaqit.net/",
+     "en": "In the app press OK, open [[f.mosqueUrl]] and enter the address. It starts with https://mawaqit.net/",
+     "de": "In der App OK drücken, [[f.mosqueUrl]] öffnen und die Adresse eingeben. Sie beginnt mit https://mawaqit.net/"
+    },
+    {
+     "ar": "ارجع إلى الشاشة. تُحمَّل أوقات المسجد خلال لحظات.",
+     "en": "Go back to the screen. The mosque’s times load in a moment.",
+     "de": "Zurück zum Bildschirm. Die Zeiten werden gleich geladen."
+    }
+   ],
+   "note": {
+    "ar": "الكتابة بالريموت متعبة؟ استخدم «الإعداد من الجوال» بالأسفل.",
+    "en": "Typing with the remote is slow? Use “Set it up from your phone” below.",
+    "de": "Tippen mit der Fernbedienung ist mühsam? Siehe „Vom Handy aus einrichten“ unten."
+   }
+  },
+  {
+   "id": "phone-setup",
+   "i": "📱",
+   "title": {
+    "ar": "الإعداد من الجوال",
+    "en": "Set it up from your phone",
+    "de": "Vom Handy aus einrichten"
+   },
+   "steps": [
+    {
+     "ar": "في الإعدادات فعّل [[f.lanServer]]. يظهر عنوان على الشاشة.",
+     "en": "In the settings turn on [[f.lanServer]]. An address appears.",
+     "de": "In den Einstellungen [[f.lanServer]] einschalten. Eine Adresse erscheint."
+    },
+    {
+     "ar": "افتح العنوان في متصفح الجوال على نفس شبكة الواي فاي.",
+     "en": "Open it in your phone’s browser on the same Wi-Fi.",
+     "de": "Die Adresse im Handybrowser im selben WLAN öffnen."
+    },
+    {
+     "ar": "غيّر ما تريد من الجوال. أوقف الخيار بعد الانتهاء إذا لم تعد تحتاجه.",
+     "en": "Change what you like from the phone. Turn the option off again when you no longer need it.",
+     "de": "Alles am Handy ändern. Die Option danach wieder ausschalten, wenn du sie nicht mehr brauchst."
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "i": "🎨",
+   "title": {
+    "ar": "تغيير الشكل والألوان والأحجام",
+    "en": "Change layout, colours and sizes",
+    "de": "Layout, Farben und Größen ändern"
+   },
+   "steps": [
+    {
+     "ar": "اضغط OK. أعلى وأسفل للتنقل بين الخيارات، ويمين ويسار لتغيير القيمة.",
+     "en": "Press OK. Up and down move between options, left and right change the value.",
+     "de": "OK drücken. Hoch und runter wechselt die Option, links und rechts ändert den Wert."
+    },
+    {
+     "ar": "[[f.layout]] يغيّر ترتيب الصلوات، و[[f.preset]] يغيّر كل الألوان دفعة واحدة.",
+     "en": "[[f.layout]] changes how the prayers are arranged, [[f.preset]] changes all colours at once.",
+     "de": "[[f.layout]] ändert die Anordnung der Gebete, [[f.preset]] alle Farben auf einmal."
+    },
+    {
+     "ar": "أحجام الخطوط تحت [[Schema.gSizes]]. التغيير يظهر فوراً على الشاشة.",
+     "en": "Text sizes are under [[Schema.gSizes]]. Changes show at once.",
+     "de": "Schriftgrößen stehen unter [[Schema.gSizes]]. Änderungen sind sofort sichtbar."
+    },
+    {
+     "ar": "حواف الشاشة مقصوصة؟ زِد [[f.screenPad]].",
+     "en": "Edges cut off? Increase [[f.screenPad]].",
+     "de": "Ränder abgeschnitten? [[f.screenPad]] erhöhen."
+    }
+   ],
+   "note": {
+    "ar": "لم يعجبك الشكل؟ [[Names.reset]] يعيد كل شيء كما كان.",
+    "en": "Don’t like the result? [[Names.reset]] restores everything.",
+    "de": "Gefällt es nicht? [[Names.reset]] stellt alles zurück."
+   }
+  },
+  {
+   "id": "content",
+   "i": "🕒",
+   "title": {
+    "ar": "ما الذي يظهر على الشاشة",
+    "en": "What the screen shows",
+    "de": "Was angezeigt wird"
+   },
+   "steps": [
+    {
+     "ar": "أظهر أو أخفِ ما تريد: [[f.showIqama]] و[[f.showSunrise]] و[[f.showHijri]] و[[f.showCountdown]].",
+     "en": "Show or hide what you want: [[f.showIqama]], [[f.showSunrise]], [[f.showHijri]] and [[f.showCountdown]].",
+     "de": "Nach Wunsch ein- oder ausblenden: [[f.showIqama]], [[f.showSunrise]], [[f.showHijri]] und [[f.showCountdown]]."
+    },
+    {
+     "ar": "للساعة: [[f.hour24]] و[[f.showSeconds]] و[[f.digits]].",
+     "en": "For the clock: [[f.hour24]], [[f.showSeconds]] and [[f.digits]].",
+     "de": "Für die Uhr: [[f.hour24]], [[f.showSeconds]] und [[f.digits]]."
+    },
+    {
+     "ar": "لتغيير لغة التطبيق: [[f.language]].",
+     "en": "To change the app’s language: [[f.language]].",
+     "de": "Sprache der App ändern: [[f.language]]."
+    }
+   ],
+   "note": {
+    "ar": "التطبيق يعرض الأوقات فقط ولا يرفع الأذان بالصوت.",
+    "en": "The app only shows the times, it does not play the adhan.",
+    "de": "Die App zeigt nur die Zeiten, sie spielt keinen Adhan ab."
+   }
+  },
+  {
+   "id": "trouble",
+   "i": "🛠️",
+   "title": {
+    "ar": "الأوقات لا تظهر",
+    "en": "No prayer times",
+    "de": "Keine Gebetszeiten"
+   },
+   "steps": [
+    {
+     "ar": "تأكد أن الجهاز متصل بالإنترنت، ثم اختر [[Names.reload]] من الإعدادات.",
+     "en": "Check that the device is online, then choose [[Names.reload]] in the settings.",
+     "de": "Prüfen, ob das Gerät online ist, dann in den Einstellungen [[Names.reload]] wählen."
+    },
+    {
+     "ar": "افتح نفس الرابط في متصفح الجوال وتأكد أنه يعرض أوقات مسجدك، ثم راجعه في [[f.mosqueUrl]].",
+     "en": "Open the same address on your phone and check that it shows your mosque’s times, then compare it with [[f.mosqueUrl]].",
+     "de": "Dieselbe Adresse am Handy öffnen und prüfen, ob sie die Zeiten zeigt, dann mit [[f.mosqueUrl]] vergleichen."
+    },
+    {
+     "ar": "حدّث التطبيق من [[Names.checkUpdate]].",
+     "en": "Update the app with [[Names.checkUpdate]].",
+     "de": "App mit [[Names.checkUpdate]] aktualisieren."
+    }
+   ],
+   "note": {
+    "ar": "التطبيق لا يحسب أوقاتاً من عنده: إذا تعذّرت قراءة صفحة المسجد يخبرك بذلك.",
+    "en": "The app never calculates times itself: if the mosque’s page cannot be read, it tells you.",
+    "de": "Die App berechnet keine Zeiten selbst: Kann die Seite der Moschee nicht gelesen werden, sagt sie es."
+   }
+  }
+ ],
+ "labels": {
+  "Names.checkUpdate": {
+   "ar": "فحص التحديث الآن",
+   "en": "Check for updates now",
+   "de": "Jetzt nach Updates suchen"
+  },
+  "Names.reload": {
+   "ar": "إعادة تحميل المواقيت",
+   "en": "Reload prayer times",
+   "de": "Gebetszeiten neu laden"
+  },
+  "Names.reset": {
+   "ar": "إعادة الإعدادات الافتراضية",
+   "en": "Reset all settings",
+   "de": "Alle Einstellungen zurücksetzen"
+  },
+  "Schema.gSizes": {
+   "ar": "أحجام الخطوط",
+   "en": "Font sizes",
+   "de": "Schriftgrößen"
+  },
+  "f.digits": {
+   "ar": "شكل الأرقام",
+   "en": "Digits",
+   "de": "Ziffern"
+  },
+  "f.hour24": {
+   "ar": "نظام 24 ساعة",
+   "en": "24-hour clock",
+   "de": "24-Stunden-Format"
+  },
+  "f.lanServer": {
+   "ar": "التحكم من الهاتف وسجل الأخطاء (الشبكة المحلية)",
+   "en": "Phone control & log viewer (LAN)",
+   "de": "Handy-Steuerung & Log (LAN)"
+  },
+  "f.language": {
+   "ar": "اللغة",
+   "en": "Language",
+   "de": "Sprache"
+  },
+  "f.layout": {
+   "ar": "شكل العرض",
+   "en": "Prayer layout",
+   "de": "Gebetszeiten-Layout"
+  },
+  "f.mosqueUrl": {
+   "ar": "رابط المسجد على mawaqit.net",
+   "en": "Mosque page on mawaqit.net",
+   "de": "Moschee-Seite auf mawaqit.net"
+  },
+  "f.preset": {
+   "ar": "نمط جاهز (يغيّر الألوان)",
+   "en": "Preset (sets the colors)",
+   "de": "Vorlage (setzt Farben)"
+  },
+  "f.screenPad": {
+   "ar": "هامش الشاشة (Overscan)",
+   "en": "Screen margin (overscan)",
+   "de": "Bildschirmrand (Overscan)"
+  },
+  "f.showCountdown": {
+   "ar": "إظهار العد التنازلي",
+   "en": "Show countdown",
+   "de": "Countdown anzeigen"
+  },
+  "f.showHijri": {
+   "ar": "إظهار التاريخ الهجري",
+   "en": "Show Hijri date",
+   "de": "Hidschri-Datum anzeigen"
+  },
+  "f.showIqama": {
+   "ar": "إظهار الإقامة",
+   "en": "Show iqama",
+   "de": "Iqama anzeigen"
+  },
+  "f.showSeconds": {
+   "ar": "إظهار الثواني",
+   "en": "Show seconds",
+   "de": "Sekunden anzeigen"
+  },
+  "f.showSunrise": {
+   "ar": "إظهار الشروق",
+   "en": "Show sunrise",
+   "de": "Sonnenaufgang anzeigen"
+  }
+ }
+}

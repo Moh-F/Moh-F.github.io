@@ -1,0 +1,477 @@
+{
+ "checked": "0.19.6",
+ "intro": {
+  "ar": "ثبّت التطبيق على الجهاز الذي تريد التحكم به. التحكم نفسه يكون من متصفح أي جوال أو كمبيوتر، بلا تثبيت شيء عليه.",
+  "en": "Install the app on the device you want to control. You control it from the browser of any phone or computer, with nothing to install there.",
+  "de": "Installiere die App auf dem Gerät, das du steuern willst. Gesteuert wird im Browser eines beliebigen Handys oder Computers, dort ist nichts zu installieren."
+ },
+ "topics": [
+  {
+   "id": "connect",
+   "i": "🔗",
+   "title": {
+    "ar": "فتح صفحة التحكم",
+    "en": "Open the control page",
+    "de": "Die Steuerseite öffnen"
+   },
+   "steps": [
+    {
+     "ar": "افتح التطبيق على الجهاز. يظهر رمز QR وعنوان تحت [[Names.connectTitle]].",
+     "en": "Open the app on the device. It shows a QR code and an address under [[Names.connectTitle]].",
+     "de": "App auf dem Gerät öffnen. Unter [[Names.connectTitle]] stehen ein QR-Code und eine Adresse."
+    },
+    {
+     "ar": "امسح الرمز بكاميرا الجوال، أو اكتب العنوان كاملاً في متصفح الكمبيوتر.",
+     "en": "Scan the code with a phone camera, or type the full address into a computer browser.",
+     "de": "Code mit der Handykamera scannen oder die ganze Adresse im Browser am Computer eingeben."
+    },
+    {
+     "ar": "يجب أن يكون الجهازان على نفس شبكة البيت.",
+     "en": "Both must be on the same home network.",
+     "de": "Beide müssen im selben Heimnetz sein."
+    }
+   ],
+   "note": {
+    "ar": "من معه الرابط يستطيع التحكم بالجهاز، فلا ترسله لأحد. لحمايته انظر «حماية الجهاز» بالأسفل.",
+    "en": "Whoever has the link can control the device, so do not share it. To protect it see “Protect the device” below.",
+    "de": "Wer den Link hat, kann das Gerät steuern. Gib ihn nicht weiter. Schutz: siehe „Gerät schützen“ unten."
+   }
+  },
+  {
+   "id": "first-setup",
+   "i": "⚙️",
+   "title": {
+    "ar": "السماح بالصورة والتحكم (مرة واحدة)",
+    "en": "Allow picture and control (once)",
+    "de": "Bild und Steuerung erlauben (einmalig)"
+   },
+   "steps": [
+    {
+     "ar": "على الشاشة الرئيسية للتطبيق اضغط [[Names.allowScreen]] ووافق على سؤال أندرويد.",
+     "en": "On the app’s main screen press [[Names.allowScreen]] and accept Android’s question.",
+     "de": "Auf dem Hauptbildschirm der App [[Names.allowScreen]] drücken und die Android-Frage bestätigen."
+    },
+    {
+     "ar": "اضغط [[Names.enableControl]] ثم شغّل Device Agent في إعدادات إمكانية الوصول.",
+     "en": "Press [[Names.enableControl]], then switch Device Agent on in the accessibility settings.",
+     "de": "[[Names.enableControl]] drücken und Device Agent in den Bedienungshilfen einschalten."
+    },
+    {
+     "ar": "إذا كان المفتاح رمادياً يعرض التطبيق أمراً يُكتب مرة واحدة من الكمبيوتر.",
+     "en": "If the switch is greyed out, the app shows a command to run once from a computer.",
+     "de": "Ist der Schalter grau, zeigt die App einen Befehl, der einmal am Computer ausgeführt wird."
+    }
+   ],
+   "note": {
+    "ar": "على Fire TV الطريقة مختلفة: انظر «التحكم في Fire TV».",
+    "en": "Fire TV works differently: see “Control a Fire TV”.",
+    "de": "Beim Fire TV geht es anders: siehe „Fire TV steuern“."
+   }
+  },
+  {
+   "id": "control",
+   "i": "🖱️",
+   "title": {
+    "ar": "مشاهدة الشاشة والتحكم بها",
+    "en": "See and control the screen",
+    "de": "Bildschirm sehen und steuern"
+   },
+   "steps": [
+    {
+     "ar": "في صفحة التحكم افتح [[page.live]]. إذا لم تظهر الصورة اضغط [[page.askScreen]].",
+     "en": "On the control page open [[page.live]]. If there is no picture press [[page.askScreen]].",
+     "de": "Auf der Steuerseite [[page.live]] öffnen. Ohne Bild [[page.askScreen]] drücken."
+    },
+    {
+     "ar": "انقر على الصورة كأنك تلمس الشاشة، واسحب للتمرير، أو استخدم أزرار الريموت بجانبها.",
+     "en": "Click the picture as if you touched the screen, drag to scroll, or use the remote buttons beside it.",
+     "de": "Aufs Bild klicken wie auf den Touchscreen, zum Scrollen ziehen, oder die Tasten der Fernbedienung daneben benutzen."
+    },
+    {
+     "ar": "من الكمبيوتر: الزر الأيمن للرجوع والعجلة للتمرير.",
+     "en": "On a computer the right button goes back and the wheel scrolls.",
+     "de": "Am Computer geht die rechte Taste zurück und das Rad scrollt."
+    },
+    {
+     "ar": "الصورة متأخرة؟ جرّب [[page.faster]] أو خفّض [[page.quality]].",
+     "en": "Picture lagging? Try [[page.faster]] or lower [[page.quality]].",
+     "de": "Bild verzögert? [[page.faster]] versuchen oder [[page.quality]] senken."
+    }
+   ],
+   "note": {
+    "ar": "التطبيقات المحمية مثل Netflix تظهر سوداء. هذا قيد من أندرويد.",
+    "en": "Protected apps such as Netflix appear black. That is an Android restriction.",
+    "de": "Geschützte Apps wie Netflix bleiben schwarz. Das ist eine Vorgabe von Android."
+   }
+  },
+  {
+   "id": "apps",
+   "i": "📦",
+   "title": {
+    "ar": "تثبيت التطبيقات وإدارتها",
+    "en": "Install and manage apps",
+    "de": "Apps installieren und verwalten"
+   },
+   "steps": [
+    {
+     "ar": "في صفحة التحكم افتح [[page.apps]].",
+     "en": "On the control page open [[page.apps]].",
+     "de": "Auf der Steuerseite [[page.apps]] öffnen."
+    },
+    {
+     "ar": "تحت [[page.installApk]] اختر ملف APK من جهازك ثم اضغط [[page.install]].",
+     "en": "Under [[page.installApk]] choose an APK file from your computer or phone, then press [[page.install]].",
+     "de": "Unter [[page.installApk]] eine APK-Datei wählen und [[page.install]] drücken."
+    },
+    {
+     "ar": "بجانب كل تطبيق تجد [[page.launch]] و[[page.stop]] و[[page.uninstall]].",
+     "en": "Each app has [[page.launch]], [[page.stop]] and [[page.uninstall]].",
+     "de": "Jede App hat [[page.launch]], [[page.stop]] und [[page.uninstall]]."
+    }
+   ],
+   "note": {
+    "ar": "قد يطلب الجهاز تأكيد التثبيت على شاشته.",
+    "en": "The device may ask you to confirm the installation on its screen.",
+    "de": "Das Gerät fragt eventuell am Bildschirm nach einer Bestätigung."
+   }
+  },
+  {
+   "id": "remote-help",
+   "i": "🆘",
+   "title": {
+    "ar": "طلب مساعدة من شخص بعيد",
+    "en": "Get help from someone far away",
+    "de": "Hilfe von jemandem in der Ferne"
+   },
+   "steps": [
+    {
+     "ar": "على الجهاز الذي يحتاج مساعدة اضغط [[HelpNames.ask]]. يظهر عنوان ورمز من 9 أرقام.",
+     "en": "On the device that needs help press [[HelpNames.ask]]. An address and a 9-digit code appear.",
+     "de": "Auf dem Gerät, das Hilfe braucht, [[HelpNames.ask]] drücken. Eine Adresse und ein 9-stelliger Code erscheinen."
+    },
+    {
+     "ar": "أرسلهما لمن يساعدك. يفتح العنوان في متصفحه ويكتب الرمز.",
+     "en": "Send both to your helper, who opens the address in a browser and enters the code.",
+     "de": "Beides an die helfende Person schicken. Sie öffnet die Adresse im Browser und gibt den Code ein."
+    },
+    {
+     "ar": "اختر ما يستطيع فعله، ثم [[HelpNames.allowOnce]]. وافق فقط إذا كنت تعرف الشخص.",
+     "en": "Choose what they may do, then [[HelpNames.allowOnce]]. Accept only people you know.",
+     "de": "Auswählen, was erlaubt ist, dann [[HelpNames.allowOnce]]. Nur bei bekannten Personen zustimmen."
+    },
+    {
+     "ar": "عند الانتهاء اضغط [[HelpNames.stop]].",
+     "en": "When you are done press [[HelpNames.stop]].",
+     "de": "Zum Schluss [[HelpNames.stop]] drücken."
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "i": "⛔",
+   "title": {
+    "ar": "إنهاء الاتصال أو إيقاف المشاركة",
+    "en": "End the connection or stop sharing",
+    "de": "Verbindung beenden oder Freigabe stoppen"
+   },
+   "steps": [
+    {
+     "ar": "[[ShareText.endShort]] يقطع المتصل الآن فقط.",
+     "en": "[[ShareText.endShort]] disconnects only whoever is connected now.",
+     "de": "[[ShareText.endShort]] trennt nur, wer gerade verbunden ist."
+    },
+    {
+     "ar": "[[ShareText.stopShort]] يمنع الجميع، حتى بعد إعادة تشغيل الجهاز.",
+     "en": "[[ShareText.stopShort]] blocks everyone, even after the device restarts.",
+     "de": "[[ShareText.stopShort]] sperrt alle aus, auch nach einem Neustart."
+    },
+    {
+     "ar": "للعودة اضغط [[ShareText.resume]] على الجهاز نفسه.",
+     "en": "To go back press [[ShareText.resume]] on the device itself.",
+     "de": "Zum Fortsetzen [[ShareText.resume]] am Gerät selbst drücken."
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "i": "🔒",
+   "title": {
+    "ar": "حماية الجهاز",
+    "en": "Protect the device",
+    "de": "Gerät schützen"
+   },
+   "steps": [
+    {
+     "ar": "رمز للتطبيق: [[Names.settings]] ← [[section.security]] ← [[LockNames.setPin]].",
+     "en": "A PIN for the app: [[Names.settings]] → [[section.security]] → [[LockNames.setPin]].",
+     "de": "PIN für die App: [[Names.settings]] → [[section.security]] → [[LockNames.setPin]]."
+    },
+    {
+     "ar": "كلمة سر لصفحة التحكم: افتح فيها [[page.agent]]، وتحت [[page.security]] اكتب كلمة من 8 أحرف على الأقل ثم [[page.setPass]].",
+     "en": "A password for the control page: open [[page.agent]] there, and under [[page.security]] type at least 8 characters, then [[page.setPass]].",
+     "de": "Passwort für die Steuerseite: dort [[page.agent]] öffnen, unter [[page.security]] mindestens 8 Zeichen eingeben, dann [[page.setPass]]."
+    },
+    {
+     "ar": "في نفس المكان يعرض [[page.access]] من فتح الصفحة ومتى.",
+     "en": "In the same place [[page.access]] lists who opened the page and when.",
+     "de": "An derselben Stelle zeigt [[page.access]], wer die Seite wann geöffnet hat."
+    }
+   ]
+  },
+  {
+   "id": "fire-tv",
+   "i": "🔥",
+   "title": {
+    "ar": "التحكم في Fire TV",
+    "en": "Control a Fire TV",
+    "de": "Fire TV steuern"
+   },
+   "steps": [
+    {
+     "ar": "تحتاج جهاز أندرويد آخر في البيت يبقى شغّالاً، مثل Google TV، وعليه Device Agent.",
+     "en": "You need a second Android device at home that stays on, such as a Google TV, with Device Agent on it.",
+     "de": "Du brauchst zu Hause ein zweites Android-Gerät, das an bleibt, z. B. ein Google TV, mit Device Agent."
+    },
+    {
+     "ar": "افتح صفحة تحكم ذلك الجهاز ← [[page.agent]] ← [[page.copyLink]].",
+     "en": "Open that device’s control page → [[page.agent]] → [[page.copyLink]].",
+     "de": "Steuerseite dieses Geräts öffnen → [[page.agent]] → [[page.copyLink]]."
+    },
+    {
+     "ar": "على Fire TV: [[Names.settings]] ← [[section.control]] ← [[f.relay]]، وألصق الرابط.",
+     "en": "On the Fire TV: [[Names.settings]] → [[section.control]] → [[f.relay]], and paste the link.",
+     "de": "Am Fire TV: [[Names.settings]] → [[section.control]] → [[f.relay]] und den Link einfügen."
+    },
+    {
+     "ar": "حين يسأل Fire TV عن تصحيح الأخطاء اختر السماح دائماً.",
+     "en": "When the Fire TV asks about debugging choose to always allow it.",
+     "de": "Fragt der Fire TV nach Debugging, „immer zulassen“ wählen."
+    }
+   ],
+   "note": {
+    "ar": "لازم يكون «تصحيح ADB» مفعّلاً في خيارات المطوّر على Fire TV.",
+    "en": "ADB debugging must be on in the Fire TV’s developer options.",
+    "de": "ADB-Debugging muss in den Entwickleroptionen des Fire TV an sein."
+   }
+  },
+  {
+   "id": "samsung",
+   "i": "📺",
+   "title": {
+    "ar": "التحكم في تلفاز Samsung",
+    "en": "Control a Samsung TV",
+    "de": "Samsung-TV steuern"
+   },
+   "steps": [
+    {
+     "ar": "اكتب عنوان IP للتلفاز في [[Names.settings]] ← [[section.control]] ← [[f.samsungTv]].",
+     "en": "Enter the TV’s IP address in [[Names.settings]] → [[section.control]] → [[f.samsungTv]].",
+     "de": "IP-Adresse des TVs eintragen: [[Names.settings]] → [[section.control]] → [[f.samsungTv]]."
+    },
+    {
+     "ar": "في صفحة التحكم افتح [[page.samsung]] واضغط أي زر.",
+     "en": "On the control page open [[page.samsung]] and press any button.",
+     "de": "Auf der Steuerseite [[page.samsung]] öffnen und eine Taste drücken."
+    },
+    {
+     "ar": "أول مرة يسأل التلفاز: اختر السماح.",
+     "en": "The first time the TV asks: choose Allow.",
+     "de": "Beim ersten Mal fragt der TV: „Zulassen“ wählen."
+    }
+   ]
+  },
+  {
+   "id": "trouble",
+   "i": "🛠️",
+   "title": {
+    "ar": "الصفحة لا تفتح أو التحكم لا يعمل",
+    "en": "The page does not open or control fails",
+    "de": "Seite öffnet nicht oder Steuerung geht nicht"
+   },
+   "steps": [
+    {
+     "ar": "افتح التطبيق على الجهاز. كل بطاقة ناقصة على الشاشة الرئيسية فيها زر لإصلاحها.",
+     "en": "Open the app on the device. Every tile that needs attention has a button to fix it.",
+     "de": "App auf dem Gerät öffnen. Jede Kachel mit einem Problem hat eine Taste zum Beheben."
+    },
+    {
+     "ar": "تأكد أن الجهازين على نفس الشبكة، ثم امسح رمز QR من جديد.",
+     "en": "Check that both are on the same network, then scan the QR code again.",
+     "de": "Prüfen, ob beide im selben Netz sind, dann den QR-Code neu scannen."
+    },
+    {
+     "ar": "حدّث التطبيق: [[Names.settings]] ← [[SettingsPanel.tools]] ← [[Names.checkUpdate]].",
+     "en": "Update the app: [[Names.settings]] → [[SettingsPanel.tools]] → [[Names.checkUpdate]].",
+     "de": "App aktualisieren: [[Names.settings]] → [[SettingsPanel.tools]] → [[Names.checkUpdate]]."
+    }
+   ]
+  }
+ ],
+ "labels": {
+  "HelpNames.allowOnce": {
+   "ar": "السماح هذه المرة",
+   "en": "Allow this time",
+   "de": "Dieses Mal erlauben"
+  },
+  "HelpNames.ask": {
+   "ar": "طلب مساعدة عن بعد",
+   "en": "Get remote help",
+   "de": "Fernhilfe anfordern"
+  },
+  "HelpNames.stop": {
+   "ar": "إيقاف المساعدة",
+   "en": "Stop help",
+   "de": "Hilfe beenden"
+  },
+  "LockNames.setPin": {
+   "ar": "تعيين رمز للتطبيق",
+   "en": "Set an app PIN",
+   "de": "App-PIN festlegen"
+  },
+  "Names.allowScreen": {
+   "ar": "السماح ببث الشاشة",
+   "en": "Allow screen sharing",
+   "de": "Freigabe erlauben"
+  },
+  "Names.checkUpdate": {
+   "ar": "فحص التحديث الآن",
+   "en": "Check for updates now",
+   "de": "Jetzt nach Updates suchen"
+  },
+  "Names.connectTitle": {
+   "ar": "افتح لوحة التحكم",
+   "en": "Open the control page",
+   "de": "Steuerseite öffnen"
+  },
+  "Names.enableControl": {
+   "ar": "تفعيل التحكم",
+   "en": "Enable control",
+   "de": "Steuerung aktivieren"
+  },
+  "Names.settings": {
+   "ar": "الإعدادات",
+   "en": "Settings",
+   "de": "Einstellungen"
+  },
+  "SettingsPanel.tools": {
+   "ar": "الأدوات والصيانة",
+   "en": "Tools & maintenance",
+   "de": "Werkzeuge & Wartung"
+  },
+  "ShareText.endShort": {
+   "ar": "إنهاء الجلسة",
+   "en": "End session",
+   "de": "Sitzung beenden"
+  },
+  "ShareText.resume": {
+   "ar": "استئناف المشاركة",
+   "en": "Resume sharing",
+   "de": "Freigabe fortsetzen"
+  },
+  "ShareText.stopShort": {
+   "ar": "إيقاف المشاركة",
+   "en": "Stop sharing",
+   "de": "Freigabe beenden"
+  },
+  "f.relay": {
+   "ar": "جهاز وسيط للتحكم (رابط وكيل على جهاز آخر، لـ Fire TV)",
+   "en": "Control relay (link of an agent on another device, for Fire TV)",
+   "de": "Steuer-Relais (Link eines Agenten auf einem anderen Gerät, für Fire TV)"
+  },
+  "f.samsungTv": {
+   "ar": "شاشة سامسونغ للتحكم (عنوان IP، مثل 192.168.178.50)",
+   "en": "Samsung TV to control (IP address, e.g. 192.168.178.50)",
+   "de": "Samsung-TV zum Steuern (IP-Adresse, z. B. 192.168.178.50)"
+  },
+  "page.access": {
+   "ar": "من دخل لوحة التحكم",
+   "en": "Who used the control page",
+   "de": "Wer die Steuerseite benutzt hat"
+  },
+  "page.agent": {
+   "ar": "الوكيل والسجل",
+   "en": "Agent & log",
+   "de": "Agent & Protokoll"
+  },
+  "page.apps": {
+   "ar": "التطبيقات",
+   "en": "Apps",
+   "de": "Apps"
+  },
+  "page.askScreen": {
+   "ar": "طلب البث",
+   "en": "Request screen",
+   "de": "Bild anfordern"
+  },
+  "page.copyLink": {
+   "ar": "نسخ رابط هذا الجهاز",
+   "en": "Copy this device's link",
+   "de": "Link dieses Geräts kopieren"
+  },
+  "page.faster": {
+   "ar": "⚡ وضع أسرع",
+   "en": "⚡ Faster mode",
+   "de": "⚡ Schneller Modus"
+  },
+  "page.install": {
+   "ar": "تثبيت",
+   "en": "Install",
+   "de": "Installieren"
+  },
+  "page.installApk": {
+   "ar": "تثبيت ملف APK",
+   "en": "Install an APK",
+   "de": "APK installieren"
+  },
+  "page.launch": {
+   "ar": "فتح",
+   "en": "Open",
+   "de": "Öffnen"
+  },
+  "page.live": {
+   "ar": "مباشر",
+   "en": "Live",
+   "de": "Live"
+  },
+  "page.quality": {
+   "ar": "الجودة",
+   "en": "Quality",
+   "de": "Qualität"
+  },
+  "page.samsung": {
+   "ar": "شاشة سامسونغ",
+   "en": "Samsung TV",
+   "de": "Samsung-TV"
+  },
+  "page.security": {
+   "ar": "الحماية",
+   "en": "Security",
+   "de": "Sicherheit"
+  },
+  "page.setPass": {
+   "ar": "حفظ كلمة السر",
+   "en": "Save password",
+   "de": "Passwort speichern"
+  },
+  "page.stop": {
+   "ar": "إيقاف",
+   "en": "Stop",
+   "de": "Stoppen"
+  },
+  "page.uninstall": {
+   "ar": "حذف",
+   "en": "Uninstall",
+   "de": "Deinstallieren"
+  },
+  "section.control": {
+   "ar": "التحكم والوصول",
+   "en": "Control & access",
+   "de": "Steuerung & Zugriff"
+  },
+  "section.security": {
+   "ar": "الحماية",
+   "en": "Security",
+   "de": "Sicherheit"
+  }
+ }
+}

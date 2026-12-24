@@ -1,0 +1,10 @@
+{
+  "features": [
+    { "i": "🔎", "ar": ["يعرف ما على جهازك", "يكشف تطبيقات Moh المثبّتة وإصداراتها، ويقارنها بأحدث إصدار."], "en": ["Knows your device", "Finds the installed Moh apps and compares them with the newest versions."], "de": ["Kennt dein Gerät", "Erkennt installierte Moh-Apps und vergleicht sie mit den neuesten Versionen."] },
+    { "i": "⬇️", "ar": ["تثبيت بضغطة", "ينزّل الملف المناسب لمعالج جهازك، ويكمل التنزيل إذا انقطع النت."], "en": ["One-press install", "Downloads the file made for your processor and continues after a network break."], "de": ["Installation mit einem Druck", "Lädt die passende Datei für deinen Prozessor und setzt nach Unterbrechungen fort."] },
+    { "i": "🔄", "ar": ["تحديث الكل", "ينبّهك بالجديد، أو يحدّث وحده والجهاز غير مستخدم (Android 12 وأحدث)."], "en": ["Update all", "Tells you about news, or updates by itself while the device is idle (Android 12+)."], "de": ["Alle aktualisieren", "Meldet Neues oder aktualisiert selbst, wenn das Gerät ruht (Android 12+)."] },
+    { "i": "🗑️", "ar": ["إدارة الجهاز", "كل التطبيقات الأخرى مع حجمها: افتحها أو أزلها من مكان واحد."], "en": ["Manage the device", "Every other app with its size: open or remove it from one place."], "de": ["Gerät verwalten", "Alle anderen Apps mit Größe: an einem Ort öffnen oder entfernen."] },
+    { "i": "📺", "ar": ["للريموت واللمس", "تصميم خاص للجوال والتابلت والتلفاز، بالعربية والإنجليزية والألمانية."], "en": ["Remote and touch", "Own layouts for phone, tablet and TV, in Arabic, English and German."], "de": ["Fernbedienung und Touch", "Eigene Layouts für Handy, Tablet und TV, auf Arabisch, Englisch und Deutsch."] },
+    { "i": "🛡️", "ar": ["ملفات موثوقة", "يفحص بصمة كل ملف وتوقيعه قبل التثبيت."], "en": ["Trusted files", "Checks the checksum and signature of every file before installing."], "de": ["Geprüfte Dateien", "Prüft Prüfsumme und Signatur jeder Datei vor der Installation."] }
+  ]
+}

@@ -6,9 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { apkInfo } from './apk.mjs';
+import { catalog, entry } from './catalog.mjs';
+import { checkGuide, parts } from './guides.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const out = path.join(root, '_site');
+const out = path.resolve(root, process.env.OUT || '_site'); // tests that run side by side build into their own folder
 const require = createRequire(import.meta.url);
 require('./qrcode.js');
 const qrcode = globalThis.qrcode;
@@ -271,6 +274,9 @@ function layout({ title, body, depth, head = '' }) {
 <title>${esc(title)}</title>
 <link rel="stylesheet" href="${up}assets/store.css">
 <link rel="icon" href="${up}assets/logo.svg">
+<link rel="manifest" href="${up}manifest.webmanifest">
+<link rel="apple-touch-icon" href="${up}assets/app-192.png">
+<meta name="theme-color" content="#0b1220">
 ${head}
 <script src="${up}assets/lang.js"></script>
 <script src="${up}assets/news.js"></script>
@@ -299,7 +305,8 @@ const iconHtml = (app, up, big) => `<span class="ico"><img class="icon${big ? ' 
     <span class="badge" data-badge="new" hidden>${T('جديد', 'New', 'Neu')}</span><span class="badge up" data-badge="update" hidden>${T('تحديث', 'Update', 'Update')}</span></span>`;
 
 function card(app, rel, up) {
-  return `<a class="card" ${newsData(app, rel)} href="${up}apps/${app.slug}/">
+  const find = LANGS.flatMap((l) => [app.name[l], app.short[l], app.category[l]]).concat(String(app.n)).join(' ');
+  return `<a class="card" data-find="${esc(find)}" data-dev="${app.devices.join(' ')}" ${newsData(app, rel)} href="${up}apps/${app.slug}/">
   ${iconHtml(app, up)}
   <div class="meta">
     <b>${t(app.name)}</b>
@@ -310,7 +317,39 @@ function card(app, rel, up) {
 </a>`;
 }
 
-function indexPage(items) {
+// The store's own Android app: a banner on the first page, once it has a release.
+function storeBanner(store) {
+  if (!store?.rel) return '';
+  return `<section class="getapp">
+  <img src="./${esc(store.app.icon)}" alt="">
+  <div><h2>${t(store.app.name)}</h2><p>${t(store.app.short)}</p></div>
+  <div class="getapp-go"><a class="install" href="./apps/${store.app.slug}/">${T('احصل على التطبيق', 'Get the app', 'App holen')}</a>
+  <bdi dir="ltr"><code>${esc(HOST)}/${store.app.n}</code></bdi></div>
+</section>`;
+}
+
+function toolbar(items) {
+  const has = Object.keys(DEVICES).filter((d) => items.some((x) => x.app.devices.includes(d)));
+  const hint = { ar: 'ابحث عن تطبيق أو اكتب رقمه', en: 'Search for an app or type its number', de: 'App suchen oder Nummer eingeben' };
+  return `<div class="finder" role="search">
+  <input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="${esc(hint.en)}" ${LANGS.map((l) => `data-hint-${l}="${esc(hint[l])}"`).join(' ')}>
+  <div class="chips"><button class="chip on" data-dev-pick="">${T('الكل', 'All', 'Alle')}</button>${has.map((d) => `<button class="chip" data-dev-pick="${d}">${DEVICES[d][0]} ${T(DEVICES[d][1], DEVICES[d][2], DEVICES[d][3])}</button>`).join('')}</div>
+</div>
+<p class="none" id="none" hidden>${T('لا نتائج', 'No results', 'Keine Treffer')}</p>`;
+}
+
+// What changed lately, across all apps.
+function latestHtml(items) {
+  const list = items.filter((x) => x.rel).sort((a, b) => Date.parse(b.rel.date) - Date.parse(a.rel.date)).slice(0, 4);
+  if (!list.length) return '';
+  return `<section class="latest" data-browse><h2>${T('آخر التحديثات', 'Latest updates', 'Neueste Updates')}</h2><div class="grid">${list.map((x) => {
+    const h = x.hist.find((v) => v.version === x.rel.version);
+    return `<a class="news" href="./apps/${x.app.slug}/"><img src="./${esc(x.app.icon)}" alt="" loading="lazy"><div><b>${t(x.app.name)}</b> <small dir="ltr">${esc(x.rel.version)} · ${day(x.rel.date)}</small>
+      ${h ? `<p>${LANGS.map((l) => `<span data-t="${l}" dir="auto">${esc(firstLine(h.notes[l]))}</span>`).join('')}</p>` : ''}</div></a>`;
+  }).join('')}</div></section>`;
+}
+
+function indexPage(items, store) {
   const groups = [
     ['android', T('تطبيقات Android و Fire TV', 'Android & Fire TV apps', 'Android- & Fire-TV-Apps')],
     ['tizen', T('تطبيقات تلفاز Samsung', 'Samsung TV apps', 'Samsung-TV-Apps')],
@@ -318,7 +357,7 @@ function indexPage(items) {
   const sections = groups.map(([p, h]) => {
     const list = items.filter((x) => x.app.platform === p);
     if (!list.length) return '';
-    return `<section><h2>${h}</h2><div class="grid">${list.map((x) => card(x.app, x.rel, './')).join('\n')}</div></section>`;
+    return `<section data-group><h2>${h}</h2><div class="grid">${list.map((x) => card(x.app, x.rel, './')).join('\n')}</div></section>`;
   }).join('\n');
   const tip = `<section class="tip">
   <h2>${T('رابط قصير برقم', 'Short number links', 'Kurze Nummern-Links')}</h2>
@@ -328,7 +367,7 @@ function indexPage(items) {
     `Jede App hat eine Nummer. Gib {link:Nummer} in einem Browser oder in der Downloader-App auf dem Fire TV ein, um sofort die neueste Version zu laden.`)}</p>
   <div class="links">${items.map((x) => `<div class="lrow"><span class="n">${x.app.n}</span><a class="lname" href="apps/${x.app.slug}/">${t(x.app.name)}</a>${linkBox(x.app, x.rel, { compact: true })}</div>`).join('')}</div>
 </section>`;
-  return layout({ title: cfg.site.title.en, body: sections + tip, depth: 0, head: og({
+  return layout({ title: cfg.site.title.en, body: storeBanner(store) + toolbar(items) + sections + latestHtml(items) + tip, depth: 0, head: `<script src="./assets/find.js"></script>\n` + og({
     title: `${cfg.site.title.ar} · ${cfg.site.title.en}`,
     desc: `كل تطبيقاتي بروابط قصيرة: ${HOST}/1 … · All my apps with short links`,
     image: `${SITE}/assets/logo.png`, url: `${SITE}/` }) });
@@ -361,12 +400,16 @@ function privacyPage(app, text) {
 </article>`;
   return layout({ title: `Privacy · ${app.name.en}`, body, depth: 3 });
 }
-function screensHtml(app, up) {
+function screenFiles(app) {
   const dir = path.join(root, 'screens', app.slug);
-  if (!fs.existsSync(dir)) return '';
-  const files = fs.readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort();
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort().map((f) => `screens/${app.slug}/${f}`);
+}
+const bannerFile = (app) => (fs.existsSync(path.join(root, 'og', app.slug + '.jpg')) ? `og/${app.slug}.jpg` : null);
+function screensHtml(app, up) {
+  const files = screenFiles(app);
   if (!files.length) return '';
-  return `<div class="shots">${files.map((f) => `<button class="shot" data-shot="${up}screens/${app.slug}/${esc(f)}"><img src="${up}screens/${app.slug}/${esc(f)}" alt="" loading="lazy"></button>`).join('')}</div>`;
+  return `<div class="shots">${files.map((f) => `<button class="shot" data-shot="${up}${esc(f)}"><img src="${up}${esc(f)}" alt="" loading="lazy"></button>`).join('')}</div>`;
 }
 
 function helpPage() {
@@ -404,7 +447,34 @@ function helpPage() {
   return layout({ title: 'Install guide · ' + cfg.site.title.en, body, depth: 1, head: og({ title: 'كيف أثبّت التطبيق؟ · How to install', desc: 'Fire TV · Google TV · Android · Samsung TV', image: `${SITE}/assets/logo.png`, url: `${SITE}/help/` }) });
 }
 
-function appPage(app, rel, hist, content, privacy) {
+// Opens this app inside the installed store app; without it the browser goes to the store app's own page.
+const openInApp = (app, store) => `<a class="chip inapp" hidden data-android href="intent://app/${app.slug}#Intent;scheme=mohstore;package=${store.package};S.browser_fallback_url=${encodeURIComponent(`${SITE}/apps/${store.slug}/`)};end">${T('افتح في تطبيق المتجر', 'Open in the store app', 'In der Store-App öffnen')}</a>`;
+
+// How to use one app: content/guides/<slug>.json. Topics are <details>, opened by their #id (links from the app or an update note).
+function guidePage(app, guide) {
+  const up = '../../../';
+  const say = (text) => LANGS.map((l) => `<span data-t="${l}">${parts(guide, text, l).map((p) => (p.label ? `<b class="key">${esc(p.label)}</b>` : esc(p.text))).join('')}</span>`).join('');
+  const on = { tv: T('التلفاز', 'TV', 'TV'), phone: T('الجوال', 'Phone', 'Handy') };
+  const topic = (x, i) => `<details class="topic" id="${esc(x.id)}"${i === 0 ? ' open' : ''}>
+    <summary><span class="gi">${esc(x.i)}</span>${t(x.title)}</summary>
+    <ol>${x.steps.map((s) => `<li>${s.on ? `<span class="on">${on[s.on]}</span> ` : ''}${say(s)}</li>`).join('')}</ol>
+    ${x.note ? `<p class="how">${say(x.note)}</p>` : ''}
+  </details>`;
+  const body = `<article class="app guide-page">
+  <p><a href="../">${t({ ar: '→ ' + app.name.ar, en: '← ' + app.name.en, de: '← ' + app.name.de })}</a></p>
+  <h1>${T('شرح الاستخدام', 'How to use', 'So geht’s')}: ${t(app.name)}</h1>
+  <p class="how">${say(guide.intro)}</p>
+  <div class="guide">${guide.topics.map(topic).join('')}</div>
+  <p class="checked">${T('الشرح مطابق للإصدار', 'Checked with version', 'Geprüft mit Version')} <bdi dir="ltr">${esc(guide.checked)}</bdi></p>
+</article>`;
+  const js = `<script>(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS'){[].forEach.call(document.querySelectorAll('.topic[open]'),function(d){d.open=d===e;});e.open=true;e.scrollIntoView();}}addEventListener('hashchange',o);document.addEventListener('DOMContentLoaded',o);})();</script>`;
+  return layout({ title: `How to use ${app.name.en}`, body, depth: 3, head: og({
+    title: `شرح استخدام ${app.name.ar} · How to use ${app.name.en}`, desc: `${app.short.ar} · ${app.short.en}`,
+    image: fs.existsSync(path.join(root, 'og', app.slug + '.jpg')) ? `${SITE}/og/${app.slug}.jpg` : `${SITE}/assets/logo.png`,
+    url: `${SITE}/apps/${app.slug}/guide/` }) + js });
+}
+
+function appPage(app, rel, hist, content, privacy, store, guide) {
   const up = '../../';
   const short = `${SITE}/${app.n}`;
   const devices = app.devices.map((d) => `<span class="chip">${DEVICES[d][0]} ${T(DEVICES[d][1], DEVICES[d][2], DEVICES[d][3])}</span>`).join('');
@@ -441,7 +511,7 @@ function appPage(app, rel, hist, content, privacy) {
     <div>
       <h1>${t(app.name)}</h1>
       <p class="dev">${esc(app.developer || cfg.site.developer)} · ${t(app.category)}</p>
-      <div class="chips">${devices}</div>
+      <div class="chips">${devices}${store?.rel && app.platform === 'android' && app !== store.app ? openInApp(app, store.app) : ''}</div>
     </div>
   </div>
   <div class="actions">
@@ -453,6 +523,7 @@ function appPage(app, rel, hist, content, privacy) {
     <button class="qr" data-zoom title="${esc(short)}">${qrSvg(short)}</button>
   </div>
   ${stores}
+  ${guide ? `<p><a class="ib guide-link" href="guide/">📖 ${T('شرح الاستخدام', 'How to use', 'So geht’s')}</a></p>` : ''}
   ${how}
   ${screensHtml(app, up)}
   <section><h3>${T('عن التطبيق', 'About this app', 'Über diese App')}</h3><p>${t(app.desc)}</p></section>
@@ -579,6 +650,12 @@ export function letterIcon(app) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},70%,45%)"/><stop offset="1" stop-color="hsl(${(h + 40) % 360},70%,30%)"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><text x="32" y="43" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">${letter}</text>${app.platform === 'tizen' ? '<rect x="14" y="50" width="36" height="4" rx="2" fill="#fff" opacity=".7"/>' : ''}</svg>`;
 }
 
+// Package name and minSdk, read from the published APK. Not reachable = the store app learns them when it installs.
+async function packageInfo(app, rel) {
+  if (process.env.OFFLINE || !rel || app.platform !== 'android') return null;
+  try { return await apkInfo(rel.url, rel.size); } catch (e) { console.warn(`! ${app.slug}: package not read (${e.message})`); return null; }
+}
+
 // ---------- build ----------
 async function main() {
   if (process.env.DISCOVER) {
@@ -612,28 +689,53 @@ async function main() {
     fs.writeFileSync(path.join(out, app.icon), letterIcon(app));
   }
 
-  const items = [];
   const links = {};
-  for (const app of cfg.apps) {
+  const load = async (app) => {
     const list = await releases(app.repo);
     const rel = pick(app, list);
     if (rel) rel.first = firstRelease(app, list);
     const cfile = path.join(root, 'content', app.slug + '.json');
     const content = fs.existsSync(cfile) ? JSON.parse(fs.readFileSync(cfile, 'utf8')) : null;
     const hist = history(app, list, content && content.history ? '' : await changelog(app), content);
-    if (!rel) console.warn(`! ${app.slug}: no release matches tag ${app.tag} + asset ${app.asset}`);
-    items.push({ app, rel });
     const pfile = path.join(root, 'content', 'privacy', app.slug + '.md');
     const privacy = cleanPrivacy(fs.existsSync(pfile) ? fs.readFileSync(pfile, 'utf8') : await repoFile(app, app.privacy || 'PRIVACY.md'));
+    const item = entry(app, { rel, list, hist, content, privacy, screens: screenFiles(app), banner: bannerFile(app), info: await packageInfo(app, rel), site: SITE });
+    return { app, rel, content, hist, privacy, item };
+  };
+  const publish = ({ app, rel, hist, content, privacy }) => {
     if (privacy) write(`apps/${app.slug}/privacy/index.html`, privacyPage(app, privacy));
-    write(`apps/${app.slug}/index.html`, appPage(app, rel, hist, content, privacy));
+    const gfile = path.join(root, 'content', 'guides', app.slug + '.json');
+    const guide = fs.existsSync(gfile) ? JSON.parse(fs.readFileSync(gfile, 'utf8')) : null;
+    if (guide) {
+      const bad = checkGuide(guide);
+      if (bad.length) throw new Error(`guide ${app.slug}:\n  ${bad.join('\n  ')}`);
+      write(`apps/${app.slug}/guide/index.html`, guidePage(app, guide));
+      write(`guides/${app.slug}.json`, JSON.stringify(guide)); // read by the help screen inside the app
+    }
+    write(`apps/${app.slug}/index.html`, appPage(app, rel, hist, content, privacy, store, guide));
     write(`${app.n}/index.html`, redirectPage(app, rel));
     links[app.n] = { slug: app.slug, name: app.name.en, version: rel?.version ?? null, url: rel?.url ?? null };
     console.log(`${String(app.n).padStart(3)}  ${app.slug.padEnd(22)} ${rel ? rel.version.padEnd(10) + rel.file : '(none)'}`);
+  };
+  const store = cfg.store ? await load(cfg.store) : null;
+  const items = [];
+  for (const app of cfg.apps) {
+    const x = await load(app);
+    if (!x.rel) console.warn(`! ${app.slug}: no release matches tag ${app.tag} + asset ${app.asset}`);
+    items.push(x);
+    publish(x);
   }
-  write('index.html', indexPage(items));
+  if (store?.rel) publish(store); // no page and no /0 before the store app has a release
+  write('index.html', indexPage(items, store));
+  write('catalog.json', JSON.stringify(catalog(SITE, items.map((x) => x.item), store?.rel ? store.item : null)));
   write('help/index.html', helpPage());
   write('links.json', JSON.stringify({ updated: new Date().toISOString(), links }, null, 2) + '\n');
+  write('manifest.webmanifest', JSON.stringify({
+    name: cfg.site.title.ar, short_name: cfg.site.title.en, start_url: './', scope: './', display: 'standalone', lang: 'ar', dir: 'rtl',
+    background_color: '#0b1220', theme_color: '#0b1220',
+    icons: [192, 512].map((n) => ({ src: `assets/app-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any maskable' })),
+  }));
+  fs.cpSync(path.join(root, 'assets', 'sw.js'), path.join(out, 'sw.js')); // a service worker only controls its own folder and below
   write('404.html', layout({ title: 'Not found', depth: 0, head: `<base href="${SITE}/">`,
     body: `<section class="tip"><h2>${T('غير موجود', 'Not found', 'Nicht gefunden')}</h2><p><a href="${SITE}/">${T('العودة إلى المتجر', 'Back to the store', 'Zurück zum Store')}</a></p></section>` }));
   write('.nojekyll', '');

@@ -1,0 +1,486 @@
+{
+ "checked": "1.23.0",
+ "intro": {
+  "ar": "على التلفاز كل الأقسام في القائمة الجانبية. على الجوال تجد [[nav_search]] و[[nav_recordings]] و[[nav_accounts]] و[[nav_settings]] داخل [[nav_more]].",
+  "en": "On a TV every section is in the side menu. On a phone, [[nav_search]], [[nav_recordings]], [[nav_accounts]] and [[nav_settings]] are inside [[nav_more]].",
+  "de": "Am TV stehen alle Bereiche im Seitenmenü. Am Handy findest du [[nav_search]], [[nav_recordings]], [[nav_accounts]] und [[nav_settings]] unter [[nav_more]]."
+ },
+ "topics": [
+  {
+   "id": "add",
+   "i": "🔑",
+   "title": {
+    "ar": "إضافة اشتراكك",
+    "en": "Add your subscription",
+    "de": "Abo hinzufügen"
+   },
+   "steps": [
+    {
+     "ar": "عند أول فتح اختر [[acc_add_xtream]] أو [[acc_add_m3u]]، حسب ما أرسله لك مزوّد الاشتراك.",
+     "en": "When you first open the app choose [[acc_add_xtream]] or [[acc_add_m3u]], depending on what your provider sent you.",
+     "de": "Wähle beim ersten Start [[acc_add_xtream]] oder [[acc_add_m3u]], je nachdem, was dein Anbieter dir geschickt hat."
+    },
+    {
+     "ar": "لحساب Xtream اكتب [[acc_server]] و[[acc_user]] و[[acc_pass]]. لقائمة M3U الصق الرابط فقط.",
+     "en": "For Xtream enter the [[acc_server]], [[acc_user]] and [[acc_pass]]. For M3U just paste the link.",
+     "de": "Für Xtream [[acc_server]], [[acc_user]] und [[acc_pass]] eingeben. Für M3U nur den Link einfügen."
+    },
+    {
+     "ar": "اضغط [[acc_login]] وانتظر حتى تُحمَّل القنوات.",
+     "en": "Press [[acc_login]] and wait until the channels are loaded.",
+     "de": "[[acc_login]] drücken und warten, bis die Sender geladen sind."
+    }
+   ],
+   "note": {
+    "ar": "التطبيق مشغّل فقط ولا يحتوي على قنوات. لإضافة اشتراك آخر لاحقاً افتح [[nav_accounts]].",
+    "en": "The app is only a player and contains no channels. To add another subscription later open [[nav_accounts]].",
+    "de": "Die App ist nur ein Player und enthält keine Sender. Ein weiteres Abo fügst du später unter [[nav_accounts]] hinzu."
+   }
+  },
+  {
+   "id": "phone-setup",
+   "i": "📱",
+   "title": {
+    "ar": "الكتابة من الجوال بدل الريموت",
+    "en": "Type on your phone instead of the remote",
+    "de": "Am Handy tippen statt mit der Fernbedienung"
+   },
+   "steps": [
+    {
+     "ar": "في شاشة الترحيب على التلفاز يظهر رمز QR تحت [[setup_phone_title]].",
+     "en": "The welcome screen on the TV shows a QR code under [[setup_phone_title]].",
+     "de": "Der Willkommensbildschirm am TV zeigt unter [[setup_phone_title]] einen QR-Code."
+    },
+    {
+     "ar": "امسحه بكاميرا الجوال واكتب بيانات اشتراكك في الصفحة التي تفتح.",
+     "en": "Scan it with the phone camera and type your subscription on the page that opens.",
+     "de": "Mit der Handykamera scannen und das Abo auf der geöffneten Seite eintippen."
+    },
+    {
+     "ar": "أرسل البيانات، فتصل إلى التلفاز ويسجّل الدخول وحده.",
+     "en": "Send it. The TV receives it and signs in by itself.",
+     "de": "Absenden. Der TV empfängt die Daten und meldet sich selbst an."
+    }
+   ],
+   "note": {
+    "ar": "لا يلزم أن يكون الجوال على نفس شبكة الواي فاي.",
+    "en": "The phone does not have to be on the same Wi-Fi.",
+    "de": "Das Handy muss nicht im selben WLAN sein."
+   }
+  },
+  {
+   "id": "watch",
+   "i": "📺",
+   "title": {
+    "ar": "مشاهدة القنوات وتبديلها",
+    "en": "Watch and switch channels",
+    "de": "Sender ansehen und umschalten"
+   },
+   "steps": [
+    {
+     "ar": "افتح [[nav_live]]، اختر المجموعة ثم القناة.",
+     "en": "Open [[nav_live]], choose a group, then a channel.",
+     "de": "[[nav_live]] öffnen, Gruppe und dann Sender wählen."
+    },
+    {
+     "on": "tv",
+     "ar": "أعلى وأسفل أو CH+ و CH- يبدّلان القناة، وأزرار الأرقام تنقلك إلى رقم القناة.",
+     "en": "Up and down or CH+ and CH- switch channels; the number keys jump to a channel number.",
+     "de": "Hoch und runter oder CH+ und CH- schalten um, die Zifferntasten springen zur Sendernummer."
+    },
+    {
+     "on": "tv",
+     "ar": "يمين أو يسار يفتح قائمة القنوات فوق الصورة، و OK يُظهر الأزرار.",
+     "en": "Left or right opens the channel list over the picture; OK shows the buttons.",
+     "de": "Links oder rechts öffnet die Senderliste über dem Bild, OK zeigt die Tasten."
+    },
+    {
+     "on": "phone",
+     "ar": "اسحب للأعلى أو للأسفل لتبديل القناة، والمس الصورة لإظهار الأزرار.",
+     "en": "Swipe up or down to switch channels; tap the picture to show the buttons.",
+     "de": "Nach oben oder unten wischen zum Umschalten, aufs Bild tippen für die Tasten."
+    }
+   ]
+  },
+  {
+   "id": "favourites",
+   "i": "⭐",
+   "title": {
+    "ar": "المفضلة وترتيب القنوات",
+    "en": "Favourites and tidying up",
+    "de": "Favoriten und Ordnung"
+   },
+   "steps": [
+    {
+     "ar": "اضغط مطوّلاً على القناة ← [[fav_add_to_list]]، ثم اختر قائمة أو أنشئ واحدة جديدة.",
+     "en": "Long-press a channel → [[fav_add_to_list]], then pick a list or create a new one.",
+     "de": "Sender lange drücken → [[fav_add_to_list]], dann eine Liste wählen oder neu anlegen."
+    },
+    {
+     "ar": "تجد قوائمك بين مجموعات [[nav_live]].",
+     "en": "Your lists are among the groups in [[nav_live]].",
+     "de": "Deine Listen stehen bei den Gruppen in [[nav_live]]."
+    },
+    {
+     "ar": "من نفس القائمة تستطيع [[action_rename]] أو [[action_hide]] لأي قناة أو مجموعة لا تريدها.",
+     "en": "The same menu offers [[action_rename]] and [[action_hide]] for any channel or group.",
+     "de": "Im selben Menü gibt es [[action_rename]] und [[action_hide]] für jeden Sender und jede Gruppe."
+    }
+   ],
+   "note": {
+    "ar": "أخفيت شيئاً بالخطأ؟ [[nav_settings]] ← [[set_data]] ← [[set_unhide_all]].",
+    "en": "Hid something by mistake? [[nav_settings]] → [[set_data]] → [[set_unhide_all]].",
+    "de": "Aus Versehen ausgeblendet? [[nav_settings]] → [[set_data]] → [[set_unhide_all]]."
+   }
+  },
+  {
+   "id": "guide",
+   "i": "🗓️",
+   "title": {
+    "ar": "دليل البرامج والإعادة والتسجيل",
+    "en": "Programme guide, replay and recording",
+    "de": "Programmführer, Replay und Aufnahme"
+   },
+   "steps": [
+    {
+     "ar": "في [[nav_live]] افتح أول عنصر في المجموعات: [[guide_grid]].",
+     "en": "In [[nav_live]] open the first entry in the groups: [[guide_grid]].",
+     "de": "In [[nav_live]] den ersten Eintrag bei den Gruppen öffnen: [[guide_grid]]."
+    },
+    {
+     "ar": "اختر برنامجاً قادماً لتذكيرك به، أو [[rem_open_at_start]]، أو تسجيله.",
+     "en": "Choose an upcoming programme to be reminded, to [[rem_open_at_start]], or to record it.",
+     "de": "Eine kommende Sendung wählen: erinnern lassen, [[rem_open_at_start]] oder aufnehmen."
+    },
+    {
+     "ar": "البرامج السابقة التي عليها [[epg_catchup]] يمكنك مشاهدتها الآن، إذا كان اشتراكك يدعم ذلك.",
+     "en": "Past programmes marked [[epg_catchup]] can be watched now, if your subscription supports it.",
+     "de": "Vergangene Sendungen mit [[epg_catchup]] kannst du jetzt ansehen, wenn dein Abo das unterstützt."
+    },
+    {
+     "ar": "لتسجيل قناة فوراً اضغط عليها مطوّلاً ← [[action_record]]. الملفات في [[nav_recordings]].",
+     "en": "To record a channel right away long-press it → [[action_record]]. The files are in [[nav_recordings]].",
+     "de": "Sofort aufnehmen: Sender lange drücken → [[action_record]]. Die Dateien liegen unter [[nav_recordings]]."
+    }
+   ]
+  },
+  {
+   "id": "movies",
+   "i": "🎬",
+   "title": {
+    "ar": "الأفلام والمسلسلات",
+    "en": "Movies and series",
+    "de": "Filme und Serien"
+   },
+   "steps": [
+    {
+     "ar": "اختر الفيلم أو الحلقة. إذا شاهدت جزءاً من قبل يكمل من حيث توقفت، أو اختر [[action_restart]] للفيلم.",
+     "en": "Choose a movie or an episode. If you watched part of it, it continues where you stopped; for a movie you can also choose [[action_restart]].",
+     "de": "Film oder Folge wählen. Schon Angefangenes läuft dort weiter, wo du aufgehört hast; beim Film geht auch [[action_restart]]."
+    },
+    {
+     "on": "tv",
+     "ar": "يمين ويسار يتحركان 10 ثوانٍ، و OK يُظهر الأزرار.",
+     "en": "Left and right move 10 seconds; OK shows the buttons.",
+     "de": "Links und rechts springen 10 Sekunden, OK zeigt die Tasten."
+    },
+    {
+     "on": "phone",
+     "ar": "المس الصورة مرتين على طرفها للتحرك 10 ثوانٍ.",
+     "en": "Double-tap a side of the picture to move 10 seconds.",
+     "de": "Doppelt auf eine Bildseite tippen, um 10 Sekunden zu springen."
+    },
+    {
+     "ar": "الحلقة التالية تبدأ وحدها. لإيقاف ذلك: [[nav_settings]] ← [[set_player_more]] ← [[set_auto_next]].",
+     "en": "The next episode starts by itself. To turn that off: [[nav_settings]] → [[set_player_more]] → [[set_auto_next]].",
+     "de": "Die nächste Folge startet von selbst. Ausschalten: [[nav_settings]] → [[set_player_more]] → [[set_auto_next]]."
+    }
+   ]
+  },
+  {
+   "id": "kids",
+   "i": "👨‍👩‍👧",
+   "title": {
+    "ar": "ملف للأطفال وقفل المحتوى",
+    "en": "Kids profile and locks",
+    "de": "Kinderprofil und Sperren"
+   },
+   "steps": [
+    {
+     "ar": "اختر رمزاً سرياً أولاً: [[nav_settings]] ← [[set_parental]] ← [[pin_set]].",
+     "en": "Choose a PIN first: [[nav_settings]] → [[set_parental]] → [[pin_set]].",
+     "de": "Zuerst eine PIN wählen: [[nav_settings]] → [[set_parental]] → [[pin_set]]."
+    },
+    {
+     "ar": "لقفل مجموعة اضغط عليها مطوّلاً ← [[action_lock]].",
+     "en": "To lock a group long-press it → [[action_lock]].",
+     "de": "Gruppe sperren: lange drücken → [[action_lock]]."
+    },
+    {
+     "ar": "لملف الأطفال: [[nav_settings]] ← [[set_profiles]] ← [[profile_add]]، فعّل [[profile_kids]] واحفظ.",
+     "en": "For a kids profile: [[nav_settings]] → [[set_profiles]] → [[profile_add]], switch [[profile_kids]] on and save.",
+     "de": "Kinderprofil: [[nav_settings]] → [[set_profiles]] → [[profile_add]], [[profile_kids]] einschalten und speichern."
+    },
+    {
+     "ar": "افتح الملف من جديد ← [[profile_kids_content]] واختر ما يُسمح للطفل برؤيته.",
+     "en": "Open that profile again → [[profile_kids_content]] and choose what the child may see.",
+     "de": "Das Profil erneut öffnen → [[profile_kids_content]] und auswählen, was das Kind sehen darf."
+    }
+   ]
+  },
+  {
+   "id": "devices",
+   "i": "🔄",
+   "title": {
+    "ar": "نقل كل شيء إلى جهاز آخر",
+    "en": "Bring everything to another device",
+    "de": "Alles auf ein anderes Gerät bringen"
+   },
+   "steps": [
+    {
+     "ar": "على الجهاز الجديد، في شاشة الترحيب، اختر [[link_title]]. يظهر رمز من 8 أرقام.",
+     "en": "On the new device's welcome screen choose [[link_title]]. An 8-digit code appears.",
+     "de": "Auf dem Willkommensbildschirm des neuen Geräts [[link_title]] wählen. Ein 8-stelliger Code erscheint."
+    },
+    {
+     "ar": "على جهازك القديم: [[nav_settings]] ← [[set_sync]] ← [[link_new_device]] واكتب الرمز.",
+     "en": "On the old device: [[nav_settings]] → [[set_sync]] → [[link_new_device]] and enter the code.",
+     "de": "Auf dem alten Gerät: [[nav_settings]] → [[set_sync]] → [[link_new_device]] und den Code eingeben."
+    },
+    {
+     "ar": "ينتقل الاشتراك والمفضلة والملفات وأماكن المشاهدة، ثم يبقى الجهازان متطابقين.",
+     "en": "Subscriptions, favourites, profiles and watch positions come over, and both devices stay the same from then on.",
+     "de": "Abos, Favoriten, Profile und Wiedergabestellen kommen herüber, danach bleiben beide Geräte gleich."
+    }
+   ]
+  },
+  {
+   "id": "trouble",
+   "i": "🛠️",
+   "title": {
+    "ar": "القناة لا تعمل أو تتقطع",
+    "en": "A channel does not play or stutters",
+    "de": "Ein Sender läuft nicht oder ruckelt"
+   },
+   "steps": [
+    {
+     "ar": "افتح [[nav_settings]] ← [[net_title]]: ترى هل المشكلة من الإنترنت أم من السيرفر.",
+     "en": "Open [[nav_settings]] → [[net_title]]: it shows whether the internet or the server is the problem.",
+     "de": "[[nav_settings]] → [[net_title]] öffnen: Dort siehst du, ob es am Internet oder am Server liegt."
+    },
+    {
+     "ar": "أوقف المشاهدة على الأجهزة الأخرى. كثير من الاشتراكات تسمح باتصال واحد فقط.",
+     "en": "Stop playback on other devices. Many subscriptions allow only one connection.",
+     "de": "Wiedergabe auf anderen Geräten stoppen. Viele Abos erlauben nur eine Verbindung."
+    },
+    {
+     "ar": "قناة واحدة فقط لا تعمل؟ جرّب VLC من [[nav_settings]] ← [[set_player]] ← [[set_engine]].",
+     "en": "Only one channel fails? Try VLC in [[nav_settings]] → [[set_player]] → [[set_engine]].",
+     "de": "Nur ein Sender betroffen? VLC versuchen: [[nav_settings]] → [[set_player]] → [[set_engine]]."
+    },
+    {
+     "ar": "قنوات ناقصة؟ [[nav_accounts]] ← [[srv_refresh]].",
+     "en": "Channels missing? [[nav_accounts]] → [[srv_refresh]].",
+     "de": "Sender fehlen? [[nav_accounts]] → [[srv_refresh]]."
+    }
+   ]
+  }
+ ],
+ "labels": {
+  "acc_add_m3u": {
+   "ar": "إضافة قائمة M3U",
+   "en": "Add M3U playlist",
+   "de": "M3U-Playlist hinzufügen"
+  },
+  "acc_add_xtream": {
+   "ar": "إضافة حساب Xtream Codes",
+   "en": "Add Xtream Codes",
+   "de": "Xtream-Codes-Konto hinzufügen"
+  },
+  "acc_login": {
+   "ar": "تسجيل الدخول والتحميل",
+   "en": "Sign in and load",
+   "de": "Anmelden und laden"
+  },
+  "acc_pass": {
+   "ar": "كلمة المرور",
+   "en": "Password",
+   "de": "Passwort"
+  },
+  "acc_server": {
+   "ar": "عنوان السيرفر",
+   "en": "Server address",
+   "de": "Serveradresse"
+  },
+  "acc_user": {
+   "ar": "اسم المستخدم",
+   "en": "Username",
+   "de": "Benutzername"
+  },
+  "action_hide": {
+   "ar": "إخفاء",
+   "en": "Hide",
+   "de": "Ausblenden"
+  },
+  "action_lock": {
+   "ar": "قفل الفئة",
+   "en": "Lock category",
+   "de": "Kategorie sperren"
+  },
+  "action_record": {
+   "ar": "تسجيل",
+   "en": "Record",
+   "de": "Aufnehmen"
+  },
+  "action_rename": {
+   "ar": "تغيير الاسم",
+   "en": "Rename",
+   "de": "Umbenennen"
+  },
+  "action_restart": {
+   "ar": "من البداية",
+   "en": "From the start",
+   "de": "Von vorne"
+  },
+  "epg_catchup": {
+   "ar": "إعادة",
+   "en": "REPLAY",
+   "de": "REPLAY"
+  },
+  "fav_add_to_list": {
+   "ar": "إضافة إلى قائمة مفضلة",
+   "en": "Add to a favourites list",
+   "de": "Zu einer Favoritenliste"
+  },
+  "guide_grid": {
+   "ar": "دليل البرامج (شبكة)",
+   "en": "Programme guide (grid)",
+   "de": "Programmführer (Raster)"
+  },
+  "link_new_device": {
+   "ar": "ربط جهاز جديد",
+   "en": "Link a new device",
+   "de": "Neues Gerät verbinden"
+  },
+  "link_title": {
+   "ar": "لدي FA IPTV على جهاز آخر",
+   "en": "I already use FA IPTV on another device",
+   "de": "Ich nutze FA IPTV schon auf einem anderen Gerät"
+  },
+  "nav_accounts": {
+   "ar": "الحسابات",
+   "en": "Accounts",
+   "de": "Konten"
+  },
+  "nav_live": {
+   "ar": "البث المباشر",
+   "en": "Live TV",
+   "de": "Live-TV"
+  },
+  "nav_more": {
+   "ar": "المزيد",
+   "en": "More",
+   "de": "Mehr"
+  },
+  "nav_recordings": {
+   "ar": "التسجيلات",
+   "en": "Recordings",
+   "de": "Aufnahmen"
+  },
+  "nav_search": {
+   "ar": "البحث",
+   "en": "Search",
+   "de": "Suche"
+  },
+  "nav_settings": {
+   "ar": "الإعدادات",
+   "en": "Settings",
+   "de": "Einstellungen"
+  },
+  "net_title": {
+   "ar": "فحص الاتصال",
+   "en": "Connection check",
+   "de": "Verbindungstest"
+  },
+  "pin_set": {
+   "ar": "تعيين رمز قفل الأبوين",
+   "en": "Set parental PIN",
+   "de": "Jugendschutz-PIN festlegen"
+  },
+  "profile_add": {
+   "ar": "إضافة ملف",
+   "en": "Add profile",
+   "de": "Profil hinzufügen"
+  },
+  "profile_kids": {
+   "ar": "أطفال",
+   "en": "Kids",
+   "de": "Kinder"
+  },
+  "profile_kids_content": {
+   "ar": "المحتوى المسموح",
+   "en": "Allowed content",
+   "de": "Erlaubte Inhalte"
+  },
+  "rem_open_at_start": {
+   "ar": "فتح القناة عند البداية",
+   "en": "Open the channel at the start",
+   "de": "Sender zum Beginn öffnen"
+  },
+  "set_auto_next": {
+   "ar": "تشغيل الحلقة التالية تلقائياً",
+   "en": "Play next episode automatically",
+   "de": "Nächste Folge automatisch abspielen"
+  },
+  "set_data": {
+   "ar": "البيانات",
+   "en": "Data",
+   "de": "Daten"
+  },
+  "set_engine": {
+   "ar": "محرك التشغيل",
+   "en": "Playback engine",
+   "de": "Wiedergabe-Engine"
+  },
+  "set_parental": {
+   "ar": "قفل الأبوين",
+   "en": "Parental control",
+   "de": "Jugendschutz"
+  },
+  "set_player": {
+   "ar": "المشغّل",
+   "en": "Player",
+   "de": "Player"
+  },
+  "set_player_more": {
+   "ar": "خيارات إضافية للمشغّل",
+   "en": "More player options",
+   "de": "Weitere Player-Optionen"
+  },
+  "set_profiles": {
+   "ar": "الملفات الشخصية",
+   "en": "Profiles",
+   "de": "Profile"
+  },
+  "set_sync": {
+   "ar": "المزامنة بين الأجهزة",
+   "en": "Sync between devices",
+   "de": "Sync zwischen Geräten"
+  },
+  "set_unhide_all": {
+   "ar": "إظهار الكل من جديد",
+   "en": "Show all again",
+   "de": "Alle wieder anzeigen"
+  },
+  "setup_phone_title": {
+   "ar": "الإعداد من الجوال",
+   "en": "Set up from your phone",
+   "de": "Mit dem Handy einrichten"
+  },
+  "srv_refresh": {
+   "ar": "تحديث الكل",
+   "en": "Refresh all",
+   "de": "Alle aktualisieren"
+  }
+ }
+}
