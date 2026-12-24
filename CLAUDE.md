@@ -13,7 +13,22 @@ Built by `scripts/build.mjs` from `apps.json` + GitHub Releases; `.github/workfl
 - App page = about + features (`content/<slug>.json` → `features`, 4 shown) + version history (release notes, gaps from the repo's CHANGELOG.md via `changelog`; or `content/<slug>.json` → `history`). Keep it short: collapsed by default.
 - Only public repos with release assets can be listed (private release assets are not downloadable).
 - Tests: `node --test` (offline, uses `scripts/fixture.json`). Preview: `OFFLINE=1 node scripts/build.mjs` then serve `_site/`.
-- Short links resolve the newest release live in the browser (GitHub API, 2.5 s timeout, falls back to the build-time URL), so downloads never depend on the schedule. GitHub schedules did not fire for this repo on 12-08 even after Moh edited the cron (*/15) from his account.
+- Short links resolve the newest release live in the browser (GitHub API, 2.5 s timeout, falls back to the build-time URL), so downloads never depend on the schedule. GitHub schedules fire only every ~5 h (seen 12-24).
 - Share previews: `og/<slug>.jpg` cards (1200x630) drawn by `node scripts/og-cards.js` (Playwright, run locally, commit); redirect pages have og tags, JS redirect, meta refresh only in noscript, no canonical (crawlers followed it to the APK).
+- Store page: search (names, numbers, Arabic letter forms) + device filter in `assets/find.js`, "Latest updates" (4), installable (manifest + `assets/sw.js`, network first).
 - Icon badges (`assets/news.js`): "Update" 7 days after a release, "New" for an app's first 14 days; hidden per version once the visitor opens the app page (localStorage `seen`). Release data is refreshed live in the browser (cache 15 min), since schedules run only every ~5 h; `newest()` must choose the same release as `pick()` (tested).
 - Release notes in app repos are `ar --- en --- de`; anything else is shown as-is.
+
+## Store app (`android/`, "Moh Store" / «متجر Moh», `com.mohdev.store`)
+- Kotlin + Compose from App-Template, minSdk 24, phones + tablets + Android/Google/Fire TV. No Android SDK in the sandbox: `store-app.yml` is the compiler; its artifact `store-app` holds pictures of the real screens (`ScreensTest`). Look at them after every UI change.
+- Shows Moh's apps like Google Play: install, update (one or all), open, remove; also lists the other apps on the device (open/remove only). Samsung apps are shown with their guide only.
+- Reads `catalog.json`, written by `scripts/catalog.mjs` in every site build (`v: 1`; never change the meaning of a field, installed copies read it; new fields are fine). `package` per app comes from apps.json, or is read out of the APK (`scripts/apk.mjs`). The app also asks GitHub for newer releases itself, with the same tag/asset rules (`Releases.newest` must choose the same release as `pick()`).
+- The store itself is number **0** (`apps.json` → `store`, `/0/`, `/apps/moh-store/`). Page and banner appear only once a `store-v*` release exists. It updates itself like any other app.
+- Release: raise `VERSION_NAME` in `android/gradle.properties` + `android/CHANGELOG.md` + `android/release_notes/{ar,en,de}.md`; merging publishes `store-vX.Y.Z`. Needs the 4 signing secrets (`scripts/store-key.ps1`, run once by Moh); without them the workflow only warns.
+- A download is installed only if its package is the expected one, and its SHA-256 matches when GitHub gives one. Android itself refuses an APK signed with another key.
+- Samsung: a TV store app cannot install or remove apps. `tizen.package.install/uninstall` need the *platform* privilege `packagemanager.install` (Samsung docs, checked 12-24). Do not try again without new facts.
+- Background updates (`updateMode`): notify (default), auto (only while the device is idle; silent only on Android 12+ for apps this store installed), off. The dashboard's staged rollouts are not asked: the store offers a release to everyone.
+- Several test files run at once: a test that builds the site sets `OUT` to its own folder.
+
+## Open
+- Store app 0.1.0: built and drawn on CI only, never run on a device (install dialogs, Fire OS 6, remote control focus, silent updates).
