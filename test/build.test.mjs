@@ -186,3 +186,37 @@ test('first release date is unknown for a rolling tag; relative time uses wester
   assert.ok(firstRelease(app('fa-iptv'), fixture['Moh-F/FA-IPTV']));
   assert.match(ago('2026-12-24T00:00:00Z', 'ar', Date.parse('2026-12-24T05:00:00Z')), /5/);
 });
+
+import { checkGuide, parseStrings, parts, usedKeys } from '../scripts/guides.mjs';
+
+const guides = fs.readdirSync(new URL('../content/guides/', import.meta.url)).filter((f) => f.endsWith('.json'))
+  .map((f) => [f.replace('.json', ''), JSON.parse(fs.readFileSync(new URL('../content/guides/' + f, import.meta.url), 'utf8'))]);
+
+test('every guide belongs to an app, is complete in ar/en/de and becomes a page and a JSON file', () => {
+  for (const [slug, g] of guides) {
+    assert.ok(app(slug), slug);
+    assert.deepEqual(checkGuide(g), [], slug);
+    assert.deepEqual(Object.keys(g.labels).sort(), usedKeys(g), slug + ': unused or missing labels');
+    const site = new URL('../_site/', import.meta.url);
+    const html = fs.readFileSync(new URL(`apps/${slug}/guide/index.html`, site), 'utf8');
+    for (const x of g.topics) assert.ok(html.includes(`id="${x.id}"`), x.id);
+    assert.doesNotMatch(html, /\[\[/);
+    assert.match(fs.readFileSync(new URL(`apps/${slug}/index.html`, site), 'utf8'), /href="guide\/"/);
+    assert.deepEqual(JSON.parse(fs.readFileSync(new URL(`guides/${slug}.json`, site), 'utf8')), g);
+  }
+});
+
+test('a guide with a missing language, button name or version is refused', () => {
+  const g = { checked: '1.0', intro: { ar: 'ا', en: 'a', de: 'a' }, labels: {}, topics: [{ id: 'x', title: { ar: 'ا', en: 'a', de: '' }, steps: [{ ar: '[[k]]', en: 'k', de: '[[k]]' }] }] };
+  const bad = checkGuide(g).join('\n');
+  assert.match(bad, /x\.title: de is missing/);
+  assert.match(bad, /different buttons/);
+  assert.match(bad, /label k\.ar is missing/);
+  assert.match(checkGuide({ ...g, checked: '' }).join(), /checked/);
+});
+
+test('button names come from strings.xml; strings with placeholders are not button names', () => {
+  const s = parseStrings('<string name="a">Don\\\'t &amp; go</string><string name="b">Resume at %1$s</string>');
+  assert.deepEqual(s, { a: "Don't & go" });
+  assert.deepEqual(parts({ labels: { a: { en: 'Go' } } }, { en: 'Press [[a]].' }, 'en'), [{ text: 'Press ' }, { label: 'Go' }, { text: '.' }]);
+});

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { checkGuide, parts } from './guides.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, '_site');
@@ -404,7 +405,31 @@ function helpPage() {
   return layout({ title: 'Install guide · ' + cfg.site.title.en, body, depth: 1, head: og({ title: 'كيف أثبّت التطبيق؟ · How to install', desc: 'Fire TV · Google TV · Android · Samsung TV', image: `${SITE}/assets/logo.png`, url: `${SITE}/help/` }) });
 }
 
-function appPage(app, rel, hist, content, privacy) {
+// How to use one app: content/guides/<slug>.json. Topics are <details>, opened by their #id (links from the app or an update note).
+function guidePage(app, guide) {
+  const up = '../../../';
+  const say = (text) => LANGS.map((l) => `<span data-t="${l}">${parts(guide, text, l).map((p) => (p.label ? `<b class="key">${esc(p.label)}</b>` : esc(p.text))).join('')}</span>`).join('');
+  const on = { tv: T('التلفاز', 'TV', 'TV'), phone: T('الجوال', 'Phone', 'Handy') };
+  const topic = (x, i) => `<details class="topic" id="${esc(x.id)}"${i === 0 ? ' open' : ''}>
+    <summary><span class="gi">${esc(x.i)}</span>${t(x.title)}</summary>
+    <ol>${x.steps.map((s) => `<li>${s.on ? `<span class="on">${on[s.on]}</span> ` : ''}${say(s)}</li>`).join('')}</ol>
+    ${x.note ? `<p class="how">${say(x.note)}</p>` : ''}
+  </details>`;
+  const body = `<article class="app guide-page">
+  <p><a href="../">${t({ ar: '→ ' + app.name.ar, en: '← ' + app.name.en, de: '← ' + app.name.de })}</a></p>
+  <h1>${T('شرح الاستخدام', 'How to use', 'So geht’s')}: ${t(app.name)}</h1>
+  <p class="how">${say(guide.intro)}</p>
+  <div class="guide">${guide.topics.map(topic).join('')}</div>
+  <p class="checked">${T('الشرح مطابق للإصدار', 'Checked with version', 'Geprüft mit Version')} <bdi dir="ltr">${esc(guide.checked)}</bdi></p>
+</article>`;
+  const js = `<script>(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS'){[].forEach.call(document.querySelectorAll('.topic[open]'),function(d){d.open=d===e;});e.open=true;e.scrollIntoView();}}addEventListener('hashchange',o);document.addEventListener('DOMContentLoaded',o);})();</script>`;
+  return layout({ title: `How to use ${app.name.en}`, body, depth: 3, head: og({
+    title: `شرح استخدام ${app.name.ar} · How to use ${app.name.en}`, desc: `${app.short.ar} · ${app.short.en}`,
+    image: fs.existsSync(path.join(root, 'og', app.slug + '.jpg')) ? `${SITE}/og/${app.slug}.jpg` : `${SITE}/assets/logo.png`,
+    url: `${SITE}/apps/${app.slug}/guide/` }) + js });
+}
+
+function appPage(app, rel, hist, content, privacy, guide) {
   const up = '../../';
   const short = `${SITE}/${app.n}`;
   const devices = app.devices.map((d) => `<span class="chip">${DEVICES[d][0]} ${T(DEVICES[d][1], DEVICES[d][2], DEVICES[d][3])}</span>`).join('');
@@ -453,6 +478,7 @@ function appPage(app, rel, hist, content, privacy) {
     <button class="qr" data-zoom title="${esc(short)}">${qrSvg(short)}</button>
   </div>
   ${stores}
+  ${guide ? `<p><a class="ib guide-link" href="guide/">📖 ${T('شرح الاستخدام', 'How to use', 'So geht’s')}</a></p>` : ''}
   ${how}
   ${screensHtml(app, up)}
   <section><h3>${T('عن التطبيق', 'About this app', 'Über diese App')}</h3><p>${t(app.desc)}</p></section>
@@ -626,7 +652,15 @@ async function main() {
     const pfile = path.join(root, 'content', 'privacy', app.slug + '.md');
     const privacy = cleanPrivacy(fs.existsSync(pfile) ? fs.readFileSync(pfile, 'utf8') : await repoFile(app, app.privacy || 'PRIVACY.md'));
     if (privacy) write(`apps/${app.slug}/privacy/index.html`, privacyPage(app, privacy));
-    write(`apps/${app.slug}/index.html`, appPage(app, rel, hist, content, privacy));
+    const gfile = path.join(root, 'content', 'guides', app.slug + '.json');
+    const guide = fs.existsSync(gfile) ? JSON.parse(fs.readFileSync(gfile, 'utf8')) : null;
+    if (guide) {
+      const bad = checkGuide(guide);
+      if (bad.length) throw new Error(`guide ${app.slug}:\n  ${bad.join('\n  ')}`);
+      write(`apps/${app.slug}/guide/index.html`, guidePage(app, guide));
+      write(`guides/${app.slug}.json`, JSON.stringify(guide)); // read by the help screen inside the app
+    }
+    write(`apps/${app.slug}/index.html`, appPage(app, rel, hist, content, privacy, guide));
     write(`${app.n}/index.html`, redirectPage(app, rel));
     links[app.n] = { slug: app.slug, name: app.name.en, version: rel?.version ?? null, url: rel?.url ?? null };
     console.log(`${String(app.n).padStart(3)}  ${app.slug.padEnd(22)} ${rel ? rel.version.padEnd(10) + rel.file : '(none)'}`);
