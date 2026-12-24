@@ -1,0 +1,124 @@
+{
+ "features": [
+  {
+   "i": "🛑",
+   "ar": [
+    "بلا إعلانات",
+    "شاهد يوتيوب بدون إعلانات الفيديو."
+   ],
+   "en": [
+    "No ads",
+    "Watch YouTube without video ads."
+   ],
+   "de": [
+    "Keine Werbung",
+    "YouTube ohne Videowerbung ansehen."
+   ]
+  },
+  {
+   "i": "⏭️",
+   "ar": [
+    "تخطي المقاطع الدعائية",
+    "SponsorBlock يتجاوز الدعاية داخل الفيديو تلقائياً."
+   ],
+   "en": [
+    "SponsorBlock",
+    "Skips sponsored segments inside videos automatically."
+   ],
+   "de": [
+    "SponsorBlock",
+    "Überspringt Werbeabschnitte in Videos automatisch."
+   ]
+  },
+  {
+   "i": "🎬",
+   "ar": [
+    "تخطي المقدمة",
+    "زر يظهر عند مقدمة المسلسل، وقفزة بطول تختاره للحلقات الأخرى."
+   ],
+   "en": [
+    "Skip intro",
+    "A button appears at a series intro, plus a jump of a length you choose."
+   ],
+   "de": [
+    "Intro überspringen",
+    "Eine Taste erscheint beim Intro, dazu ein Sprung mit wählbarer Länge."
+   ]
+  },
+  {
+   "i": "📺",
+   "ar": [
+    "لتلفزيونات قديمة",
+    "مخصّص لـ Tizen 3 إلى 5.5."
+   ],
+   "en": [
+    "For older TVs",
+    "Made for Tizen 3 to 5.5."
+   ],
+   "de": [
+    "Für ältere TVs",
+    "Für Tizen 3 bis 5.5 gemacht."
+   ]
+  },
+  {
+   "i": "🌙",
+   "ar": [
+    "مؤقّت نوم",
+    "يوقف المشاهدة بعد المدة التي تحددها."
+   ],
+   "en": [
+    "Sleep timer",
+    "Stops playback after the time you set."
+   ],
+   "de": [
+    "Sleep-Timer",
+    "Stoppt die Wiedergabe nach der eingestellten Zeit."
+   ]
+  },
+  {
+   "i": "⏩",
+   "ar": [
+    "سرعة التشغيل",
+    "تغيير سرعة الفيديو كما تريد."
+   ],
+   "en": [
+    "Playback speed",
+    "Change the video speed as you like."
+   ],
+   "de": [
+    "Wiedergabetempo",
+    "Videotempo frei einstellen."
+   ]
+  },
+  {
+   "i": "🌍",
+   "ar": [
+    "واجهة عربية",
+    "إعدادات TizenTube بالعربية والإنجليزية ولغات أخرى."
+   ],
+   "en": [
+    "Arabic interface",
+    "TizenTube settings in Arabic, English and more."
+   ],
+   "de": [
+    "Arabische Oberfläche",
+    "TizenTube-Einstellungen auf Arabisch, Englisch und mehr."
+   ]
+  },
+  {
+   "i": "🔔",
+   "ar": [
+    "تنبيه بالإصدار الجديد",
+    "يظهر إشعار على التلفاز، والتحديث يُثبَّت من الكمبيوتر."
+   ],
+   "en": [
+    "New version notice",
+    "The TV shows a notice; the update is installed from the PC."
+   ],
+   "de": [
+    "Hinweis auf neue Version",
+    "Der TV zeigt einen Hinweis; das Update kommt vom PC."
+   ]
+  }
+ ]
+}

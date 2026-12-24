@@ -423,7 +423,7 @@ function appPage(app, rel, hist, content, privacy) {
     <img class="icon big" src="${up}${app.icon}" alt="">
     <div>
       <h1>${t(app.name)}</h1>
-      <p class="dev">${esc(cfg.site.developer)} · ${t(app.category)}</p>
+      <p class="dev">${esc(app.developer || cfg.site.developer)} · ${t(app.category)}</p>
       <div class="chips">${devices}</div>
     </div>
   </div>
