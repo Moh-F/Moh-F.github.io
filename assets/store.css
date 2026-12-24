@@ -129,3 +129,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .badge{position:absolute;top:-9px;inset-inline-start:-9px;z-index:1;background:#047857;color:#fff;border:2px solid var(--panel);border-radius:99px;padding:.15em .7em;font-size:.78rem;font-weight:700;line-height:1.5;white-space:nowrap;box-shadow:0 2px 8px #0005}
 .badge.up{background:#c2410c}
 .ago{color:var(--text);font-weight:600}
+.topic{border-bottom:1px solid var(--line)}
+.topic>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6em;padding:.8em .2em;font-size:1.1em;font-weight:700;scroll-margin-top:4.5em}
+.topic>summary::-webkit-details-marker{display:none}
+.topic>summary::after{content:"▾";margin-inline-start:auto;color:var(--dim);transition:transform .15s}
+.topic[open]>summary::after{transform:rotate(180deg)}
+.topic{scroll-margin-top:4.5em}
+.topic ol>li:last-child{border-bottom:0}
+.key{color:var(--acc);font-weight:700}
+.on{background:var(--line);color:var(--dim);border-radius:99px;padding:.05em .7em;font-size:.82em}
+.guide-link{font-weight:700}
+.checked{color:var(--dim);font-size:.85em}
