@@ -1,0 +1,100 @@
+name: Store app
+
+# The Android store app (android/). Pull requests: tests, screen pictures and both builds.
+# main: every merge whose VERSION_NAME (android/gradle.properties) has no release yet is signed and
+# published as store-vX.Y.Z; the online store and the app itself then offer it.
+on:
+  pull_request:
+    paths: ['android/**', 'scripts/catalog.mjs', '.github/workflows/store-app.yml']
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/store-app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-app-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - name: Catalog for the screen pictures
+        run: OFFLINE=1 node scripts/build.mjs
+      - name: Unit tests, debug and release (R8) build
+        working-directory: android
+        run: gradle testDebugUnitTest assembleDebug assembleRelease --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-app
+          retention-days: 3
+          path: |
+            android/app/build/screens/*.png
+            android/app/build/reports/**
+            android/app/build/outputs/apk/debug/*.apk
+
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository_owner == 'Moh-F'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KS: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          VER=$(grep '^VERSION_NAME=' android/gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+          echo "VER=$VER" >> "$GITHUB_ENV"; echo "TAG=store-v$VER" >> "$GITHUB_ENV"
+          if gh release view "store-v$VER" >/dev/null 2>&1; then
+            echo "store-v$VER is already published"; echo "go=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$KS" ]; then
+            echo "::warning::Not released: the 4 signing secrets are missing (see android/README.md)."; echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.ver.outputs.go == 'true'
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - if: steps.ver.outputs.go == 'true'
+        uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - if: steps.ver.outputs.go == 'true'
+        name: Build the signed APK
+        working-directory: android
+        env:
+          KS: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/release.p12"
+          export KEYSTORE_PATH="$RUNNER_TEMP/release.p12"
+          gradle assembleRelease --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk "../Moh-Store-v$VER.apk"
+          rm "$RUNNER_TEMP/release.p12"
+          $(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1) verify --print-certs "../Moh-Store-v$VER.apk" | head -3
+      - if: steps.ver.outputs.go == 'true'
+        name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { cat android/release_notes/ar.md; printf '\n---\n\n'; cat android/release_notes/en.md; printf '\n---\n\n'; cat android/release_notes/de.md; } > notes.md
+          gh release create "$TAG" "Moh-Store-v$VER.apk" --target "$GITHUB_SHA" --title "Moh Store $VER" --notes-file notes.md --latest
+          gh workflow run pages.yml --ref main

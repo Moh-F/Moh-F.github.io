@@ -1,0 +1,108 @@
+package com.mohdev.store
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import coil.Coil
+import coil.ImageLoader
+import coil.map.Mapper
+import com.mohdev.store.core.Catalog
+import com.mohdev.store.core.InstalledApp
+import com.mohdev.store.core.Phase
+import com.mohdev.store.core.ProvideAdaptive
+import com.mohdev.store.core.Settings
+import com.mohdev.store.core.Store
+import com.mohdev.store.core.Task
+import com.mohdev.store.ui.Nav
+import com.mohdev.store.ui.Shell
+import com.mohdev.store.ui.Tab
+import com.mohdev.store.ui.Themed
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
+import java.io.File
+
+/**
+ * Draws the real screens on the JVM with the real catalog (built by `OFFLINE=1 node scripts/build.mjs`) and saves
+ * them under build/screens: phone, tablet and TV, Arabic / English / German, dark and light.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34])
+class ScreensTest {
+    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+    private val site = File("../../_site")
+
+    @Before fun data() {
+        assumeTrue("build the site first", File(site, "catalog.json").exists())
+        val pictures = Mapper<String, File> { url, _ -> File(site, url.removePrefix("https://moh-f.github.io/")).takeIf { it.exists() } }
+        Coil.setImageLoader(ImageLoader.Builder(rule.activity.application).components { add(pictures) }.allowHardware(false).build())
+        val c = Catalog.parse(File(site, "catalog.json").readText())
+        fun local(slug: String, version: String?) = c.apps.first { it.slug == slug }
+            .let { InstalledApp(it.pkg!!, it.name.en, version ?: it.release!!.version, 1, 30_000_000, 0, system = false, launchable = true) }
+        val mine = listOf(local("fa-iptv", "1.0.0"), local("mawaqit-home", "2.0.1"), local("device-agent", null))
+        val others = listOf("YouTube" to "20.1", "VLC" to "3.6.5", "Kodi" to "21.2")
+            .map { (n, v) -> InstalledApp("x.$n", n, v, 1, 61_000_000, 0, system = false, launchable = true) }
+        Store.preview(c, (mine + others).associateBy { it.pkg })
+        Store.tasks.clear()
+        Nav.go(Tab.APPS)
+        Settings.set("theme", "system")
+    }
+
+    private fun shoot(name: String) {
+        // pictures are decoded in the background
+        repeat(12) { rule.waitForIdle(); Thread.sleep(60); ShadowLooper.idleMainLooper() }
+        rule.runOnUiThread {
+            val v = rule.activity.window.decorView
+            val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
+            v.draw(Canvas(b))
+            val colours = HashSet<Int>()
+            for (x in 0 until b.width step 7) for (y in 0 until b.height step 7) colours.add(b.getPixel(x, y))
+            assertTrue("$name is not an empty picture", colours.size > 20)
+            File("build/screens").mkdirs()
+            File("build/screens/$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    private fun show(lang: String) {
+        Settings.set("language", lang, fromSystem = true)
+        rule.setContent { ProvideAdaptive { Themed { Shell() } } }
+    }
+
+    private fun tour(prefix: String, lang: String) {
+        show(lang)
+        shoot("$prefix-apps")
+        rule.runOnUiThread { Nav.open("fa-iptv") }
+        shoot("$prefix-detail")
+        rule.runOnUiThread { Nav.back(); Nav.go(Tab.DEVICE); Store.tasks["fa-iptv"] = Task(Phase.DOWNLOADING, 12_000_000, 28_000_000) }
+        shoot("$prefix-device")
+        rule.runOnUiThread { Nav.go(Tab.SETTINGS) }
+        shoot("$prefix-settings")
+    }
+
+    @Test @Config(qualifiers = "ar-ldrtl-w411dp-h891dp-night-xhdpi") fun phoneArabicDark() = tour("phone-ar", "ar")
+    @Test @Config(qualifiers = "de-w360dp-h640dp-notnight-xhdpi") fun smallPhoneGermanLight() = tour("phone-de-light", "de")
+    @Test @Config(qualifiers = "en-w800dp-h1280dp-night-mdpi") fun tabletEnglish() = tour("tablet-en", "en")
+    @Test @Config(qualifiers = "ar-ldrtl-w960dp-h540dp-land-television-notnight-xhdpi") fun tvArabic() = tour("tv-ar", "ar")
+
+    @Test @Config(qualifiers = "en-w411dp-h891dp-night-xhdpi") fun searchAndSamsungPage() {
+        show("en")
+        rule.runOnUiThread { Nav.go(Tab.SEARCH) }
+        shoot("phone-en-search")
+        rule.runOnUiThread { Nav.open("fa-iptv-samsung") }
+        shoot("phone-en-samsung")
+        rule.onNodeWithText("My device").performClick()
+        rule.waitForIdle()
+        assertTrue(Nav.tab == Tab.DEVICE && Nav.page == null)
+    }
+}
