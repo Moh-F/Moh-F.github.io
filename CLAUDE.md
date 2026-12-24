@@ -1,7 +1,7 @@
 # CLAUDE.md — Moh Apps store
 
 > Reply in Arabic. Code, commits and PRs in English. UI text ar (main, RTL) + en + de.
-> Last update: 2026-12-08.
+> Last update: 2026-12-24.
 
 ## What it is
 Static Google Play–style store for Moh's apps on GitHub Pages, plus numeric short links (`/<n>/`) that redirect to the latest release asset.
@@ -15,4 +15,5 @@ Built by `scripts/build.mjs` from `apps.json` + GitHub Releases; `.github/workfl
 - Tests: `node --test` (offline, uses `scripts/fixture.json`). Preview: `OFFLINE=1 node scripts/build.mjs` then serve `_site/`.
 - Short links resolve the newest release live in the browser (GitHub API, 2.5 s timeout, falls back to the build-time URL), so downloads never depend on the schedule. GitHub schedules did not fire for this repo on 12-08 even after Moh edited the cron (*/15) from his account.
 - Share previews: `og/<slug>.jpg` cards (1200x630) drawn by `node scripts/og-cards.js` (Playwright, run locally, commit); redirect pages have og tags, JS redirect, meta refresh only in noscript, no canonical (crawlers followed it to the APK).
+- Icon badges (`assets/news.js`): "Update" 7 days after a release, "New" for an app's first 14 days; hidden per version once the visitor opens the app page (localStorage `seen`). Release data is refreshed live in the browser (cache 15 min), since schedules run only every ~5 h; `newest()` must choose the same release as `pick()` (tested).
 - Release notes in app repos are `ar --- en --- de`; anything else is shown as-is.
