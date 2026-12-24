@@ -21,6 +21,7 @@
 
   // TVs get the smaller TV build where an app has one.
   var isTV = /AFT|\bTV\b|BRAVIA|Chromecast|Leanback|SHIELD|SmartTV/i.test(navigator.userAgent);
+  window.storeIsTV = isTV; // also used by news.js
   document.addEventListener('DOMContentLoaded', function () {
     if (!isTV) return;
     [].forEach.call(document.querySelectorAll('[data-tv]'), function (a) {
