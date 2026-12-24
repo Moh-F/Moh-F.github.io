@@ -187,7 +187,7 @@ test('first release date is unknown for a rolling tag; relative time uses wester
   assert.match(ago('2026-12-24T00:00:00Z', 'ar', Date.parse('2026-12-24T05:00:00Z')), /5/);
 });
 
-import { checkGuide, parseStrings, parts, usedKeys } from '../scripts/guides.mjs';
+import { arabicOnlyProblems, checkGuide, parsePage, parseStrings, parseTizen, parseTri, parts, usedKeys } from '../scripts/guides.mjs';
 
 const guides = fs.readdirSync(new URL('../content/guides/', import.meta.url)).filter((f) => f.endsWith('.json'))
   .map((f) => [f.replace('.json', ''), JSON.parse(fs.readFileSync(new URL('../content/guides/' + f, import.meta.url), 'utf8'))]);
@@ -219,4 +219,25 @@ test('button names come from strings.xml; strings with placeholders are not butt
   const s = parseStrings('<string name="a">Don\\\'t &amp; go</string><string name="b">Resume at %1$s</string>');
   assert.deepEqual(s, { a: "Don't & go" });
   assert.deepEqual(parts({ labels: { a: { en: 'Go' } } }, { en: 'Press [[a]].' }, 'en'), [{ text: 'Press ' }, { label: 'Go' }, { text: '.' }]);
+});
+
+test('button names are read from Kotlin, the control page and the Samsung strings', () => {
+  const k = parseTri(`object Names {
+    val copyLink = Tri("نسخ", "Copy", "Kopieren")
+    val wants = Tri("%s", "%s wants", "%s will")
+}
+object Schema {
+    val a = Section("security", "🔒", Tri("ا", "Security", "S"))
+    FBool("autoStart", gStart, Tri("ت", "Say \\"hi\\"", "H"), true)
+}`, 'Names');
+  assert.deepEqual(k, { 'Names.copyLink': { ar: 'نسخ', en: 'Copy', de: 'Kopieren' }, 'section.security': { ar: 'ا', en: 'Security', de: 'S' }, 'f.autoStart': { ar: 'ت', en: 'Say "hi"', de: 'H' } });
+  assert.deepEqual(parsePage("const I={agent:['ا','Agent & log','Log'],'scr-x':['ب','It\\'s','X']};\nconst TABS={agent:['ا','Agent','Agent']};"),
+    { 'page.agent': { ar: 'ا', en: 'Agent & log', de: 'Log' }, 'page.scr-x': { ar: 'ب', en: "It's", de: 'X' } });
+  assert.deepEqual(parseTizen('(function(g){ g.FA.STRINGS = {"en":{"a":"A","n":"{0} x"},"ar":{"a":"ا","n":"{0}"},"de":{"a":"Ä","n":"{0}"}}; })(this);'), { a: { ar: 'ا', en: 'A', de: 'Ä' } });
+});
+
+test('an Arabic-only app: a renamed button, or a label without the Arabic words, is reported', () => {
+  const g = { intro: { ar: '[[k]]', en: '[[k]]', de: '[[k]]' }, topics: [], labels: { k: { ar: 'الأذان', en: 'Adhan · الأذان', de: 'Adhan' } } };
+  assert.deepEqual(arabicOnlyProblems(g, 'l.add("الأذان")'), ['k.de: must also show the Arabic words']);
+  assert.match(arabicOnlyProblems(g, '')[0], /no longer in the app/);
 });

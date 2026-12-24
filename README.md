@@ -44,7 +44,17 @@
 ## شروحات الاستخدام
 - مصدر واحد لكل تطبيق: `content/guides/<slug>.json` (ar/en/de). منه تُبنى الصفحة `/apps/<slug>/guide/` والملف `/guides/<slug>.json` المخصص لشاشة الشرح داخل التطبيق (لم تُبنَ بعد).
 - كل موضوع: `id` ثابت (رابط مباشر مثل `/apps/fa-iptv/guide/#kids`)، عنوان، 1 إلى 6 خطوات قصيرة، و`note` اختياري. خطوة تخص جهازاً واحداً: `"on": "tv"` أو `"on": "phone"`.
-- أسماء الأزرار تُكتب `[[مفتاح_النص]]` وتُؤخذ من نصوص التطبيق نفسه: `node scripts/guide-labels.mjs fa-iptv ../FA-IPTV/app/src/main/res`. مع `--check` يقول أي زر تغيّر اسمه أو حُذف.
+- أسماء الأزرار تُكتب `[[مفتاح]]` وتُؤخذ من كود التطبيق نفسه. الأمر يكتبها، ومع `--check` يقول أي زر تغيّر اسمه أو حُذف:
+  ```
+  node scripts/guide-labels.mjs fa-iptv              ../FA-IPTV/app/src/main/res
+  node scripts/guide-labels.mjs fa-iptv-samsung      ../FA-IPTV/tizen/js/strings.js
+  node scripts/guide-labels.mjs device-agent         ../Device-Agent/app/src/main/java ../Device-Agent/app/src/main/assets/panel.html
+  node scripts/guide-labels.mjs mawaqit-alathan      ../Mawaqit-Alathan/app/src/main/java
+  node scripts/guide-labels.mjs mawaqit-home         ../Mawaqit-Home/app/src/main/java
+  node scripts/guide-labels.mjs mawaqit-home-samsung ../Mawaqit-Home/tizen/js
+  ```
+- شكل المفتاح: اسم النص في `strings.xml` أو `strings.js`؛ وفي Kotlin `Names.copyLink` و`f.<مفتاح الإعداد>` و`section.<القسم>`؛ وفي صفحة تحكم Device Agent `page.<المفتاح>`.
+- تطبيق واجهته عربية فقط (Mawaqit Home): `"ui": "ar"`، والأسماء تُكتب يدوياً: العربي كما في التطبيق حرفياً، و`en`/`de` = الترجمة ثم النص العربي. الأمر يتأكد أن النص العربي ما زال في الكود.
 - عند تغيير ميزة: عدّل خطوتها، شغّل الأمر، وارفع `checked` إلى إصدار التطبيق. البناء يرفض شرحاً ناقص اللغة أو الأسماء.
 - لا تُكتب إلا الميزات المنشورة، وبلا لقطات شاشة (تتقادم بسرعة).
 

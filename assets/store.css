@@ -136,7 +136,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .topic[open]>summary::after{transform:rotate(180deg)}
 .topic{scroll-margin-top:4.5em}
 .topic ol>li:last-child{border-bottom:0}
-.key{color:var(--acc);font-weight:700}
+.key{color:var(--acc);font-weight:700;unicode-bidi:isolate}
 .on{background:var(--line);color:var(--dim);border-radius:99px;padding:.05em .7em;font-size:.82em}
 .guide-link{font-weight:700}
 .checked{color:var(--dim);font-size:.85em}
