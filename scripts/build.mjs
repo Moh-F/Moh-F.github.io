@@ -10,7 +10,7 @@ import { apkInfo } from './apk.mjs';
 import { catalog, entry } from './catalog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const out = path.join(root, '_site');
+const out = path.resolve(root, process.env.OUT || '_site'); // tests that run side by side build into their own folder
 const require = createRequire(import.meta.url);
 require('./qrcode.js');
 const qrcode = globalThis.qrcode;

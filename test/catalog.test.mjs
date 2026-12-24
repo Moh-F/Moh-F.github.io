@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import os from 'node:os';
 import { apkInfo } from '../scripts/apk.mjs';
 import { files } from '../scripts/catalog.mjs';
 
@@ -28,8 +29,9 @@ test('catalog files: main file first, smaller ones by processor, checksum only w
 });
 
 test('catalog.json has every app; the store app stays hidden until it has a release', () => {
-  execFileSync('node', ['scripts/build.mjs'], { cwd: root, env: { ...process.env, OFFLINE: '1' }, stdio: 'pipe' });
-  const c = JSON.parse(fs.readFileSync(path.join(root, '_site', 'catalog.json'), 'utf8'));
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'store-')); // build.test.mjs runs at the same time and uses _site
+  execFileSync('node', ['scripts/build.mjs'], { cwd: root, env: { ...process.env, OFFLINE: '1', OUT: site }, stdio: 'pipe' });
+  const c = JSON.parse(fs.readFileSync(path.join(site, 'catalog.json'), 'utf8'));
   const cfg = JSON.parse(fs.readFileSync(path.join(root, 'apps.json'), 'utf8'));
   assert.equal(c.v, 1);
   assert.deepEqual(c.apps.map((x) => x.slug), cfg.apps.map((x) => x.slug));
@@ -38,6 +40,6 @@ test('catalog.json has every app; the store app stays hidden until it has a rele
     for (const l of ['ar', 'en', 'de']) assert.ok(x.name[l] && x.desc[l], `${x.slug} ${l}`);
   }
   assert.equal(c.store, null);
-  assert.ok(!fs.existsSync(path.join(root, '_site', '0')));
-  assert.ok(!fs.readFileSync(path.join(root, '_site', 'index.html'), 'utf8').includes('class="getapp"'));
+  assert.ok(!fs.existsSync(path.join(site, '0')));
+  assert.ok(!fs.readFileSync(path.join(site, 'index.html'), 'utf8').includes('class="getapp"'));
 });
