@@ -82,6 +82,7 @@ test('tag and asset patterns derived from a release', () => {
 test('discovery adds new public repos with the next free number and never touches existing ones', () => {
   const c = JSON.parse(JSON.stringify(cfg));
   const before = c.apps.map((a) => a.n);
+  const next = Math.max(...before) + 1;
   const repos = [
     { full_name: 'Moh-F/FA-IPTV', name: 'FA-IPTV' },
     { full_name: 'Moh-F/New-App', name: 'New-App', description: 'Something new' },
@@ -100,7 +101,7 @@ test('discovery adds new public repos with the next free number and never touche
     'Moh-F/Docs-Only': [rel('v1', 'notes.pdf')],
   })[full];
   const added = discoverFrom(c, repos, releasesOf);
-  assert.deepEqual(added.map((a) => [a.repo, a.platform, a.n]), [['Moh-F/New-App', 'android', 7], ['Moh-F/New-App', 'tizen', 8]]);
+  assert.deepEqual(added.map((a) => [a.repo, a.platform, a.n]), [['Moh-F/New-App', 'android', next], ['Moh-F/New-App', 'tizen', next + 1]]);
   assert.equal(added[0].tag, '^v\\d');
   assert.equal(added[1].tag, '^tv-v\\d');
   assert.equal(added[0].short.ar, 'Something new');

@@ -510,7 +510,7 @@ function appPage(app, rel, hist, content, privacy, store, guide) {
     ${iconHtml(app, up, true)}
     <div>
       <h1>${t(app.name)}</h1>
-      <p class="dev">${esc(cfg.site.developer)} · ${t(app.category)}</p>
+      <p class="dev">${esc(app.developer || cfg.site.developer)} · ${t(app.category)}</p>
       <div class="chips">${devices}${store?.rel && app.platform === 'android' && app !== store.app ? openInApp(app, store.app) : ''}</div>
     </div>
   </div>

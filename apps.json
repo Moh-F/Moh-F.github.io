@@ -268,6 +268,40 @@
         "en": "Animated prayer-times board for Samsung TVs (Tizen 3.0 and newer): on-time adhan even offline, Quran, themes by prayer time, Ramadan mode, and settings sync with the Android version.",
         "de": "Animierte Gebetszeiten-Tafel für Samsung-TVs (Tizen 3.0 und neuer): pünktlicher Adhan auch offline, Koran, Themes nach Gebetszeit, Ramadan-Modus und Einstellungs-Sync mit der Android-Version."
       }
+    },
+    {
+      "n": 7,
+      "slug": "tizentube-samsung",
+      "repo": "Moh-F/TizenTube-Samsung-Smart-TV",
+      "platform": "tizen",
+      "tag": "^v\\d",
+      "asset": "\\.wgt$",
+      "icon": "icons/tizentube.png",
+      "developer": "Reis Can · Moh",
+      "category": {
+        "ar": "فيديو",
+        "en": "Video",
+        "de": "Video"
+      },
+      "devices": [
+        "samsung"
+      ],
+      "guide": "https://github.com/Moh-F/TizenTube-Samsung-Smart-TV/blob/main/docs/FORK.md#install",
+      "name": {
+        "ar": "TizenTube لتلفاز Samsung",
+        "en": "TizenTube for Samsung TV",
+        "de": "TizenTube für Samsung-TV"
+      },
+      "short": {
+        "ar": "يوتيوب بلا إعلانات على تلفزيونات Samsung القديمة",
+        "en": "Ad-free YouTube on older Samsung TVs",
+        "de": "YouTube ohne Werbung auf älteren Samsung-TVs"
+      },
+      "desc": {
+        "ar": "نسخة معدّلة من مشروع TizenTube المفتوح المصدر (Reis Can، رخصة GPL-3.0) لتلفزيونات Samsung بنظام Tizen 3 إلى 5.5: يوتيوب بلا إعلانات، تخطي المقاطع الدعائية ومقدمات المسلسلات، مؤقّت نوم وواجهة عربية. الملف غير موقّع: يُوقَّع ويُثبَّت من كمبيوتر Windows ببرنامج Tizen Studio وشهادة Samsung الخاصة بك. ليس تطبيقاً رسمياً من YouTube أو Samsung.",
+        "en": "A modified version of the open-source TizenTube project (Reis Can, GPL-3.0) for Samsung TVs with Tizen 3 to 5.5: ad-free YouTube, skipping of sponsored segments and series intros, a sleep timer and an Arabic interface. The file is unsigned: you sign and install it from a Windows PC with Tizen Studio and your own Samsung certificate. Not an official YouTube or Samsung app.",
+        "de": "Eine angepasste Version des Open-Source-Projekts TizenTube (Reis Can, GPL-3.0) für Samsung-TVs mit Tizen 3 bis 5.5: YouTube ohne Werbung, Überspringen von Werbeabschnitten und Serien-Intros, Sleep-Timer und arabische Oberfläche. Die Datei ist unsigniert: Du signierst und installierst sie am Windows-PC mit Tizen Studio und deinem eigenen Samsung-Zertifikat. Keine offizielle App von YouTube oder Samsung."
+      }
     }
   ],
   "exclude": [
