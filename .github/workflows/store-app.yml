@@ -1,15 +1,21 @@
 name: Store app
 
 # The Android store app (android/). Pull requests: tests, screen pictures and both builds.
-# main: every merge whose VERSION_NAME (android/gradle.properties) has no release yet is signed and
-# published as store-vX.Y.Z; the online store and the app itself then offer it.
+# A version (VERSION_NAME in android/gradle.properties) without a release becomes a signed trial; merging it, or
+# starting this workflow with "publish", releases exactly the tried file as store-vX.Y.Z. The online store and the
+# app itself then offer it.
 on:
   pull_request:
-    paths: ['android/**', 'scripts/catalog.mjs', 'scripts/test-store-app.py', '.github/workflows/store-app.yml']
+    paths: ['android/**', 'scripts/catalog.mjs', 'scripts/test-store-app.py', 'scripts/store-trial.sh', '.github/workflows/store-app.yml']
   push:
     branches: [main]
     paths: ['android/**', '.github/workflows/store-app.yml']
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the trial of the version on main (only after Moh approved it)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -47,7 +53,7 @@ jobs:
 
   # The release build on real Android systems: Fire OS 6 is Android 7.1 (API 25).
   emulator:
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && !inputs.publish
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -88,27 +94,32 @@ jobs:
           gh release download v1.0.3 -R Moh-F/Mawaqit-Alathan -p '*.apk' -O older.apk
           python3 scripts/test-store-app.py android/app/build/outputs/apk/release/app-release.apk older.apk
 
-  release:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository_owner == 'Moh-F'
-    needs: check
+  # Trial first (rule for all of Moh's apps): the signed build of a version that is not published yet becomes the
+  # prerelease trial-store-vX.Y.Z-bN. Moh tries it; after the approval exactly that file is published.
+  trial:
+    if: >-
+      github.repository_owner == 'Moh-F' && !inputs.publish && (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository))
+    needs: [check, emulator]
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
       - name: Version
         id: ver
         env:
-          GH_TOKEN: ${{ github.token }}
           KS: ${{ secrets.KEYSTORE_B64 }}
         run: |
-          VER=$(grep '^VERSION_NAME=' android/gradle.properties | cut -d= -f2 | tr -d '[:space:]')
-          echo "VER=$VER" >> "$GITHUB_ENV"; echo "TAG=store-v$VER" >> "$GITHUB_ENV"
+          VER=$(scripts/store-trial.sh version)
+          echo "VER=$VER" >> "$GITHUB_ENV"; echo "TRIAL=trial-store-v$VER-b$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
           if gh release view "store-v$VER" >/dev/null 2>&1; then
-            echo "store-v$VER is already published"; echo "go=false" >> "$GITHUB_OUTPUT"
+            echo "store-v$VER is already published, no trial needed"
           elif [ -z "$KS" ]; then
-            echo "::warning::Not released: the 4 signing secrets are missing (see android/README.md)."; echo "go=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No trial: the 4 signing secrets are missing (scripts/store-key.ps1)."
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
@@ -130,14 +141,35 @@ jobs:
           echo "$KS" | base64 -d > "$RUNNER_TEMP/release.p12"
           export KEYSTORE_PATH="$RUNNER_TEMP/release.p12"
           gradle assembleRelease --stacktrace
-          cp app/build/outputs/apk/release/app-release.apk "../Moh-Store-v$VER.apk"
           rm "$RUNNER_TEMP/release.p12"
-          $(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1) verify --print-certs "../Moh-Store-v$VER.apk" | head -3
+          mkdir ../out; cp app/build/outputs/apk/release/app-release.apk "../out/Moh-Store-v$VER.apk"
+          $(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1) verify --print-certs "../out/Moh-Store-v$VER.apk" | head -3
       - if: steps.ver.outputs.go == 'true'
-        name: Publish
-        env:
-          GH_TOKEN: ${{ github.token }}
+        name: Publish the trial
         run: |
+          scripts/store-trial.sh source > out/source.txt
+          gh release create "$TRIAL" out/* --prerelease --latest=false --title "Trial Moh Store $VER" --notes "Trial build for the owner's test devices. Not a release."
+
+  release:
+    if: github.repository_owner == 'Moh-F' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the file that was tried
+        run: |
+          VER=$(scripts/store-trial.sh version)
+          if gh release view "store-v$VER" >/dev/null 2>&1; then echo "store-v$VER is already published"; exit 0; fi
+          FROM=$(scripts/store-trial.sh find)
+          if [ -z "$FROM" ]; then echo "::warning::Version $VER was not tried in exactly this state, so it is not published."; exit 0; fi
+          gh release download "$FROM" --pattern '*.apk' --dir out
           { cat android/release_notes/ar.md; printf '\n---\n\n'; cat android/release_notes/en.md; printf '\n---\n\n'; cat android/release_notes/de.md; } > notes.md
-          gh release create "$TAG" "Moh-Store-v$VER.apk" --target "$GITHUB_SHA" --title "Moh Store $VER" --notes-file notes.md --latest
+          gh release create "store-v$VER" out/*.apk --target "$GITHUB_SHA" --title "Moh Store $VER" --notes-file notes.md --latest
+          scripts/store-trial.sh clean
           gh workflow run pages.yml --ref main
