@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -39,13 +38,17 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
@@ -70,11 +73,19 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** On a TV something must always be selected; touch screens start without a selection. */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun rememberStartFocus(key: Any?): FocusRequester {
     val f = remember(key) { FocusRequester() }
     val tv = adaptive().isTv
-    LaunchedEffect(f) { if (tv) { delay(80); runCatching { f.requestFocus() } } }
+    val input = LocalInputModeManager.current
+    LaunchedEffect(f) {
+        if (!tv) return@LaunchedEffect
+        delay(80)
+        // after a mouse or an air remote Android is in touch mode, where buttons cannot be selected
+        input.requestInputMode(InputMode.Keyboard)
+        runCatching { f.requestFocus() }
+    }
     return f
 }
 
@@ -118,7 +129,7 @@ fun AppsScreen() {
     val updates = Store.updates()
     val mine = shown.filter { it.isAndroid }
     val samsung = shown.filter { !it.isAndroid }
-    val banners = shown.filter { it.banner != null && it.isAndroid }
+    val banners = mine
     val startSlug = Nav.last?.takeIf { s -> shown.any { it.slug == s } } ?: banners.firstOrNull()?.slug ?: shown.firstOrNull()?.slug
     val onBanner = banners.any { it.slug == startSlug }
     val start = rememberStartFocus(catalog.apps.isEmpty())
@@ -157,10 +168,10 @@ fun AppsScreen() {
                 appRows(updates, cols, null, null)
             }
             for ((cat, list) in mine.groupBy { it.category }) {
-                item(key = "cat-${cat.en}") { Title(cat.now()) }
                 // an app is listed once: with an update it already stands above
                 val rest = list.filter { it !in updates }
-                if (rest.isEmpty()) item(key = "cat-${cat.en}-done") { Dim("↑ ${Words.updatesReady.now()}") }
+                if (rest.isEmpty()) continue
+                item(key = "cat-${cat.en}") { Title(cat.now()) }
                 appRows(rest, cols, if (onBanner) null else start, startSlug)
             }
             if (samsung.isNotEmpty()) {
@@ -175,8 +186,20 @@ fun AppsScreen() {
 private fun Banner(app: StoreApp, modifier: Modifier) {
     val a = adaptive()
     val w: Dp = if (a.widthDp < 600) (a.widthDp - 56).dp else 360.dp
-    Tap({ Nav.open(app.slug) }, modifier.width(w).aspectRatio(1200f / 630f), label = app.name.now()) {
-        AsyncImage(app.banner, app.name.now(), Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+    val p = LocalPalette.current
+    Tap({ Nav.open(app.slug) }, modifier.width(w).height(if (a.isTv) 164.dp else 150.dp), RoundedCornerShape(22.dp), label = app.name.now()) {
+        Row(
+            Modifier.fillMaxSize().background(Brush.linearGradient(listOf(p.accent.copy(alpha = 0.26f), p.go.copy(alpha = 0.10f)))).padding(18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AppIcon(app, if (a.widthDp < 400) 80.dp else 96.dp)
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(app.category.now(), color = p.go, fontSize = a.text(12f), fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(app.name.now(), color = p.text, fontSize = a.text(20f), fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Dim(app.short.now(), lines = 2)
+            }
+        }
     }
 }
 
@@ -228,6 +251,7 @@ fun SearchScreen() {
 
 @Composable
 fun DeviceScreen() {
+    val a = adaptive()
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val updates = Store.updates()
@@ -240,14 +264,19 @@ fun DeviceScreen() {
 
     Page {
         item(key = "head") {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Column(Modifier.weight(1f)) {
+            val head: @Composable () -> Unit = {
+                Column {
                     Title(if (updates.isEmpty()) Words.upToDate.now() else "${Words.updatesReady.now()} (${updates.size})")
                     if (Store.offline) Dim(Words.offline.now())
                 }
+            }
+            val buttons: @Composable () -> Unit = {
                 if (updates.size > 1) Pill(Words.updateAll.now(), { Store.updateAll() }, small = true)
                 Pill(if (Store.loading && asked) "…" else Words.refresh.now(), { asked = true; scope.launch { Store.refresh(force = true) } }, Modifier.focusRequester(start), Look.PLAIN, small = true)
             }
+            // on a phone the title and two buttons do not fit next to each other in every language
+            if (a.widthDp >= 600) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Box(Modifier.weight(1f)) { head() }; buttons() }
+            else Column(Modifier.fillMaxWidth()) { head(); Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { buttons() } }
         }
         appRows(updates, cols, null, null)
         item(key = "mine") { Title(Words.myApps.now()) }
@@ -274,7 +303,7 @@ private fun OtherApp(app: InstalledApp) {
                 Spacer(Modifier.width(12.dp))
                 Column {
                     Text(app.label, color = p.text, fontSize = adaptive().text(15f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Dim("${app.version.take(24)} · ${mb(app.size)}", lines = 1, base = 12f)
+                    Dim(ltr("${app.version.take(24)} · ${mb(app.size)}"), lines = 1, base = 12f)
                 }
             }
         }
@@ -328,6 +357,7 @@ fun DetailScreen(app: StoreApp) {
                     Pill(Words.open.now(), { Device.open(ctx, local.pkg) }, look = Look.PLAIN)
                 if (local != null && local.pkg != ctx.packageName && (task == null || task.phase == Phase.FAILED))
                     Pill(Words.uninstall.now(), { Device.uninstall(ctx, local.pkg) }, look = Look.DANGER)
+                if (app.howTo != null && !a.isTv) Pill(Words.howTo.now(), { Device.browse(ctx, app.howTo) }, look = Look.PLAIN)
                 if (!app.isAndroid && app.guide != null) Pill(Words.guide.now(), { Device.browse(ctx, app.guide) }, Modifier.focusRequester(start), Look.PLAIN)
             }
         }
@@ -336,7 +366,7 @@ fun DetailScreen(app: StoreApp) {
                 Text(stateLine(app), color = if (task.phase == Phase.FAILED) p.bad else p.text, fontSize = a.text(14f))
                 if (task.phase == Phase.DOWNLOADING) {
                     Line(task.progress)
-                    Dim("${mb(task.done)} / ${mb(task.total)}", base = 12f)
+                    Dim(ltr("${mb(task.done)} / ${mb(task.total)}"), base = 12f)
                 }
             }
         }
@@ -381,7 +411,7 @@ fun DetailScreen(app: StoreApp) {
                     app.release?.let { r ->
                         Info(Words.version.now(), r.version)
                         if (r.date.isNotEmpty()) Info(Words.updated.now(), r.date)
-                        (Store.fileFor(app) ?: r.files.firstOrNull())?.let { Info(Words.size.now(), mb(it.size)) }
+                        (Store.fileFor(app) ?: r.files.firstOrNull())?.let { Info(Words.size.now(), ltr(mb(it.size))) }
                         if (r.downloads > 0) Info(Words.downloads.now(), "${r.downloads}+")
                     }
                     if (app.minAndroid.isNotEmpty()) Info(Words.requires.now(), "Android ${app.minAndroid}+")

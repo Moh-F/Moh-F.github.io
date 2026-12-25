@@ -3,9 +3,18 @@ package com.mohdev.store
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.test.platform.app.InstrumentationRegistry
 import coil.Coil
 import coil.ImageLoader
 import coil.map.Mapper
@@ -20,6 +29,7 @@ import com.mohdev.store.ui.Nav
 import com.mohdev.store.ui.Shell
 import com.mohdev.store.ui.Tab
 import com.mohdev.store.ui.Themed
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -94,6 +104,37 @@ class ScreensTest {
     @Test @Config(qualifiers = "de-w360dp-h640dp-notnight-xhdpi") fun smallPhoneGermanLight() = tour("phone-de-light", "de")
     @Test @Config(qualifiers = "en-w800dp-h1280dp-night-mdpi") fun tabletEnglish() = tour("tablet-en", "en")
     @Test @Config(qualifiers = "ar-ldrtl-w960dp-h540dp-land-television-notnight-xhdpi") fun tvArabic() = tour("tv-ar", "ar")
+
+    /** The remote alone reaches everything: start selection, page, back to the same app, and the menu at the side. */
+    @OptIn(ExperimentalTestApi::class)
+    @Test @Config(qualifiers = "en-w960dp-h540dp-land-television-notnight-xhdpi") fun tvRemote() {
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false) // as on a TV
+        show("en")
+        fun press(k: Key) { rule.onRoot().performKeyInput { pressKey(k) }; rule.mainClock.advanceTimeBy(300); rule.waitForIdle() }
+        rule.mainClock.advanceTimeBy(300)
+        shoot("tv-en-start")
+        press(Key.DirectionRight)
+        shoot("tv-en-right")
+        press(Key.DirectionCenter)
+        assertEquals("OK opens the second app", "mawaqit-home", Nav.page)
+        rule.mainClock.advanceTimeBy(300)
+        rule.waitForIdle()
+        rule.onNode(hasClickAction() and hasText("Update")).assertIsFocused()
+        shoot("tv-en-detail")
+        repeat(4) { press(Key.DirectionDown) }
+        shoot("tv-en-detail-down")
+        rule.runOnUiThread { Nav.back() }
+        rule.mainClock.advanceTimeBy(300)
+        rule.waitForIdle()
+        press(Key.DirectionCenter)
+        assertEquals("back selects the app that was open", "mawaqit-home", Nav.page)
+        rule.runOnUiThread { Nav.go(Tab.APPS) }
+        rule.mainClock.advanceTimeBy(300)
+        repeat(3) { press(Key.DirectionLeft) }
+        shoot("tv-en-menu")
+        press(Key.DirectionDown); press(Key.DirectionDown)
+        shoot("tv-en-menu-down")
+    }
 
     @Test @Config(qualifiers = "en-w411dp-h891dp-night-xhdpi") fun searchAndSamsungPage() {
         show("en")

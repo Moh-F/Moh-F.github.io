@@ -59,6 +59,7 @@ object Words {
     val requires = Tri("يتطلب", "Requires", "Benötigt")
     val shortLink = Tri("الرابط القصير", "Short link", "Kurzlink")
     val privacyPolicy = Tri("سياسة الخصوصية", "Privacy policy", "Datenschutzerklärung")
+    val howTo = Tri("شرح الاستخدام", "How to use", "So geht’s")
     val guide = Tri("شرح التثبيت", "Install guide", "Installationsanleitung")
     val samsungHow = Tri(
         "هذا التطبيق لتلفزيونات Samsung. Samsung لا تسمح لأي متجر بتثبيت تطبيقات على تلفازها، فيُثبَّت من كمبيوتر مرة واحدة، وبعدها يحدّث نفسه.",

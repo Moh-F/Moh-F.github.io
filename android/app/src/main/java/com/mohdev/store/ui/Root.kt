@@ -155,14 +155,19 @@ fun Shell() {
             ) { for (t in Tab.entries) NavItem(t, Modifier.fillMaxWidth()) }
             Box(Modifier.weight(1f).fillMaxHeight()) { Body() }
         } else Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-            Box(Modifier.weight(1f).fillMaxWidth()) { Body() }
+            Box(Modifier.weight(1f).fillMaxWidth()) { Body(); Ribbon(Modifier.align(Alignment.BottomEnd)) }
             Row(Modifier.fillMaxWidth().background(LocalPalette.current.panel).padding(horizontal = 6.dp, vertical = 6.dp)) {
                 for (t in Tab.entries) NavItem(t, Modifier.weight(1f))
             }
         }
-        if (Settings.bool("showRibbon") && Nav.tab == Tab.SETTINGS && Nav.page == null)
-            VersionRibbon("v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", Modifier.align(Alignment.BottomEnd))
+        if (rail) Ribbon(Modifier.align(Alignment.BottomEnd))
     }
+}
+
+@Composable
+private fun Ribbon(modifier: Modifier) {
+    if (Settings.bool("showRibbon") && Nav.tab == Tab.SETTINGS && Nav.page == null)
+        VersionRibbon("v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", modifier)
 }
 
 @Composable

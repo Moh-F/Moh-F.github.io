@@ -21,7 +21,7 @@ Built by `scripts/build.mjs` from `apps.json` + GitHub Releases; `.github/workfl
 - Release notes in app repos are `ar --- en --- de`; anything else is shown as-is.
 
 ## Store app (`android/`, "Moh Store" / «متجر Moh», `com.mohdev.store`)
-- Kotlin + Compose from App-Template, minSdk 24, phones + tablets + Android/Google/Fire TV. No Android SDK in the sandbox: `store-app.yml` is the compiler; its artifact `store-app` holds pictures of the real screens (`ScreensTest`). Look at them after every UI change.
+- Kotlin + Compose from App-Template, minSdk 24, phones + tablets + Android/Google/Fire TV. `ScreensTest` draws the real screens to `android/app/build/screens/` and walks through the TV layout with remote keys: look at the pictures after every UI change. It runs in the sandbox (SDK from dl.google.com, Gradle 8.10.2; when Maven Central answers 404/429 use Google's mirror `maven-central.storage-download.googleapis.com/maven2`, local init script only) and in `store-app.yml`, whose emulator job (API 25 + 34) updates, removes and installs a real app with the release build (`scripts/test-store-app.py`).
 - Shows Moh's apps like Google Play: install, update (one or all), open, remove; also lists the other apps on the device (open/remove only). Samsung apps are shown with their guide only.
 - Reads `catalog.json`, written by `scripts/catalog.mjs` in every site build (`v: 1`; never change the meaning of a field, installed copies read it; new fields are fine). `package` per app comes from apps.json, or is read out of the APK (`scripts/apk.mjs`). The app also asks GitHub for newer releases itself, with the same tag/asset rules (`Releases.newest` must choose the same release as `pick()`).
 - The store itself is number **0** (`apps.json` → `store`, `/0/`, `/apps/moh-store/`). Page and banner appear only once a `store-v*` release exists. It updates itself like any other app.
@@ -32,4 +32,4 @@ Built by `scripts/build.mjs` from `apps.json` + GitHub Releases; `.github/workfl
 - Several test files run at once: a test that builds the site sets `OUT` to its own folder.
 
 ## Open
-- Store app 0.1.0: built and drawn on CI only, never run on a device (install dialogs, Fire OS 6, remote control focus, silent updates).
+- Store app 0.1.0: tested on emulators only, never on a real device (Fire OS 6 install windows, real remotes, silent updates).

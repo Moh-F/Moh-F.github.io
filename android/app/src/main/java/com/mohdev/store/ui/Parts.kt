@@ -129,7 +129,7 @@ fun Tap(
             .clip(shape)
             .background(color)
             .border(if (focused) FocusRingWidth else 1.dp, if (focused) ring else border, shape)
-            .clickable(source, androidx.compose.material3.ripple(), role = Role.Button, onClickLabel = label, onClick = onClick),
+            .clickable(source, androidx.compose.material3.ripple(color = LocalPalette.current.text), role = Role.Button, onClickLabel = label, onClick = onClick),
         contentAlignment = Alignment.Center,
         content = content,
     )
@@ -187,6 +187,9 @@ fun Line(progress: Float, modifier: Modifier = Modifier) {
     }
 }
 
+/** Numbers with a unit, colour codes and paths keep their order inside Arabic text. */
+fun ltr(s: String) = "\u2066$s\u2069"
+
 fun mb(bytes: Long): String = if (bytes < 10 * 1_048_576L) String.format(java.util.Locale.US, "%.1f MB", bytes / 1_048_576f) else "${bytes / 1_048_576} MB"
 
 /** The state of an app in one short line; empty when there is nothing to say. */
@@ -242,8 +245,8 @@ fun AppRow(app: StoreApp, onOpen: () -> Unit, modifier: Modifier = Modifier, but
                 AppIcon(app, if (a.isTv) 64.dp else 56.dp)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(app.name.now(), color = p.text, fontSize = a.text(16f), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Dim(app.short.now(), lines = 1)
+                    Text(app.name.now(), color = p.text, fontSize = a.text(16f), fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Dim(app.short.now(), lines = 2)
                     val s = stateLine(app)
                     if (s.isNotEmpty()) Text(s, color = if (task?.phase == Phase.FAILED) p.bad else p.go, fontSize = a.text(12f), fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     else Dim("${app.category.now()}${app.release?.let { " · ${it.version}" } ?: ""}", lines = 1, base = 12f)
