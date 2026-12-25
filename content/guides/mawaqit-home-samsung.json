@@ -17,19 +17,24 @@
    },
    "steps": [
     {
-     "ar": "ابحث عن مسجدك على mawaqit.net وانسخ رابط صفحته.",
-     "en": "Find your mosque on mawaqit.net and note the address of its page.",
-     "de": "Moschee auf mawaqit.net suchen und die Adresse ihrer Seite notieren."
+     "ar": "عند أول تشغيل يظهر سؤال «اختر مسجدك» مع رمز QR. امسحه بكاميرا الجوال.",
+     "en": "On the first start the TV asks for your mosque and shows a QR code. Scan it with the phone’s camera.",
+     "de": "Beim ersten Start fragt der Fernseher nach deiner Moschee und zeigt einen QR-Code. Mit der Handykamera scannen."
     },
     {
-     "ar": "اضغط الزر الأحمر، ثم [[screen]] ← [[link]] واكتب الرابط.",
-     "en": "Press the red key, then [[screen]] → [[link]] and enter the address.",
-     "de": "Rote Taste drücken, dann [[screen]] → [[link]] und die Adresse eingeben."
+     "ar": "ابحث في صفحة الجوال عن مسجدك، وانسخ رابط صفحته والصقه، ثم اضغط «إرسال إلى التلفاز».",
+     "en": "On the phone page search for your mosque, copy the address of its page, paste it and tap “Send to the TV”.",
+     "de": "Auf der Handyseite die Moschee suchen, die Adresse ihrer Seite kopieren, einfügen und auf „An den Fernseher senden“ tippen."
     },
     {
      "ar": "تظهر أوقات المسجد خلال لحظات. الزر الأزرق يحدّثها يدوياً.",
      "en": "The mosque’s times appear in a moment. The blue key refreshes them by hand.",
      "de": "Die Zeiten erscheinen gleich. Die blaue Taste lädt sie von Hand neu."
+    },
+    {
+     "ar": "لتغيير المسجد لاحقاً: الزر الأحمر، ثم [[mosqueTab]] ← [[link]].",
+     "en": "To change the mosque later: red key, then [[mosqueTab]] → [[link]].",
+     "de": "Moschee später ändern: rote Taste, dann [[mosqueTab]] → [[link]]."
     }
    ]
   },
@@ -110,9 +115,9 @@
      "de": "[[autoOpen]] in [[adhan]] eingeschaltet lassen. Die App öffnet einige Sekunden vor dem Adhan."
     },
     {
-     "ar": "[[goBack]] يعيدك بعده إلى ما كنت تشاهده.",
-     "en": "[[goBack]] then returns you to what you were watching.",
-     "de": "[[goBack]] bringt dich danach zurück."
+     "ar": "[[goBack]] يحدد أين يذهب التلفاز بعده: آخر تطبيق أو الشاشة الرئيسية أو تطبيق تختاره.",
+     "en": "[[goBack]] sets where the TV goes next: the last app, the home screen or an app you pick.",
+     "de": "[[goBack]] legt fest, wohin es danach geht: letzte App, Startbildschirm oder eine gewählte App."
     },
     {
      "ar": "للتأكد اختر [[tryOpen]] من الشريط، ثم افتح أي تطبيق وانتظر دقيقتين.",
@@ -214,9 +219,9 @@
    },
    "steps": [
     {
-     "ar": "رسالة حمراء تعني أن صفحة المسجد لم تُقرأ. راجع الإنترنت، ثم [[screen]] ← [[link]].",
-     "en": "A red message means the mosque’s page could not be read. Check the internet, then [[screen]] → [[link]].",
-     "de": "Eine rote Meldung heißt: Die Seite der Moschee konnte nicht gelesen werden. Internet prüfen, dann [[screen]] → [[link]]."
+     "ar": "رسالة حمراء تعني أن صفحة المسجد لم تُقرأ. راجع الإنترنت، ثم [[mosqueTab]] ← [[link]].",
+     "en": "A red message means the mosque’s page could not be read. Check the internet, then [[mosqueTab]] → [[link]].",
+     "de": "Eine rote Meldung heißt: Die Seite der Moschee konnte nicht gelesen werden. Internet prüfen, dann [[mosqueTab]] → [[link]]."
     },
     {
      "ar": "التطبيق يحدّث نفسه. لتحديثه فوراً: [[settings]] ← [[update]] ← [[updNow]].",
@@ -248,14 +253,19 @@
    "de": "Stimme beim Fadschr · صوت أذان الفجر"
   },
   "goBack": {
-   "ar": "الرجوع لما كان يُعرض بعد الأذان",
-   "en": "Return after the adhan · الرجوع لما كان يُعرض بعد الأذان",
-   "de": "Nach dem Adhan zurückkehren · الرجوع لما كان يُعرض بعد الأذان"
+   "ar": "بعد الأذان",
+   "en": "After the adhan · بعد الأذان",
+   "de": "Nach dem Adhan · بعد الأذان"
   },
   "link": {
    "ar": "رابط صفحة المسجد (Mawaqit)",
    "en": "Mosque page address · رابط صفحة المسجد (Mawaqit)",
    "de": "Adresse der Moschee-Seite · رابط صفحة المسجد (Mawaqit)"
+  },
+  "mosqueTab": {
+   "ar": "المسجد والأوقات",
+   "en": "Mosque & times · المسجد والأوقات",
+   "de": "Moschee & Zeiten · المسجد والأوقات"
   },
   "protect": {
    "ar": "حماية الشاشة والتعتيم الليلي",
