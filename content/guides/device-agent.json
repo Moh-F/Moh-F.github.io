@@ -1,5 +1,5 @@
 {
- "checked": "0.19.6",
+ "checked": "0.21.0",
  "intro": {
   "ar": "ثبّت التطبيق على الجهاز الذي تريد التحكم به. التحكم نفسه يكون من متصفح أي جوال أو كمبيوتر، بلا تثبيت شيء عليه.",
   "en": "Install the app on the device you want to control. You control it from the browser of any phone or computer, with nothing to install there.",
@@ -219,6 +219,42 @@
    ]
   },
   {
+   "id": "backup",
+   "i": "💾",
+   "title": {
+    "ar": "نسخة احتياطية من الإعدادات",
+    "en": "Back up your settings",
+    "de": "Einstellungen sichern"
+   },
+   "steps": [
+    {
+     "ar": "على الجهاز افتح [[Names.settings]] ← [[SettingsPanel.tools]] ← [[BackupNames.title]]، ثم [[BackupNames.newCode]].",
+     "en": "On the device open [[Names.settings]] → [[SettingsPanel.tools]] → [[BackupNames.title]], then [[BackupNames.newCode]].",
+     "de": "Am Gerät [[Names.settings]] → [[SettingsPanel.tools]] → [[BackupNames.title]] öffnen, dann [[BackupNames.newCode]]."
+    },
+    {
+     "ar": "احفظ الرمز في مكان آخر غير هذا الجهاز، ثم اضغط [[BackupNames.save]].",
+     "en": "Keep the code somewhere else than on this device, then press [[BackupNames.save]].",
+     "de": "Code außerhalb dieses Geräts aufbewahren, dann [[BackupNames.save]] drücken."
+    },
+    {
+     "ar": "لتنزيل الملف: في صفحة التحكم افتح [[page.agent]]، وتحت [[page.bkTitle]] اضغط [[page.bkGet]].",
+     "en": "To download the file: on the control page open [[page.agent]] and press [[page.bkGet]] under [[page.bkTitle]].",
+     "de": "Zum Herunterladen: auf der Steuerseite [[page.agent]] öffnen und unter [[page.bkTitle]] auf [[page.bkGet]] drücken."
+    },
+    {
+     "ar": "للاستعادة، حتى على جهاز آخر: في نفس المكان اختر الملف واكتب الرمز، ثم [[page.bkPut]].",
+     "en": "To restore, even on another device: in the same place choose the file, enter the code, then [[page.bkPut]].",
+     "de": "Zum Wiederherstellen, auch auf einem anderen Gerät: an derselben Stelle Datei wählen, Code eingeben, dann [[page.bkPut]]."
+    }
+   ],
+   "note": {
+    "ar": "بلا الرمز لا يستطيع أحد فتح النسخة. رمز القفل وكلمة السر لا يدخلانها.",
+    "en": "Without the code nobody can open the backup. The PIN and the password are not in it.",
+    "de": "Ohne den Code kann niemand die Sicherung öffnen. PIN und Passwort sind nicht enthalten."
+   }
+  },
+  {
    "id": "fire-tv",
    "i": "🔥",
    "title": {
@@ -308,6 +344,21 @@
   }
  ],
  "labels": {
+  "BackupNames.newCode": {
+   "ar": "إنشاء رمز جديد",
+   "en": "Create a new code",
+   "de": "Neuen Code erstellen"
+  },
+  "BackupNames.save": {
+   "ar": "احفظ نسخة الآن",
+   "en": "Back up now",
+   "de": "Jetzt sichern"
+  },
+  "BackupNames.title": {
+   "ar": "النسخ الاحتياطي",
+   "en": "Backup",
+   "de": "Sicherung"
+  },
   "HelpNames.allowOnce": {
    "ar": "السماح هذه المرة",
    "en": "Allow this time",
@@ -402,6 +453,21 @@
    "ar": "طلب البث",
    "en": "Request screen",
    "de": "Bild anfordern"
+  },
+  "page.bkGet": {
+   "ar": "تنزيل نسخة",
+   "en": "Download backup",
+   "de": "Sicherung laden"
+  },
+  "page.bkPut": {
+   "ar": "استعادة",
+   "en": "Restore",
+   "de": "Wiederherstellen"
+  },
+  "page.bkTitle": {
+   "ar": "النسخ الاحتياطي",
+   "en": "Backup",
+   "de": "Sicherung"
   },
   "page.copyLink": {
    "ar": "نسخ رابط هذا الجهاز",

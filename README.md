@@ -46,13 +46,13 @@
 يقرأ المتصفح آخر إصدار مباشرة من GitHub (كل 15 دقيقة كحد أقصى)، فلا تنتظر الشارة إعادة بناء الموقع، ويتحدّث معها الرقم وزر التثبيت.
 
 ## شروحات الاستخدام
-- مصدر واحد لكل تطبيق: `content/guides/<slug>.json` (ar/en/de). منه تُبنى الصفحة `/apps/<slug>/guide/` والملف `/guides/<slug>.json` المخصص لشاشة الشرح داخل التطبيق (لم تُبنَ بعد).
+- مصدر واحد لكل تطبيق: `content/guides/<slug>.json` (ar/en/de). منه تُبنى الصفحة `/apps/<slug>/guide/` والملف `/guides/<slug>.json` لشاشة «شرح الاستخدام» داخل التطبيق (`scripts/update-guide.mjs` في مستودع التطبيق ينسخه؛ موجودة في FA IPTV).
 - كل موضوع: `id` ثابت (رابط مباشر مثل `/apps/fa-iptv/guide/#kids`)، عنوان، 1 إلى 6 خطوات قصيرة، و`note` اختياري. خطوة تخص جهازاً واحداً: `"on": "tv"` أو `"on": "phone"`.
 - أسماء الأزرار تُكتب `[[مفتاح]]` وتُؤخذ من كود التطبيق نفسه. الأمر يكتبها، ومع `--check` يقول أي زر تغيّر اسمه أو حُذف:
   ```
   node scripts/guide-labels.mjs fa-iptv              ../FA-IPTV/app/src/main/res
   node scripts/guide-labels.mjs fa-iptv-samsung      ../FA-IPTV/tizen/js/strings.js
-  node scripts/guide-labels.mjs device-agent         ../Device-Agent/app/src/main/java ../Device-Agent/app/src/main/assets/panel.html
+  node scripts/guide-labels.mjs device-agent         ../Device-Agent-app/app/src/main/java ../Device-Agent-app/app/src/main/assets/panel.html
   node scripts/guide-labels.mjs mawaqit-alathan      ../Mawaqit-Alathan/app/src/main/java
   node scripts/guide-labels.mjs mawaqit-home         ../Mawaqit-Home/app/src/main/java
   node scripts/guide-labels.mjs mawaqit-home-samsung ../Mawaqit-Home/tizen/js
