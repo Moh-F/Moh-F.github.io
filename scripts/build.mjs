@@ -699,7 +699,7 @@ async function main() {
     const hist = history(app, list, content && content.history ? '' : await changelog(app), content);
     const pfile = path.join(root, 'content', 'privacy', app.slug + '.md');
     const privacy = cleanPrivacy(fs.existsSync(pfile) ? fs.readFileSync(pfile, 'utf8') : await repoFile(app, app.privacy || 'PRIVACY.md'));
-    const item = entry(app, { rel, list, hist, content, privacy, screens: screenFiles(app), banner: bannerFile(app), info: await packageInfo(app, rel), site: SITE });
+    const item = entry(app, { rel, list, hist, content, privacy, screens: screenFiles(app), banner: bannerFile(app), howTo: fs.existsSync(path.join(root, 'content', 'guides', app.slug + '.json')), info: await packageInfo(app, rel), site: SITE });
     return { app, rel, content, hist, privacy, item };
   };
   const publish = ({ app, rel, hist, content, privacy }) => {

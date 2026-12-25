@@ -36,6 +36,8 @@ data class StoreApp(
     val downloaderCode: String?,
     val privacy: String?,
     val guide: String?,
+    /** Page that explains how to use the app. */
+    val howTo: String?,
     val rule: PickRule?,
     val release: Release?,
 ) {
@@ -88,6 +90,7 @@ data class Catalog(val generated: String, val apps: List<StoreApp>, val self: St
                 downloaderCode = o.str("dl"),
                 privacy = o.str("privacy"),
                 guide = o.str("guide"),
+                howTo = o.str("howTo"),
                 rule = o.optJSONObject("rule")?.let { r -> PickRule(r.getString("repo"), r.getString("tag"), r.getString("asset"), r.optBoolean("versionFromName")) },
                 release = o.optJSONObject("release")?.let { release(it) },
             )

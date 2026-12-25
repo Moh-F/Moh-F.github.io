@@ -1,5 +1,5 @@
 # One-time setup, run on Moh's own PC: creates the signing key of the store app and saves it as the four
-# repository secrets the release workflow needs. Nothing secret is printed.
+# repository secrets the workflow needs, then starts the first trial build (nothing is published by this). Nothing secret is printed.
 #   irm https://raw.githubusercontent.com/Moh-F/Moh-F.github.io/main/scripts/store-key.ps1 | iex
 & {
   $ErrorActionPreference = 'Stop'
@@ -49,9 +49,9 @@
     if ($LASTEXITCODE -ne 0) { throw "Could not save the secret $name" }
   }
   gh workflow run store-app.yml --repo $repo | Out-Null
-  if ($LASTEXITCODE -ne 0) { throw 'The secrets are saved, but the release did not start. Start "Store app" by hand on the Actions page.' }
+  if ($LASTEXITCODE -ne 0) { throw 'The secrets are saved, but the trial build did not start. Start "Store app" by hand on the Actions page.' }
 
   Write-Host ''
-  Write-Host 'OK: 4 secrets saved, the release has started.' -ForegroundColor Green
+  Write-Host 'OK: 4 secrets saved, the signed trial build has started.' -ForegroundColor Green
   Write-Host "Copy this folder to a second safe place (USB stick): $dir"
 }

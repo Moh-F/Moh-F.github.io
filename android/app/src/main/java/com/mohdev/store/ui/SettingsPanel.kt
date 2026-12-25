@@ -182,7 +182,7 @@ private fun FieldRow(f: Field, lang: String, modifier: Modifier) {
             is FColor -> {
                 Box(Modifier.size(22.dp).background(Settings.color(f.key), RoundedCornerShape(6.dp)).border(1.dp, p.dim, RoundedCornerShape(6.dp)))
                 Spacer(Modifier.size(8.dp))
-                Text(value, color = p.dim, fontSize = 13.sp)
+                Text(ltr(value), color = p.dim, fontSize = 13.sp)
             }
             is FBool -> Switch(value == "true", null, colors = SwitchDefaults.colors(checkedTrackColor = p.go, checkedThumbColor = Color.White))
             is FChoice -> Text("‹ ${f.options.first { it.first == value }.second.get(lang)} ›", color = p.accent, fontSize = 15.sp)

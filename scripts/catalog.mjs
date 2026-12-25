@@ -19,7 +19,7 @@ export function files(app, rel, list) {
   return [main, ...r.assets.filter((a) => a !== main && a.name.endsWith(ext) && ABI.test(a.name))].map(file);
 }
 
-export function entry(app, { rel, list, hist, content, privacy, screens, banner, info, site }) {
+export function entry(app, { rel, list, hist, content, privacy, screens, banner, howTo, info, site }) {
   return {
     n: app.n,
     slug: app.slug,
@@ -40,6 +40,7 @@ export function entry(app, { rel, list, hist, content, privacy, screens, banner,
     dl: app.dl || null,
     privacy: privacy ? `${site}/apps/${app.slug}/privacy/` : null,
     guide: app.guide || null,
+    howTo: howTo ? `${site}/apps/${app.slug}/guide/` : null,
     rule: { repo: app.repo, tag: app.tag, asset: app.asset, versionFromName: app.versionFrom === 'name' },
     release: rel ? { version: rel.version, date: rel.date, downloads: rel.downloads, page: rel.page, files: files(app, rel, list) } : null,
   };
