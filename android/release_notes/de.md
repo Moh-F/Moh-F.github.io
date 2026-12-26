@@ -1,5 +1,5 @@
 ## 0.1.0
-- Neu: Alle Moh-Apps: suchen, installieren, aktualisieren, entfernen
+- Neu: Alle unsere Apps: suchen, installieren, aktualisieren, entfernen
 - Neu: „Mein Gerät“: installierte Apps und ihre Updates
 - Neu: Für Handy, Tablet und TV, in drei Sprachen
 - Neu: Der Store aktualisiert sich selbst und zeigt Neues

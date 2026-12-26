@@ -4,14 +4,14 @@
     "owner": "Moh-F",
     "developer": "Moh",
     "title": {
-      "ar": "FA Store",
-      "en": "FA Store",
-      "de": "FA Store"
+      "ar": "متجر موفارو",
+      "en": "Mofaro Store",
+      "de": "Mofaro Store"
     }
   },
   "store": {
     "n": 0,
-    "slug": "fa-store",
+    "slug": "mofaro-store",
     "repo": "Moh-F/Moh-F.github.io",
     "platform": "android",
     "package": "com.mohdev.store",
@@ -31,9 +31,9 @@
     ],
     "minAndroid": "7.0",
     "name": {
-      "ar": "FA Store",
-      "en": "FA Store",
-      "de": "FA Store"
+      "ar": "متجر موفارو",
+      "en": "Mofaro Store",
+      "de": "Mofaro Store"
     },
     "short": {
       "ar": "كل تطبيقاتنا في مكان واحد: تثبيت وتحديث وإزالة",
