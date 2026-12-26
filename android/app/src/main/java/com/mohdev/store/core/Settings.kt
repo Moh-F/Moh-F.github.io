@@ -42,7 +42,7 @@ object Schema {
             listOf("silent" to Tri("صامت، ثم شو الجديد", "Silent, then what's new", "Still, danach Neuerungen"), "prompt" to Tri("اسألني", "Ask me", "Nachfragen"))),
 
         FBool("showRibbon", gSystem, Tri("شريط رقم الإصدار", "Version ribbon", "Versionsband"), true),
-        FBool("stats", gSystem, Tri("إحصاءات مجهولة وتقارير الأخطاء (بدون بيانات شخصية)", "Anonymous statistics and error reports (no personal data)", "Anonyme Statistik und Fehlerberichte (keine persönlichen Daten)"), true),
+        FBool("stats", gSystem, Tri("إحصاءات وتقارير الأخطاء مع كود الجهاز (بدون اسم أو حساب)", "Statistics and error reports with the device code (no name or account)", "Statistik und Fehlerberichte mit Gerätecode (ohne Namen oder Konto)"), true),
         FBool("lanServer", gSystem, Tri("التحكم من الهاتف وسجل الأخطاء (الشبكة المحلية)", "Phone control & log viewer (LAN)", "Handy-Steuerung & Log (LAN)"), false),
     )
 

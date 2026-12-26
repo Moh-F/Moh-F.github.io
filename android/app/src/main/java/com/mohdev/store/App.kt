@@ -17,6 +17,7 @@ class App : Application(), ImageLoaderFactory {
         AppLog.init(this)
         Settings.init(this)
         Settings.syncFromSystem()
+        Stats.init(this)
         AppLog.onError = { Stats.reportSoon(this) }
         Store.init(this)
         SilentUpdate.busy = { Store.busy() }

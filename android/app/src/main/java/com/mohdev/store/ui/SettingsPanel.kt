@@ -39,7 +39,9 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mohdev.store.core.AppLog
@@ -52,6 +54,7 @@ import com.mohdev.store.core.Field
 import com.mohdev.store.core.LanServer
 import com.mohdev.store.core.Schema
 import com.mohdev.store.core.Settings
+import com.mohdev.store.core.Stats
 import com.mohdev.store.core.Tri
 import com.mohdev.store.core.Words
 import com.mohdev.store.core.adaptive
@@ -69,6 +72,7 @@ private sealed class Item {
 /** The settings page, generated from [Schema]; changes apply at once. D-pad: up/down = move, left/right = change, OK = toggle. */
 @Composable
 fun SettingsPanel(modifier: Modifier = Modifier) {
+    val clipboard = LocalClipboardManager.current
     val ctx = LocalContext.current
     val lang = Settings.lang()
     val a = adaptive()
@@ -92,6 +96,11 @@ fun SettingsPanel(modifier: Modifier = Modifier) {
             status = "…"
             scope.launch { status = if (checkSelf(ctx)) "" else Words.selfUpToDate.get(lang) }
         })
+        // the name of this device in the dashboard; a tap copies it, to send it to the developer
+        val code = Stats.code
+        if (code.isNotEmpty()) add(Item.Action(Words.deviceCode.let { Tri("${it.ar}: ${keepLtr(code)}", "${it.en}: $code", "${it.de}: $code") }) {
+            clipboard.setText(AnnotatedString(code)); status = Words.copied.get(lang)
+        }) else add(Item.Info("${Words.deviceCode.get(lang)}: ${(if (Settings.bool("stats")) Words.codeLater else Words.codeOff).get(lang)}"))
         add(Item.Action(Words.viewLog) { Nav.showLog = true })
         add(Item.Action(Words.clearLog) { AppLog.clear(); status = Words.done.get(lang) })
         add(Item.Action(Words.reset) { Settings.resetAll(); status = Words.done.get(lang) })
