@@ -1,4 +1,5 @@
-## FA Store 0.1.0
-- Erste Version: alle unsere Apps mit Suche und Filter; installieren, aktualisieren und entfernen mit einem Druck.
-- „Mein Gerät“: installierte Apps mit Updates und alle anderen Apps auf dem Gerät.
-- Layouts für Handy, Tablet und TV, auf Arabisch, Englisch und Deutsch.
+## 0.1.0
+- Neu: Alle unsere Apps: suchen, installieren, aktualisieren, entfernen
+- Neu: „Mein Gerät“: installierte Apps und ihre Updates
+- Neu: Für Handy, Tablet und TV, in drei Sprachen
+- Neu: Der Store aktualisiert sich selbst und zeigt Neues

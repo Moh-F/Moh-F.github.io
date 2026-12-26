@@ -97,8 +97,13 @@ object Store {
 
     fun status(app: StoreApp): AppStatus = Rules.status(app, local(app)?.version, Build.VERSION.SDK_INT)
 
-    /** The store itself comes last: installing it ends this process. */
-    fun updates(): List<StoreApp> = (catalog.apps + listOfNotNull(catalog.self)).filter { status(it) == AppStatus.UPDATE }
+    /** Without the store itself: that one is updated by [Updater] and [SilentUpdate], like in all of Moh's apps. */
+    fun updates(): List<StoreApp> = catalog.apps.filter { status(it) == AppStatus.UPDATE }
+
+    fun isSelf(app: StoreApp) = app.slug == catalog.self?.slug
+
+    /** A restart of the store would interrupt a download, an installation or the way back from Android's permission page. */
+    fun busy() = waitingForPermission != null || tasks.toMap().values.any { it.phase != Phase.FAILED }
 
     fun fileFor(app: StoreApp): ApkFile? = app.release?.let { Rules.file(it, Build.SUPPORTED_ABIS.toList()) }
 
@@ -314,17 +319,29 @@ object Store {
 
     /** Called by [UpdateJob]: silent updates where Android allows them, a notification for the rest. */
     suspend fun background() {
-        val mode = Settings.str("updateMode")
+        val mode = Settings.str("appsUpdateMode")
         if (mode == "off") return
         if (catalog.apps.isEmpty()) loadCached()
         if (!refresh()) return
-        if (mode == "auto" && (!Settings.bool("wifiOnly") || !metered())) {
+        val mayLoad = !Settings.bool("wifiOnly") || !metered()
+        if (mode == "auto" && mayLoad) {
             for (a in updates()) {
                 val pkg = pkgOf(a) ?: continue
                 if (Device.silentUpdate(ctx, pkg) && jobs[a.slug]?.isActive != true) perform(a, background = true)
             }
         }
-        notifyUpdates(updates())
+        val self = catalog.self?.takeIf { Settings.bool("checkUpdates") && status(it) == AppStatus.UPDATE }
+        val silent = SilentUpdate.enabled() && SilentUpdate.possible(ctx)
+        notifyUpdates(updates() + listOfNotNull(self.takeIf { !silent }))
+        if (silent && mayLoad) updateSelf()
+    }
+
+    /** Last, because it ends this process. The file is loaded here: Android keeps the process alive only while the job runs. */
+    private suspend fun updateSelf() {
+        val info = Updater.check(ctx, auto = true) ?: return
+        runCatching { Updater.download(ctx, info) { } }.onFailure { AppLog.w("update", "background download failed: ${it.message}"); return }
+        SilentUpdate.tick(ctx)
+        delay(30_000)
     }
 
     private fun metered() = ctx.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered ?: true

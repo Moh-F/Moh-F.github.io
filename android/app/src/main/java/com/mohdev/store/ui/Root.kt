@@ -59,10 +59,12 @@ import com.mohdev.store.core.AppLog
 import com.mohdev.store.core.Device
 import com.mohdev.store.core.LanServer
 import com.mohdev.store.core.Settings
+import com.mohdev.store.core.SilentUpdate
 import com.mohdev.store.core.Stats
 import com.mohdev.store.core.Store
 import com.mohdev.store.core.Tri
 import com.mohdev.store.core.UpdateJob
+import com.mohdev.store.core.Updater
 import com.mohdev.store.core.Words
 import com.mohdev.store.core.adaptive
 import kotlinx.coroutines.delay
@@ -130,16 +132,35 @@ private fun AppContent() {
     val ctx = LocalContext.current
     val lan = Settings.bool("lanServer")
     LaunchedEffect(lan) { if (lan) LanServer.start(ctx) else if (LanServer.running) LanServer.stop() }
-    val mode = Settings.str("updateMode")
+    val mode = Settings.str("appsUpdateMode")
     LaunchedEffect(mode) { UpdateJob.schedule(ctx) }
     // the list and the versions stay fresh while the store is open
     LaunchedEffect(Unit) { while (true) { Store.refresh(); delay(6 * 3_600_000L) } }
+    // the store itself: silently, or a small notice (required updates open the window)
+    LaunchedEffect(Unit) { while (true) { SilentUpdate.checkAtStart(ctx)?.let { UpdateState.offer(it) }; delay(6 * 3_600_000L) } }
     // shared dashboard of all apps: anonymous statistics, error reports, message / block from the developer
-    LaunchedEffect(Unit) { delay(20_000); while (true) { Stats.ping(ctx, Settings.lang()); delay(12 * 3_600_000L) } }
+    LaunchedEffect(Unit) {
+        delay(20_000)
+        while (true) {
+            Stats.ping(ctx, Settings.lang())
+            if (Stats.minBuild > BuildConfig.VERSION_CODE && UpdateState.offer == null) {
+                withTimeoutOrNull(15_000) { Updater.check(ctx, ignoreSnooze = true) }?.let { UpdateState.offer(it.copy(minBuild = maxOf(it.minBuild, Stats.minBuild))) }
+            }
+            delay(12 * 3_600_000L)
+        }
+    }
     BackHandler(Nav.canGoBack()) { Nav.back() }
 
     Shell()
+    SelfUpdate()
     Dialogs()
+}
+
+/** Notice and window for updates of the store itself; the notice stays above the bottom bar. */
+@Composable
+fun SelfUpdate() {
+    val bar = if (adaptive().widthDp >= 600) 0.dp else 64.dp
+    Box(Modifier.fillMaxSize().padding(bottom = bar)) { UpdateLayer(LocalContext.current.getString(R.string.app_name), notice = !Stats.blocked) }
 }
 
 /** Bottom bar on phones, side rail on tablets and TVs. */

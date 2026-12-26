@@ -22,6 +22,7 @@ class FText(key: String, group: Tri, label: Tri, val def: String) : Field(key, g
 object Schema {
     private val gLook = Tri("المظهر", "Appearance", "Darstellung")
     private val gUpdates = Tri("التحديثات", "Updates", "Updates")
+    private val gSelf = Tri("تحديث المتجر نفسه", "Updates of the store itself", "Updates des Stores selbst")
     private val gSystem = Tri("النظام", "System", "System")
 
     val fields: List<Field> = listOf(
@@ -32,12 +33,16 @@ object Schema {
         FChoice("language", gLook, Tri("اللغة", "Language", "Sprache"), "system",
             listOf("system" to Tri("لغة النظام", "System", "System"), "ar" to Tri("العربية", "العربية", "العربية"), "en" to Tri("English", "English", "English"), "de" to Tri("Deutsch", "Deutsch", "Deutsch"))),
 
-        FChoice("updateMode", gUpdates, Tri("تحديث التطبيقات", "App updates", "App-Updates"), "notify",
+        FChoice("appsUpdateMode", gUpdates, Tri("تحديث التطبيقات", "App updates", "App-Updates"), "notify",
             listOf("notify" to Tri("نبّهني", "Tell me", "Benachrichtigen"), "auto" to Tri("تلقائي", "Automatic", "Automatisch"), "off" to Tri("لا تفحص بالخلفية", "No background check", "Nicht im Hintergrund prüfen"))),
         FBool("wifiOnly", gUpdates, Tri("التحديث التلقائي عبر Wi-Fi فقط", "Automatic updates on Wi-Fi only", "Automatische Updates nur über WLAN"), true),
+        // the store itself: keys of the shared update system (core/Updater.kt, core/SilentUpdate.kt)
+        FBool("checkUpdates", gSelf, Tri("البحث عن إصدار جديد للمتجر", "Look for new versions of the store", "Nach neuen Store-Versionen suchen"), true),
+        FChoice("updateMode", gSelf, Tri("طريقة تحديث المتجر", "How the store updates", "So aktualisiert sich der Store"), "silent",
+            listOf("silent" to Tri("صامت، ثم شو الجديد", "Silent, then what's new", "Still, danach Neuerungen"), "prompt" to Tri("اسألني", "Ask me", "Nachfragen"))),
 
         FBool("showRibbon", gSystem, Tri("شريط رقم الإصدار", "Version ribbon", "Versionsband"), true),
-        FBool("stats", gSystem, Tri("إحصاءات مجهولة وتقارير الأخطاء (بدون بيانات شخصية)", "Anonymous statistics and error reports (no personal data)", "Anonyme Statistik und Fehlerberichte (keine persönlichen Daten)"), true),
+        FBool("stats", gSystem, Tri("إحصاءات وتقارير الأخطاء مع كود الجهاز (بدون اسم أو حساب)", "Statistics and error reports with the device code (no name or account)", "Statistik und Fehlerberichte mit Gerätecode (ohne Namen oder Konto)"), true),
         FBool("lanServer", gSystem, Tri("التحكم من الهاتف وسجل الأخطاء (الشبكة المحلية)", "Phone control & log viewer (LAN)", "Handy-Steuerung & Log (LAN)"), false),
     )
 
@@ -73,6 +78,10 @@ object Settings {
 
     fun init(ctx: Context) {
         prefs = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
+        // up to the first trial "updateMode" was the setting for the other apps
+        prefs.getString("updateMode", null)?.takeIf { it in listOf("notify", "auto", "off") }?.let {
+            prefs.edit().putString("appsUpdateMode", it).remove("updateMode").apply()
+        }
         for (f in Schema.fields) {
             val stored = prefs.getString(f.key, null)
             values[f.key] = stored?.let { Schema.sanitize(f, it) } ?: Schema.default(f)

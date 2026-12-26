@@ -1,4 +1,5 @@
-## FA Store 0.1.0
-- First version: all our apps with search and filters; install, update and remove with one press.
-- "My device": installed apps with their updates, and every other app on the device.
-- Layouts for phone, tablet and TV, in Arabic, English and German.
+## 0.1.0
+- New: All our apps: search, install, update and remove
+- New: "My device": installed apps and their updates
+- New: Made for phone, tablet and TV, in three languages
+- New: The store updates itself and tells you what is new
