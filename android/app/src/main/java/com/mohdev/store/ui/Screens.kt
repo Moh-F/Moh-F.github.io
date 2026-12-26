@@ -64,6 +64,7 @@ import com.mohdev.store.core.Device
 import com.mohdev.store.core.HistoryEntry
 import com.mohdev.store.core.InstalledApp
 import com.mohdev.store.core.Phase
+import com.mohdev.store.core.SamsungWords
 import com.mohdev.store.core.Settings
 import com.mohdev.store.core.Store
 import com.mohdev.store.core.StoreApp
@@ -75,7 +76,7 @@ import kotlinx.coroutines.launch
 /** On a TV something must always be selected; touch screens start without a selection. */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-private fun rememberStartFocus(key: Any?): FocusRequester {
+internal fun rememberStartFocus(key: Any?): FocusRequester {
     val f = remember(key) { FocusRequester() }
     val tv = adaptive().isTv
     val input = LocalInputModeManager.current
@@ -90,7 +91,7 @@ private fun rememberStartFocus(key: Any?): FocusRequester {
 }
 
 @Composable
-private fun Page(content: LazyListScope.() -> Unit) {
+internal fun Page(content: LazyListScope.() -> Unit) {
     val a = adaptive()
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
@@ -357,8 +358,9 @@ fun DetailScreen(app: StoreApp) {
                     Pill(Words.open.now(), { Device.open(ctx, local.pkg) }, look = Look.PLAIN)
                 if (local != null && local.pkg != ctx.packageName && (task == null || task.phase == Phase.FAILED))
                     Pill(Words.uninstall.now(), { Device.uninstall(ctx, local.pkg) }, look = Look.DANGER)
+                if (app.platform == "tizen" && app.release != null) Pill(SamsungWords.button.now(), { Nav.openTv(app.slug) }, Modifier.focusRequester(start))
                 if (app.howTo != null && !a.isTv) Pill(Words.howTo.now(), { Device.browse(ctx, app.howTo) }, look = Look.PLAIN)
-                if (!app.isAndroid && app.guide != null) Pill(Words.guide.now(), { Device.browse(ctx, app.guide) }, Modifier.focusRequester(start), Look.PLAIN)
+                if (!app.isAndroid && app.guide != null) Pill(Words.guide.now(), { Device.browse(ctx, app.guide) }, look = Look.PLAIN)
             }
         }
         if (task != null) item(key = "task") {
@@ -370,7 +372,7 @@ fun DetailScreen(app: StoreApp) {
                 }
             }
         }
-        if (!app.isAndroid) item(key = "samsung") { Dim(Words.samsungHow.now(), Modifier.fillMaxWidth().background(p.panel, RoundedCornerShape(14.dp)).padding(14.dp), base = 14f) }
+        if (!app.isAndroid) item(key = "samsung") { Dim(SamsungWords.how.now(), Modifier.fillMaxWidth().background(p.panel, RoundedCornerShape(14.dp)).padding(14.dp), base = 14f) }
         if (app.screens.isNotEmpty()) item(key = "shots") {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(app.screens) { s ->

@@ -4,3 +4,4 @@
 - New: Made for phone, tablet and TV, in three languages
 - New: The store updates itself and tells you what is new
 - New: Apps install and update in the background
+- New: install Samsung apps on the TV from your phone

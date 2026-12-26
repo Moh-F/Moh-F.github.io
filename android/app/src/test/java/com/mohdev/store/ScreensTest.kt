@@ -25,10 +25,15 @@ import com.mohdev.store.core.InstalledApp
 import com.mohdev.store.core.Phase
 import com.mohdev.store.core.ProvideAdaptive
 import com.mohdev.store.core.DeviceId
+import com.mohdev.store.core.SamsungInstaller
+import com.mohdev.store.core.SamsungTv
 import com.mohdev.store.core.Settings
 import com.mohdev.store.core.Stats
 import com.mohdev.store.core.Store
 import com.mohdev.store.core.Task
+import com.mohdev.store.core.TvPhase
+import com.mohdev.store.core.TvProblem
+import com.mohdev.store.core.TvTask
 import com.mohdev.store.core.UpdateInfo
 import com.mohdev.store.ui.Nav
 import com.mohdev.store.ui.SelfUpdate
@@ -173,6 +178,32 @@ class ScreensTest {
         rule.waitForIdle()
         assertTrue(Nav.tab == Tab.DEVICE && Nav.page == null)
     }
+
+    /** The way to a Samsung TV: nothing found, preparing the TV, ready, installing, done and refused. */
+    private fun samsung(prefix: String, lang: String) {
+        val tv = SamsungTv("192.168.178.40", "Samsung 6 Series (50)", "UE50MU6170", true, "192.168.178.20", "192.168.178.31")
+        val ready = tv.copy(host = tv.me)
+        val slug = "mawaqit-home-samsung"
+        show(lang)
+        rule.runOnUiThread { Nav.open(slug); Nav.openTv(slug) }
+        fun state(name: String, list: List<SamsungTv>, chosen: SamsungTv?, t: TvTask?) {
+            rule.waitForIdle()
+            rule.runOnUiThread { SamsungInstaller.preview(list, chosen, t) }
+            shoot("$prefix-samsung-$name")
+        }
+        state("none", emptyList(), null, null)
+        state("prepare", listOf(tv), tv, null)
+        state("ready", listOf(ready), ready, null)
+        state("installing", listOf(ready), ready, TvTask(slug, TvPhase.SENDING, 0.62f))
+        state("done", listOf(ready), ready, TvTask(slug, TvPhase.DONE))
+        state("permit", listOf(ready), ready, TvTask(slug, TvPhase.FAILED, problem = TvProblem.PERMIT))
+        rule.runOnUiThread { Nav.back() }
+        assertEquals("back leads to the app", slug, Nav.page)
+    }
+
+    @Test @Config(qualifiers = "ar-ldrtl-w411dp-h891dp-night-xhdpi") fun samsungPhone() = samsung("phone-ar", "ar")
+    @Test @Config(qualifiers = "de-w360dp-h640dp-notnight-xhdpi") fun samsungSmallPhone() = samsung("phone-de", "de")
+    @Test @Config(qualifiers = "en-w960dp-h540dp-land-television-notnight-xhdpi") fun samsungTv() = samsung("tv-en", "en")
 
     /** The store's own update: small notice first, the window only when it is asked for. */
     private fun selfUpdate(prefix: String, lang: String) {

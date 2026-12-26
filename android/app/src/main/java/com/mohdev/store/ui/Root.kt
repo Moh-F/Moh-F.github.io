@@ -193,7 +193,9 @@ private fun Ribbon(modifier: Modifier) {
 
 @Composable
 private fun Body() {
-    val app = Nav.page?.let { Store.find(it) }
+    val onTv = Nav.page?.startsWith(Nav.TV) == true
+    val app = Nav.page?.let { Store.find(it.removePrefix(Nav.TV)) }
+    if (app != null && onTv) { SamsungScreen(app); return }
     if (app != null) { DetailScreen(app); return }
     when (Nav.tab) {
         Tab.APPS -> AppsScreen()

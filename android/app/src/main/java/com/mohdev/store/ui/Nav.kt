@@ -22,6 +22,10 @@ object Nav {
     fun go(t: Tab) { pages.clear(); if (t != tab) last = null; tab = t }
     fun open(slug: String) { if (page != slug) pages.add(slug); last = slug }
 
+    /** The page that installs the app [slug] on a Samsung TV. */
+    fun openTv(slug: String) { if (page != TV + slug) pages.add(TV + slug) }
+    const val TV = "tv/"
+
     /** False when there is nothing to go back to: Android then leaves the app. */
     fun canGoBack() = pages.isNotEmpty() || tab != Tab.APPS
     fun back() { if (pages.isNotEmpty()) pages.removeAt(pages.size - 1) else go(Tab.APPS) }
