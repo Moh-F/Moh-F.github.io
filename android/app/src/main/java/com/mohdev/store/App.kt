@@ -7,6 +7,7 @@ import coil.ImageLoaderFactory
 import coil.decode.SvgDecoder
 import com.mohdev.store.core.AppLog
 import com.mohdev.store.core.Settings
+import com.mohdev.store.core.SilentUpdate
 import com.mohdev.store.core.Stats
 import com.mohdev.store.core.Store
 
@@ -19,6 +20,8 @@ class App : Application(), ImageLoaderFactory {
         Stats.init(this)
         AppLog.onError = { Stats.reportSoon(this) }
         Store.init(this)
+        SilentUpdate.busy = { Store.busy() }
+        SilentUpdate.init(this)
     }
 
     /** New apps get a drawn SVG icon until they have a real one. */
