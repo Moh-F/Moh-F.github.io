@@ -11,7 +11,7 @@ import java.util.UUID
 
 /**
  * Who this device is for the shared dashboard, the same way as in Mawaqit Home. The dashboard gives every device one
- * permanent code (MS-XXXX-XXXX), shown in the settings. So that the code is the same after the store was removed and
+ * permanent code (FS-XXXX-XXXX), shown in the settings. So that the code is the same after the store was removed and
  * installed again, two fingerprints go along: SHA-256 of the Widevine device id (stays after a reinstall, mostly also
  * after a factory reset) and of ANDROID_ID. Salted per app: they cannot be turned back into the ids nor compared with
  * another app. This has nothing to do with licences; the store is free.

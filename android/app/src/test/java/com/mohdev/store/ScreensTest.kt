@@ -80,13 +80,13 @@ class ScreensTest {
         show("en")
         rule.runOnUiThread { Nav.go(Tab.SETTINGS) }
         rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("appears after the first connection", substring = true))
-        DeviceId.saveCode(rule.activity, "MS-3B9C-2D7E")
+        DeviceId.saveCode(rule.activity, "FS-3B9C-2D7E")
         rule.runOnUiThread { Stats.init(rule.activity) }
-        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Device code: MS-3B9C-2D7E"))
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Device code: FS-3B9C-2D7E"))
         shoot("phone-en-device-code")
-        rule.onNodeWithText("Device code: MS-3B9C-2D7E").performClick()
+        rule.onNodeWithText("Device code: FS-3B9C-2D7E").performClick()
         val clip = rule.activity.getSystemService(android.content.ClipboardManager::class.java)
-        assertEquals("MS-3B9C-2D7E", clip.primaryClip?.getItemAt(0)?.text.toString())
+        assertEquals("FS-3B9C-2D7E", clip.primaryClip?.getItemAt(0)?.text.toString())
         val id = DeviceId.id(rule.activity)
         assertEquals("the id stays", id, DeviceId.id(rule.activity))
         DeviceId.renew(rule.activity)

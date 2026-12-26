@@ -24,7 +24,7 @@ class DeviceIdTest {
         assertEquals("276270a3bc1d5069c31e469998d388b2678ca51580db6428d04b8b34f7016cf6", DeviceId.hash("wv:00ff"))
 
     @Test fun onlyRealCodesAreKept() {
-        assertTrue(DeviceId.validCode("MS-3B9C-2D7E"))
+        assertTrue(DeviceId.validCode("FS-3B9C-2D7E"))
         assertFalse(DeviceId.validCode("null"))
         assertFalse(DeviceId.validCode(""))
     }
