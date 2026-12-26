@@ -175,7 +175,8 @@ object Store {
     // ------------------------------------------------ install and update
 
     fun install(app: StoreApp) {
-        if (jobs[app.slug]?.isActive == true) return
+        // running already, started here or by the background check
+        if (jobs[app.slug]?.isActive == true || tasks[app.slug]?.running == true) return
         if (!Device.canInstall(ctx)) { waitingForPermission = app.slug; return }
         tasks[app.slug] = Task(Phase.WAITING)
         InstallService.start(ctx)

@@ -37,7 +37,10 @@ def screen():
 
 def fail(what):
     print('ON SCREEN:', [t for t, _, _ in screen()])
-    print(adb('logcat', '-d', '-t', '400', check=False)[-12000:])
+    print('INSTALLED:', version())
+    log = adb('logcat', '-d', check=False).splitlines()
+    print('\n'.join([l for l in log if ' App/' in l or 'AndroidRuntime' in l or 'ForegroundService' in l][-80:]))
+    print('\n'.join(log[-60:]))
     sys.exit(f'FAILED: {what}')
 
 
@@ -165,7 +168,15 @@ else:
 if sdk >= 31:
     older_from_store()
     open_page()
-    tap('Update')
+    # opening the store may also start its background check, which can be faster than the press on "Update"
+    end = time.time() + 60
+    while version() == old and time.time() < end:
+        hit = [(x, y) for t, x, y in screen() if t == 'Update']
+        if hit:
+            print('tap: Update')
+            sh(f'input tap {hit[0][0]} {hit[0][1]}')
+            break
+        time.sleep(1)
     without_question(lambda: version() == new, 'updated silently')
 
     older_from_store()
