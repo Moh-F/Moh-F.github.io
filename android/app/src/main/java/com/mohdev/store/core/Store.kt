@@ -329,8 +329,9 @@ object Store {
         val mode = Settings.str("appsUpdateMode")
         if (mode == "off") return
         if (catalog.apps.isEmpty()) loadCached()
-        if (!refresh()) return
+        if (!refresh()) { AppLog.i("job", "no connection to the store"); return }
         val mayLoad = !Settings.bool("wifiOnly") || !metered()
+        AppLog.i("job", "mode $mode, updates: ${updates().joinToString { it.slug }.ifEmpty { "none" }}${if (mayLoad) "" else ", waiting for Wi-Fi"}")
         if (mode == "auto" && mayLoad) {
             for (a in updates()) {
                 val pkg = pkgOf(a) ?: continue

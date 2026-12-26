@@ -39,7 +39,7 @@ def fail(what):
     print('ON SCREEN:', [t for t, _, _ in screen()])
     print('INSTALLED:', version())
     log = adb('logcat', '-d', check=False).splitlines()
-    print('\n'.join([l for l in log if ' App/' in l or 'AndroidRuntime' in l or 'ForegroundService' in l][-80:]))
+    print('\n'.join([l for l in log if ' App/' in l or ' E AndroidRuntime' in l or 'ForegroundService' in l][-80:]))
     print('\n'.join(log[-60:]))
     sys.exit(f'FAILED: {what}')
 
@@ -140,6 +140,9 @@ else:
 if sdk >= 33:
     sh(f'pm grant {STORE} android.permission.POST_NOTIFICATIONS')
 sh('settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0')
+# automatic updates wait for an unmetered network; some emulators call their Wi-Fi metered and prefer mobile data
+sh('svc data disable')
+print('networks:', sh('cmd netpolicy set metered-network AndroidWifi false; cmd netpolicy list wifi-networks').strip())
 adb('logcat', '-G', '16M', check=False)
 adb('logcat', '-c', check=False)
 
@@ -197,7 +200,13 @@ if sdk >= 31:
             fail('an app on the screen was replaced')
         print('OK: an app on the screen is left alone')
         sh('input keyevent HOME')
-        sh(f'am kill {APP}')
+        # the first check waits up to two minutes for the app to be left; later the next check does it
+        end = time.time() + 100
+        while version() == old and time.time() < end:
+            time.sleep(3)
+        if version() == old:
+            print('left alone until the next check')
+            job()
     else:
         job()
     without_question(lambda: version() == new, 'updated by the background job', 300)
