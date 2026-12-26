@@ -181,6 +181,14 @@ object Rules {
         else -> AppStatus.NOT_INSTALLED
     }
 
+    /** The oldest targetSdk Android [sdk] still updates without a question (docs of SessionParams.setRequireUserAction). */
+    fun silentTarget(sdk: Int): Int = when {
+        sdk <= 32 -> 29
+        sdk == 33 -> 30
+        sdk == 34 -> 31
+        else -> sdk - 2
+    }
+
     /** The smallest file made for this processor; the file for every processor otherwise. */
     fun file(release: Release, supportedAbis: List<String>): ApkFile? {
         for (abi in supportedAbis) release.files.firstOrNull { it.abi == abi }?.let { return it }

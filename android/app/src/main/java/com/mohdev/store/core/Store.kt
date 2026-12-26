@@ -11,6 +11,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageInstaller
+import android.graphics.drawable.BitmapDrawable
+import android.icu.util.ULocale
 import android.net.ConnectivityManager
 import android.os.Build
 import androidx.compose.runtime.getValue
@@ -18,11 +20,12 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationCompat
+import coil.imageLoader
+import coil.request.ImageRequest
 import com.mohdev.store.BuildConfig
 import com.mohdev.store.MainActivity
 import com.mohdev.store.R
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -38,12 +41,14 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.io.IOException
 
-enum class Phase { WAITING, DOWNLOADING, INSTALLING, FAILED }
+/** CONFIRM: Android waits for the user's "yes". */
+enum class Phase { WAITING, CONFIRM, DOWNLOADING, INSTALLING, FAILED }
 
 enum class Problem { NETWORK, CHECKSUM, SPACE, PERMISSION, SIGNATURE, BLOCKED, WRONG_FILE, OTHER }
 
 data class Task(val phase: Phase, val done: Long = 0, val total: Long = 0, val problem: Problem? = null) {
     val progress: Float get() = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
+    val running: Boolean get() = phase == Phase.WAITING || phase == Phase.DOWNLOADING || phase == Phase.INSTALLING
 }
 
 /**
@@ -56,7 +61,6 @@ object Store {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val jobs = HashMap<String, Job>()
     private val downloads = Mutex()
-    private val installs = Mutex()
     private val refreshing = Mutex()
 
     var catalog by mutableStateOf(Catalog.EMPTY)
@@ -77,6 +81,7 @@ object Store {
     fun init(context: Context) {
         if (::ctx.isInitialized) return
         ctx = context.applicationContext
+        Installer.init(ctx)
         val f = IntentFilter().apply {
             addAction(Intent.ACTION_PACKAGE_ADDED); addAction(Intent.ACTION_PACKAGE_REMOVED); addAction(Intent.ACTION_PACKAGE_REPLACED)
             addDataScheme("package")
@@ -175,9 +180,16 @@ object Store {
     // ------------------------------------------------ install and update
 
     fun install(app: StoreApp) {
-        if (jobs[app.slug]?.isActive == true) return
+        // running already, started here or by the background check
+        if (jobs[app.slug]?.isActive == true || tasks[app.slug]?.running == true) return
         if (!Device.canInstall(ctx)) { waitingForPermission = app.slug; return }
-        jobs[app.slug] = scope.launch { perform(app, background = false) }
+        tasks[app.slug] = Task(Phase.WAITING)
+        InstallService.start(ctx)
+        jobs[app.slug] = scope.launch {
+            val done = perform(app, background = false)
+            val problem = tasks[app.slug]?.problem
+            if (!Installer.visible && (done || problem != null)) InstallNotes.result(ctx, app, problem)
+        }
     }
 
     /** The user came back from Android's settings: go on with the app that waited. */
@@ -200,14 +212,15 @@ object Store {
     /** True when Android reports the app as installed. */
     private suspend fun perform(app: StoreApp, background: Boolean): Boolean {
         val slug = app.slug
-        val file = fileFor(app) ?: return false
-        tasks[slug] = Task(Phase.WAITING, 0, file.size)
+        val file = fileFor(app) ?: run { tasks.remove(slug); return false }
+        var approved: Int? = null
         try {
+            if (!background) approved = approve(app, file.size)
+            tasks[slug] = Task(Phase.WAITING, 0, file.size)
             val apk = downloads.withLock { download(app, file) }
             val meta = withContext(Dispatchers.IO) { check(app, apk) }
             tasks[slug] = Task(Phase.INSTALLING, file.size, file.size)
-            // one after the other: Android shows one question at a time
-            installs.withLock { commit(meta.pkg, apk, background) }
+            commit(app, meta, apk, approved, background)
             if (app.pkg == null) learned().edit().putString(slug, meta.pkg).apply()
             withContext(Dispatchers.IO) { apk.delete() }
             tasks.remove(slug)
@@ -225,6 +238,8 @@ object Store {
         } catch (e: IOException) {
             AppLog.w("store", "$slug: ${e.message}")
             tasks[slug] = Task(Phase.FAILED, problem = if (e.message == "checksum mismatch") Problem.CHECKSUM else Problem.NETWORK)
+        } finally {
+            approved?.let { Installer.abandon(it) }
         }
         return false
     }
@@ -271,49 +286,41 @@ object Store {
         return meta
     }
 
-    // the answer of Android to a running session, by session id
-    private val answers = HashMap<Int, CompletableDeferred<Int>>()
-
-    private suspend fun commit(pkg: String, apk: File, background: Boolean) {
-        val pi = ctx.packageManager.packageInstaller
-        val result = CompletableDeferred<Int>()
-        val id = withContext(Dispatchers.IO) {
-            val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
-                setAppPackageName(pkg)
-                setSize(apk.length())
-                if (Build.VERSION.SDK_INT >= 31) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
-            }
-            try {
-                val id = pi.createSession(params)
-                pi.openSession(id).use { s ->
-                    s.openWrite("base.apk", 0, apk.length()).use { o -> apk.inputStream().use { it.copyTo(o, 64 * 1024) }; s.fsync(o) }
-                }
-                id
-            } catch (e: SecurityException) { throw Failure(Problem.PERMISSION, e.message) } catch (e: IOException) { throw Failure(Problem.SPACE, e.message) }
+    private suspend fun commit(app: StoreApp, meta: Device.ApkMeta, apk: File, approved: Int?, background: Boolean) {
+        var status = send(meta.pkg, apk, approved, background)
+        // approved early, but the file turned out different from what was asked (its name, for example): ask once more
+        if (approved != null && status !in listOf(PackageInstaller.STATUS_SUCCESS, PackageInstaller.STATUS_FAILURE_ABORTED, PackageInstaller.STATUS_FAILURE_STORAGE)) {
+            AppLog.w("store", "${app.slug}: the early approval was not accepted ($status)")
+            status = send(meta.pkg, apk, null, background)
         }
-        answers[id] = result
-        try {
-            val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
-            val back = Intent(ctx, InstallReceiver::class.java).putExtra("background", background)
-            withContext(Dispatchers.IO) { pi.openSession(id).use { it.commit(PendingIntent.getBroadcast(ctx, id, back, flags).intentSender) } }
-            // a question the user never answers must not block the next app for ever
-            val status = withTimeoutOrNull(10 * 60_000L) { result.await() } ?: PackageInstaller.STATUS_FAILURE_ABORTED
-            when (status) {
-                PackageInstaller.STATUS_SUCCESS -> {}
-                PackageInstaller.STATUS_FAILURE_ABORTED -> throw Stopped()
-                PackageInstaller.STATUS_FAILURE_CONFLICT -> throw Failure(Problem.SIGNATURE)
-                PackageInstaller.STATUS_FAILURE_STORAGE -> throw Failure(Problem.SPACE)
-                PackageInstaller.STATUS_FAILURE_BLOCKED -> throw Failure(Problem.BLOCKED)
-                PackageInstaller.STATUS_FAILURE_INVALID -> { apk.delete(); throw Failure(Problem.WRONG_FILE) }
-                else -> throw Failure(Problem.OTHER, "status $status")
-            }
-        } finally {
-            answers.remove(id)
-            runCatching { pi.abandonSession(id) }
+        when (status) {
+            PackageInstaller.STATUS_SUCCESS -> {}
+            PackageInstaller.STATUS_FAILURE_ABORTED -> throw Stopped()
+            Installer.STATUS_TIMEOUT -> { AppLog.i("store", "${app.slug} is in use, updated later"); throw Stopped() }
+            PackageInstaller.STATUS_FAILURE_CONFLICT -> throw Failure(Problem.SIGNATURE)
+            PackageInstaller.STATUS_FAILURE_STORAGE -> throw Failure(Problem.SPACE)
+            PackageInstaller.STATUS_FAILURE_BLOCKED -> throw Failure(Problem.BLOCKED)
+            PackageInstaller.STATUS_FAILURE_INVALID -> { apk.delete(); throw Failure(Problem.WRONG_FILE) }
+            else -> throw Failure(Problem.OTHER, "status $status")
         }
     }
 
-    internal fun answer(session: Int, status: Int) { answers[session]?.complete(status) }
+    private suspend fun send(pkg: String, apk: File, session: Int?, background: Boolean): Int =
+        try { Installer.install(pkg, apk, session, background) }
+        catch (e: SecurityException) { throw Failure(Problem.PERMISSION, e.message) }
+        catch (e: IOException) { throw Failure(Problem.SPACE, e.message) }
+
+    /** Android 14+: the one question of a first installation comes at once, not after the download. */
+    private suspend fun approve(app: StoreApp, size: Long): Int? {
+        val pkg = app.pkg ?: return null
+        if (Build.VERSION.SDK_INT < 34 || pkg == ctx.packageName || Device.silentUpdate(ctx, pkg)) return null
+        tasks[app.slug] = Task(Phase.CONFIRM)
+        val icon = withTimeoutOrNull(2000) {
+            (ctx.imageLoader.execute(ImageRequest.Builder(ctx).data(app.icon).size(192).allowHardware(false).build()).drawable as? BitmapDrawable)?.bitmap
+        }
+        // the English name in the catalog is the default name inside every APK
+        return Installer.approve(pkg, app.name.en, ULocale.ENGLISH, icon, size) { throw Stopped() }
+    }
 
     // ------------------------------------------------ in the background
 
@@ -322,11 +329,13 @@ object Store {
         val mode = Settings.str("appsUpdateMode")
         if (mode == "off") return
         if (catalog.apps.isEmpty()) loadCached()
-        if (!refresh()) return
+        if (!refresh()) { AppLog.i("job", "no connection to the store"); return }
         val mayLoad = !Settings.bool("wifiOnly") || !metered()
+        AppLog.i("job", "mode $mode, updates: ${updates().joinToString { it.slug }.ifEmpty { "none" }}${if (mayLoad) "" else ", waiting for Wi-Fi"}")
         if (mode == "auto" && mayLoad) {
             for (a in updates()) {
                 val pkg = pkgOf(a) ?: continue
+                if (Installer.soundPlays()) { AppLog.i("job", "sound is playing, updates later"); break }
                 if (Device.silentUpdate(ctx, pkg) && jobs[a.slug]?.isActive != true) perform(a, background = true)
             }
         }
@@ -367,21 +376,4 @@ object Store {
 
     private const val NOTE = 7
     private const val LIVE_EVERY = 20 * 60_000L
-}
-
-/** Android's answers about a running installation. */
-class InstallReceiver : BroadcastReceiver() {
-    override fun onReceive(ctx: Context, intent: Intent) {
-        val id = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
-        val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
-        if (status != PackageInstaller.STATUS_PENDING_USER_ACTION) {
-            AppLog.i("install", "session $id: $status ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: ""}")
-            Store.answer(id, status)
-            return
-        }
-        // Android wants the user to confirm; nobody is there during a background update, so that one is left for later
-        @Suppress("DEPRECATION")
-        val ask = if (Build.VERSION.SDK_INT >= 33) intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java) else intent.getParcelableExtra(Intent.EXTRA_INTENT)
-        if (intent.getBooleanExtra("background", false) || ask == null || !Device.start(ctx, ask)) Store.answer(id, PackageInstaller.STATUS_FAILURE_ABORTED)
-    }
 }

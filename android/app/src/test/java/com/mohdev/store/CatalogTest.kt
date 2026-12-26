@@ -96,6 +96,10 @@ class CatalogTest {
         assertEquals("1.0", Rules.fresher(old, Release("0.9", "", 0, "", emptyList()))?.version)
     }
 
+    @Test fun silentUpdatesNeedARecentTarget() {
+        assertEquals(listOf(29, 29, 30, 31, 33, 34, 35), (31..37).map { Rules.silentTarget(it) })
+    }
+
     @Test fun releaseNotesWithoutMarkdown() {
         assertEquals("• a b\nText", plain("## App 1.2.0\n- **a** `b`\nText"))
     }

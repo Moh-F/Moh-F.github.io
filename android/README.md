@@ -6,7 +6,9 @@ online store in this repository, compares it with the apps on the device, and in
 | File | What it does |
 |---|---|
 | `core/Catalog.kt` | catalog format, newest-release rules (same as `pick()` in `scripts/build.mjs`), app status |
-| `core/Store.kt` | state of the store, downloads, PackageInstaller sessions, background updates |
+| `core/Store.kt` | state of the store, downloads, background updates |
+| `core/Installer.kt` | PackageInstaller sessions and Android's questions (what is silent, and when) |
+| `core/InstallService.kt` | keeps downloads alive in the background; progress and result notifications |
 | `core/Device.kt` | everything asked from Android's package manager |
 | `core/Updater.kt`, `core/SilentUpdate.kt`, `core/UpdateNotes.kt`, `ui/UpdateUi.kt` | the store's own update: shared files from App-Template, do not edit here |
 | `ui/Screens.kt` | apps, search, my device, app page |

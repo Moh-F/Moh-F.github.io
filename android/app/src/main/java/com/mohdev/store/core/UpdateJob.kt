@@ -7,6 +7,7 @@ import android.app.job.JobScheduler
 import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
+import android.os.Build
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -14,8 +15,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
 /**
- * Looks for updates twice a day. With automatic updates it only runs while the device is idle, so an app is never
- * replaced while somebody watches or listens to it.
+ * Looks for updates twice a day, with automatic updates every four hours: an app that was in use gets its turn soon. An app is never replaced while somebody watches or listens to it: Android 14+ checks
+ * that itself for every app (Installer.notInUse); before that, automatic updates only run while the device is idle.
  */
 class UpdateJob : JobService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -38,14 +39,15 @@ class UpdateJob : JobService() {
             val js = ctx.getSystemService(JobScheduler::class.java) ?: return
             val mode = Settings.str("appsUpdateMode")
             if (mode == "off") { js.cancel(ID); return }
-            val idle = mode == "auto"
-            // scheduling again restarts the 12 hours, so an unchanged job is left alone
-            if (js.allPendingJobs.any { it.id == ID && it.isRequireDeviceIdle == idle }) return
+            val idle = mode == "auto" && Build.VERSION.SDK_INT in 31..33
+            val every = (if (mode == "auto") 4 else 12) * 3_600_000L
+            // scheduling again restarts the time, so an unchanged job is left alone
+            if (js.allPendingJobs.any { it.id == ID && it.isRequireDeviceIdle == idle && it.intervalMillis == every }) return
             js.schedule(
                 JobInfo.Builder(ID, ComponentName(ctx, UpdateJob::class.java))
                     .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                     .setRequiresDeviceIdle(idle)
-                    .setPeriodic(12 * 3_600_000L)
+                    .setPeriodic(every)
                     .setPersisted(true)
                     .build()
             )

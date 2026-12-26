@@ -3,3 +3,4 @@
 - New: "My device": installed apps and their updates
 - New: Made for phone, tablet and TV, in three languages
 - New: The store updates itself and tells you what is new
+- New: Apps install and update in the background

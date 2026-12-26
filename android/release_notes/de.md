@@ -3,3 +3,4 @@
 - Neu: „Mein Gerät“: installierte Apps und ihre Updates
 - Neu: Für Handy, Tablet und TV, in drei Sprachen
 - Neu: Der Store aktualisiert sich selbst und zeigt Neues
+- Neu: Apps installieren und aktualisieren sich im Hintergrund

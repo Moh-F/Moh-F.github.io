@@ -202,6 +202,7 @@ fun stateLine(app: StoreApp): String {
     val t = Store.tasks[app.slug]
     return when (t?.phase) {
         Phase.WAITING -> Words.waiting.now()
+        Phase.CONFIRM -> Words.confirm.now()
         Phase.DOWNLOADING -> "${Words.downloading.now()} ${(t.progress * 100).toInt()}%"
         Phase.INSTALLING -> Words.installing.now()
         Phase.FAILED -> Words.problem(t.problem).now()
