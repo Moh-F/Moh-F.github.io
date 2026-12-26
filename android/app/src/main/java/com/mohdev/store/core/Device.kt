@@ -81,10 +81,12 @@ object Device {
     fun start(ctx: Context, i: Intent): Boolean = runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true }
         .onFailure { AppLog.w("device", "cannot open ${i.action}: ${it.message}") }.getOrDefault(false)
 
-    /** Android 12+: an app this store installed can be updated without a question. */
+    /** Android 12+: an app this store installed can be updated without a question, unless it is made for a much older Android. */
     fun silentUpdate(ctx: Context, pkg: String): Boolean {
         if (Build.VERSION.SDK_INT < 31 || !canInstall(ctx)) return false
         if (pkg == ctx.packageName) return true
+        val target = runCatching { ctx.packageManager.getApplicationInfo(pkg, 0).targetSdkVersion }.getOrDefault(0)
+        if (target < Rules.silentTarget(Build.VERSION.SDK_INT)) return false
         return runCatching { ctx.packageManager.getInstallSourceInfo(pkg).installingPackageName == ctx.packageName }.getOrDefault(false)
     }
 

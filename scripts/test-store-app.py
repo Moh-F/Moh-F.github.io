@@ -63,20 +63,56 @@ def version():
     return m.group(1) if m else None
 
 
-def confirm_until(done, what, seconds=240):
-    """Android asks once more in its own window; its button is pressed until the work is done."""
+def window():
+    """Android's own question, if one is on the screen: (text, x, y) of its yes button."""
+    now = screen()
+    if any(q in t for t, _, _ in now for q in ('Do you want to', 'ninstall this app', 'Install this app', 'Update this app')):
+        for t, x, y in now:
+            if t.lower() in ('ok', 'install', 'update'):
+                return t, x, y
+
+
+def confirm_until(done, what, seconds=240, questions=None):
+    """Android asks once more in its own window; its button is pressed until the work is done.
+    questions = how many windows are allowed (None: any number)."""
+    end, seen = time.time() + seconds, 0
+    while time.time() < end:
+        if done():
+            print('OK:', what, version(), '- questions:', seen)
+            if questions is not None and seen != questions:
+                fail(f'{what}: {seen} questions instead of {questions}')
+            return
+        w = window()
+        if w:
+            seen += 1
+            print('system window:', w[0])
+            sh(f'input tap {w[1]} {w[2]}')
+        time.sleep(2)
+    fail(what)
+
+
+def without_question(done, what, seconds=240):
     end = time.time() + seconds
     while time.time() < end:
         if done():
-            print('OK:', what, version())
+            print('OK:', what, version(), '- no question')
             return
-        for t, x, y in screen():
-            if t.lower() in ('ok', 'install', 'update') and any(q in s for s, _, _ in screen() for q in ('Do you want to', 'Uninstall this app', 'uninstall this app')):
-                print('system window:', t)
-                sh(f'input tap {x} {y}')
-                break
+        if window():
+            fail(f'{what}: Android asked')
         time.sleep(2)
     fail(what)
+
+
+def older_from_store():
+    """The older copy again, this time as if this store had installed it."""
+    adb('uninstall', APP, check=False)
+    adb('install', '-i', STORE, older)
+    if version() != old:
+        fail('older copy not installed')
+
+
+def job():
+    print(sh(f'cmd jobscheduler run -f {STORE} 71').strip())
 
 
 def open_page():
@@ -111,7 +147,42 @@ confirm_until(lambda: version() is None, 'removed')
 
 open_page()
 tap('Install')
-confirm_until(lambda: version() == new, 'installed')
+if sdk >= 34:
+    # the question comes before the download; after the yes the store is left, and the rest happens in the background
+    end = time.time() + 60
+    while not (w := window()):
+        if time.time() > end:
+            fail('no early question')
+    if version():
+        fail('installed before the question')
+    sh(f'input tap {w[1]} {w[2]}')
+    time.sleep(1)
+    sh('input keyevent HOME')
+    without_question(lambda: version() == new, 'installed in the background after one early question')
+else:
+    confirm_until(lambda: version() == new, 'installed')
+
+if sdk >= 31:
+    older_from_store()
+    open_page()
+    tap('Update')
+    without_question(lambda: version() == new, 'updated silently')
+
+    older_from_store()
+    sh('input keyevent HOME')
+    if sdk >= 34:
+        sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1')
+        time.sleep(4)
+        job()
+        time.sleep(45)
+        if version() != old:
+            fail('an app on the screen was replaced')
+        print('OK: an app on the screen is left alone')
+        sh('input keyevent HOME')
+        sh(f'am kill {APP}')
+    else:
+        job()
+    without_question(lambda: version() == new, 'updated by the background job', 300)
 
 crash = [l for l in adb('logcat', '-d', check=False).splitlines() if 'FATAL EXCEPTION' in l or f'ANR in {STORE}' in l]
 if crash or not sh(f'pidof {STORE}').strip():

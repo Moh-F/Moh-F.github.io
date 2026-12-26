@@ -15,6 +15,10 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- downloads go on after the store is left or the screen goes off -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
         android:name=".App"
@@ -47,6 +51,7 @@
         </activity>
 
         <receiver android:name=".core.InstallReceiver" android:exported="false" />
+        <service android:name=".core.InstallService" android:exported="false" android:foregroundServiceType="dataSync" />
         <service android:name=".core.UpdateJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- Per-app language on Android 12 and below (Android 13+ uses the system setting) -->
