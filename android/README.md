@@ -1,4 +1,4 @@
-# Moh Store (Android app)
+# FA Store (Android app)
 
 The store app for phones, tablets, Android TV, Google TV and Fire TV (Android 7.0+). It reads `catalog.json` from the
 online store in this repository, compares it with the apps on the device, and installs, updates and removes them.
