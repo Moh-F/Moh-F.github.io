@@ -1,5 +1,6 @@
-## Moh Store 0.1.0
-- Erste Version: alle Moh-Apps mit Suche und Filter; installieren, aktualisieren und entfernen mit einem Druck.
-- „Mein Gerät“: installierte Apps mit Updates und alle anderen Apps auf dem Gerät.
-- Layouts für Handy, Tablet und TV, auf Arabisch, Englisch und Deutsch.
-- Downloads und Installationen laufen im Hintergrund weiter; Updates kommen ab Android 12 automatisch ohne Rückfrage, nie während die App benutzt wird.
+## 0.1.0
+- Neu: Alle Moh-Apps: suchen, installieren, aktualisieren, entfernen
+- Neu: „Mein Gerät“: installierte Apps und ihre Updates
+- Neu: Für Handy, Tablet und TV, in drei Sprachen
+- Neu: Der Store aktualisiert sich selbst und zeigt Neues
+- Neu: Apps installieren und aktualisieren sich im Hintergrund

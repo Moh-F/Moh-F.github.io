@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Moh-F. All rights reserved. Proprietary source-available license, see LICENSE.
 package com.mohdev.store.ui
 
+import android.content.Context
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,13 +23,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,8 +61,10 @@ import com.mohdev.store.core.Settings
 import com.mohdev.store.core.Store
 import com.mohdev.store.core.StoreApp
 import com.mohdev.store.core.Tri
+import com.mohdev.store.core.Updater
 import com.mohdev.store.core.Words
 import com.mohdev.store.core.adaptive
+import kotlinx.coroutines.launch
 
 /** The colours of the online store, so both look like one product. */
 data class Palette(val bg: Color, val panel: Color, val line: Color, val text: Color, val dim: Color, val accent: Color, val go: Color, val onGo: Color, val bad: Color) {
@@ -188,7 +192,7 @@ fun Line(progress: Float, modifier: Modifier = Modifier) {
 }
 
 /** Numbers with a unit, colour codes and paths keep their order inside Arabic text. */
-fun ltr(s: String) = "\u2066$s\u2069"
+fun keepLtr(s: String) = "\u2066$s\u2069"
 
 fun mb(bytes: Long): String = if (bytes < 10 * 1_048_576L) String.format(java.util.Locale.US, "%.1f MB", bytes / 1_048_576f) else "${bytes / 1_048_576} MB"
 
@@ -215,7 +219,9 @@ fun stateLine(app: StoreApp): String {
 fun MainButton(app: StoreApp, modifier: Modifier = Modifier, small: Boolean = false, onDetails: (() -> Unit)? = null) {
     val ctx = LocalContext.current
     val task = Store.tasks[app.slug]
+    val scope = rememberCoroutineScope()
     when {
+        Store.isSelf(app) && Store.status(app) == AppStatus.UPDATE -> Pill(Words.update.now(), { scope.launch { checkSelf(ctx) } }, modifier, small = small)
         task != null && task.phase == Phase.FAILED -> Pill(Words.retry.now(), { Store.install(app) }, modifier, small = small)
         task != null && task.phase == Phase.INSTALLING -> Dim(Words.installing.now(), modifier)
         task != null -> Pill(Words.cancel.now(), { Store.cancel(app) }, modifier, Look.PLAIN, small)
@@ -232,6 +238,13 @@ fun MainButton(app: StoreApp, modifier: Modifier = Modifier, small: Boolean = fa
             AppStatus.OTHER_DEVICE -> if (onDetails != null) Pill(Words.details.now(), onDetails, modifier, Look.PLAIN, small)
         }
     }
+}
+
+/** "Check now" for the store itself: opens the update window, false when there is nothing newer. */
+suspend fun checkSelf(ctx: Context): Boolean {
+    val u = Updater.check(ctx, ignoreSnooze = true) ?: return false
+    UpdateState.offer(u, show = true)
+    return true
 }
 
 /** One app in a list, like in Google Play: icon, name, one line, state, button. */

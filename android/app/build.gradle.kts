@@ -24,11 +24,17 @@ android {
         minSdk = 24          // Fire OS 6 (Android 7.1) and up
         targetSdk = 35
         versionName = prop("VERSION_NAME")
-        versionCode = prop("VERSION_NAME").split(".").map { it.toInt() }.let { (a, b, c) -> a * 10_000 + b * 100 + c }
+        // CI passes 1000 + run number of store-app.yml, so a later trial of the same version is an update too
+        versionCode = (providers.gradleProperty("versionCode").orNull ?: "1000").toInt()
         buildConfigField("String", "STORE_URL", "\"${prop("STORE_URL")}\"")
         // shared dashboard of all apps (statistics, error reports, remote control); empty DASH_URL = off
         buildConfigField("String", "DASH_URL", "\"${providers.gradleProperty("DASH_URL").orNull ?: ""}\"")
         buildConfigField("String", "DASH_APP", "\"moh-store\"")
+        // the store updates itself from the newest store-v* release of this repository (core/Updater.kt)
+        buildConfigField("String", "GITHUB_OWNER", "\"${prop("GITHUB_OWNER")}\"")
+        buildConfigField("String", "GITHUB_REPO", "\"${prop("GITHUB_REPO")}\"")
+        // only for tests of the updater in debug builds
+        buildConfigField("String", "UPDATE_URL", "\"${providers.gradleProperty("UPDATE_URL").orNull ?: ""}\"")
     }
 
     val storePath = signValue("storeFile", "KEYSTORE_PATH")

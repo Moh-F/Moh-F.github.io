@@ -303,7 +303,7 @@ private fun OtherApp(app: InstalledApp) {
                 Spacer(Modifier.width(12.dp))
                 Column {
                     Text(app.label, color = p.text, fontSize = adaptive().text(15f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Dim(ltr("${app.version.take(24)} · ${mb(app.size)}"), lines = 1, base = 12f)
+                    Dim(keepLtr("${app.version.take(24)} · ${mb(app.size)}"), lines = 1, base = 12f)
                 }
             }
         }
@@ -366,7 +366,7 @@ fun DetailScreen(app: StoreApp) {
                 Text(stateLine(app), color = if (task.phase == Phase.FAILED) p.bad else p.text, fontSize = a.text(14f))
                 if (task.phase == Phase.DOWNLOADING) {
                     Line(task.progress)
-                    Dim(ltr("${mb(task.done)} / ${mb(task.total)}"), base = 12f)
+                    Dim(keepLtr("${mb(task.done)} / ${mb(task.total)}"), base = 12f)
                 }
             }
         }
@@ -411,7 +411,7 @@ fun DetailScreen(app: StoreApp) {
                     app.release?.let { r ->
                         Info(Words.version.now(), r.version)
                         if (r.date.isNotEmpty()) Info(Words.updated.now(), r.date)
-                        (Store.fileFor(app) ?: r.files.firstOrNull())?.let { Info(Words.size.now(), ltr(mb(it.size))) }
+                        (Store.fileFor(app) ?: r.files.firstOrNull())?.let { Info(Words.size.now(), keepLtr(mb(it.size))) }
                         if (r.downloads > 0) Info(Words.downloads.now(), "${r.downloads}+")
                     }
                     if (app.minAndroid.isNotEmpty()) Info(Words.requires.now(), "Android ${app.minAndroid}+")

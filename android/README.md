@@ -10,6 +10,7 @@ online store in this repository, compares it with the apps on the device, and in
 | `core/Installer.kt` | PackageInstaller sessions and Android's questions (what is silent, and when) |
 | `core/InstallService.kt` | keeps downloads alive in the background; progress and result notifications |
 | `core/Device.kt` | everything asked from Android's package manager |
+| `core/Updater.kt`, `core/SilentUpdate.kt`, `core/UpdateNotes.kt`, `ui/UpdateUi.kt` | the store's own update: shared files from App-Template, do not edit here |
 | `ui/Screens.kt` | apps, search, my device, app page |
 
 - **Release:** raise `VERSION_NAME` in `gradle.properties` and edit `CHANGELOG.md` + `release_notes/`; the pull request gets a signed trial build. Merging publishes nothing: after the owner's approval, run the workflow `Store app` on `main` with `publish`, which releases that file as `store-vX.Y.Z`.
