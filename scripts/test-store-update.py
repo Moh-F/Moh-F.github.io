@@ -125,6 +125,9 @@ time.sleep(3)
 start()
 tap("What's new")
 wait('news after the update', lambda: seen('The test update arrived'))
-if 'FATAL EXCEPTION' in adb('logcat', '-d'):
-    fail('a crash')
+crashes = adb('logcat', '-d', '-b', 'crash')
+if 'FATAL EXCEPTION' in crashes:
+    print('CRASHES (any app):', crashes[-6000:])   # Google's own apps on the emulator crash too
+if f'Process: {STORE}' in crashes or f'ANR in {STORE}' in adb('logcat', '-d'):
+    fail('the store crashed')
 print('PASSED')
