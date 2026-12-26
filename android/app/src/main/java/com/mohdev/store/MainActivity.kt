@@ -13,6 +13,7 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.mohdev.store.core.ProvideAdaptive
 import com.mohdev.store.core.Settings
+import com.mohdev.store.core.Installer
 import com.mohdev.store.core.Store
 import com.mohdev.store.ui.AppRoot
 import com.mohdev.store.ui.Nav
@@ -57,6 +58,9 @@ class MainActivity : AppCompatActivity() {
         if (u?.scheme == "mohstore") u.lastPathSegment?.takeIf { Regex("[a-z0-9-]+").matches(it) }?.let { Nav.open(it) }
         else if (i?.getStringExtra("tab") == "device") Nav.go(Tab.DEVICE)
     }
+
+    override fun onStart() { super.onStart(); Installer.visible = true }
+    override fun onStop() { Installer.visible = false; super.onStop() }
 
     override fun onResume() {
         super.onResume()

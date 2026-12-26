@@ -5,4 +5,6 @@
 - "My device": installed Moh apps, available updates, and every other app on the device.
 - The store updates itself with the update system of all Moh apps: silently on Android 12+, a small notice elsewhere, then "What's new".
 - Phone, tablet and TV layouts; Arabic, English and German; dark and light theme.
+- Installs in the background: on Android 14+ one confirmation at the start, then download and installation go on after the store is left.
+- Automatic updates without a question on Android 12+, never while the app is in use.
 - A permanent device code in the settings, the same after the store was removed and installed again.

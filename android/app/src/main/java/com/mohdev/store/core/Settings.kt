@@ -33,7 +33,7 @@ object Schema {
         FChoice("language", gLook, Tri("اللغة", "Language", "Sprache"), "system",
             listOf("system" to Tri("لغة النظام", "System", "System"), "ar" to Tri("العربية", "العربية", "العربية"), "en" to Tri("English", "English", "English"), "de" to Tri("Deutsch", "Deutsch", "Deutsch"))),
 
-        FChoice("appsUpdateMode", gUpdates, Tri("تحديث التطبيقات", "App updates", "App-Updates"), "notify",
+        FChoice("appsUpdateMode", gUpdates, Tri("تحديث التطبيقات", "App updates", "App-Updates"), "auto",
             listOf("notify" to Tri("نبّهني", "Tell me", "Benachrichtigen"), "auto" to Tri("تلقائي", "Automatic", "Automatisch"), "off" to Tri("لا تفحص بالخلفية", "No background check", "Nicht im Hintergrund prüfen"))),
         FBool("wifiOnly", gUpdates, Tri("التحديث التلقائي عبر Wi-Fi فقط", "Automatic updates on Wi-Fi only", "Automatische Updates nur über WLAN"), true),
         // the store itself: keys of the shared update system (core/Updater.kt, core/SilentUpdate.kt)
