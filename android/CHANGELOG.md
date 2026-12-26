@@ -1,4 +1,4 @@
-# Changelog: FA Store (Android)
+# Changelog: Mofaro Store (Android)
 
 ## 0.1.0
 - First version: all apps of the store with search and device filter, install, update and remove with one press.

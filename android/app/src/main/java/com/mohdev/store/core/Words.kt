@@ -74,9 +74,9 @@ object Words {
 
     val permTitle = Tri("السماح بالتثبيت", "Allow installing", "Installation erlauben")
     val permText = Tri(
-        "يحتاج المتجر إذناً مرة واحدة لتثبيت التطبيقات. في الصفحة التالية فعّل «FA Store» ثم ارجع، ويبدأ التثبيت وحده.",
-        "The store needs your permission once to install apps. On the next page switch \"FA Store\" on and come back; the installation then starts by itself.",
-        "Der Store braucht einmal die Erlaubnis, Apps zu installieren. Auf der nächsten Seite „FA Store“ einschalten und zurückkehren; die Installation startet dann von selbst.")
+        "يحتاج المتجر إذناً مرة واحدة لتثبيت التطبيقات. في الصفحة التالية فعّل «متجر موفارو» ثم ارجع، ويبدأ التثبيت وحده.",
+        "The store needs your permission once to install apps. On the next page switch \"Mofaro Store\" on and come back; the installation then starts by itself.",
+        "Der Store braucht einmal die Erlaubnis, Apps zu installieren. Auf der nächsten Seite „Mofaro Store“ einschalten und zurückkehren; die Installation startet dann von selbst.")
 
     fun problem(p: Problem?): Tri = when (p) {
         Problem.NETWORK -> Tri("انقطع التنزيل. تأكد من الإنترنت ثم أعد المحاولة، وسيكمل من حيث توقف.", "The download was interrupted. Check the internet and try again; it continues where it stopped.", "Der Download wurde unterbrochen. Internet prüfen und erneut versuchen; er wird fortgesetzt.")
