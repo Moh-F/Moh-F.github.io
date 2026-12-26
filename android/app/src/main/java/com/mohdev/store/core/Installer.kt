@@ -99,7 +99,7 @@ object Installer {
                 val to = sender(id, "install", background)
                 if (background && Build.VERSION.SDK_INT >= 34) pi().commitSessionAfterInstallConstraintsAreMet(id, to, notInUse(), 2 * 60_000L)
                 else pi().openSession(id).use { it.commit(to) }
-            }
+            }.also { if (it == STATUS_TIMEOUT && Build.VERSION.SDK_INT >= 34) logUse(pkg) }
         } finally { abandon(id) }
     }
 
@@ -107,6 +107,17 @@ object Installer {
     @RequiresApi(34)
     private fun notInUse() = PackageInstaller.InstallConstraints.Builder()
         .setAppNotForegroundRequired().setAppNotInteractingRequired().setNotInCallRequired().build()
+
+    /** For the log: which condition kept a background update waiting. */
+    @RequiresApi(34)
+    private fun logUse(pkg: String) {
+        fun one(set: PackageInstaller.InstallConstraints.Builder.() -> Unit) = PackageInstaller.InstallConstraints.Builder().apply(set).build()
+        val all = listOf("visible" to one { setAppNotTopVisibleRequired() }, "foreground" to one { setAppNotForegroundRequired() },
+            "interacting" to one { setAppNotInteractingRequired() }, "call" to one { setNotInCallRequired() })
+        for ((name, c) in all) runCatching {
+            pi().checkInstallConstraints(listOf(pkg), c, ctx.mainExecutor) { if (!it.areAllConstraintsSatisfied()) AppLog.i("install", "$pkg waits: $name") }
+        }.onFailure { AppLog.w("install", "check $name: ${it.message}") }
+    }
 
     private fun sender(id: Int, step: String, background: Boolean) = PendingIntent.getBroadcast(
         ctx, id, Intent(ctx, InstallReceiver::class.java).setAction(step).putExtra("background", background),

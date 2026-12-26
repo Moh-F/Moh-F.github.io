@@ -38,6 +38,7 @@ def screen():
 def fail(what):
     print('ON SCREEN:', [t for t, _, _ in screen()])
     print('INSTALLED:', version())
+    print(sh(f'dumpsys activity processes {APP}')[:3000])
     log = adb('logcat', '-d', check=False).splitlines()
     print('\n'.join([l for l in log if ' App/' in l or ' E AndroidRuntime' in l or 'ForegroundService' in l][-80:]))
     print('\n'.join(log[-60:]))
@@ -189,6 +190,8 @@ if sdk >= 31:
         time.sleep(1)
     without_question(lambda: version() == new, 'updated silently')
 
+    # Android allows the next silent update of the same app only half a minute after the last one
+    time.sleep(45)
     older_from_store()
     sh('input keyevent HOME')
     if sdk >= 34:
