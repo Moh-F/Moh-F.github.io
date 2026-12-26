@@ -88,10 +88,14 @@ object Words {
     val viewLog = Tri("عرض سجل الأخطاء", "View log", "Protokoll anzeigen")
     val clearLog = Tri("مسح السجل", "Clear log", "Protokoll löschen")
     val reset = Tri("إعادة الإعدادات الافتراضية", "Reset all settings", "Alle Einstellungen zurücksetzen")
+    val deviceCode = Tri("كود الجهاز", "Device code", "Gerätecode")
+    val codeLater = Tri("يظهر بعد أول اتصال بالإنترنت", "appears after the first connection", "erscheint nach der ersten Verbindung")
+    val codeOff = Tri("الإحصاءات مطفأة", "statistics are off", "Statistik ist aus")
+    val copied = Tri("نُسخ كود الجهاز", "Device code copied", "Gerätecode kopiert")
     val done = Tri("تم", "Done", "Fertig")
     val lanOpen = Tri("افتح من متصفح الهاتف:", "Open on your phone:", "Auf dem Handy öffnen:")
     val privacy = Tri(
-        "قائمة تطبيقاتك تبقى على هذا الجهاز ولا تُرسل لأحد. الاتصال فقط بـ GitHub لجلب المتجر والتطبيقات، وبإحصاء مجهول يمكن إيقافه.",
-        "The list of your apps stays on this device and is never sent. The app only contacts GitHub for the store and the apps, and sends anonymous statistics you can switch off.",
-        "Die Liste deiner Apps bleibt auf diesem Gerät. Die App verbindet sich nur mit GitHub (Store und Apps) und sendet eine abschaltbare anonyme Statistik.")
+        "قائمة تطبيقاتك تبقى على هذا الجهاز ولا تُرسل لأحد. الاتصال فقط بـ GitHub لجلب المتجر والتطبيقات، وبإحصاء مع كود الجهاز يمكن إيقافه.",
+        "The list of your apps stays on this device and is never sent. The app only contacts GitHub for the store and the apps, and sends statistics with the device code, which you can switch off.",
+        "Die Liste deiner Apps bleibt auf diesem Gerät. Die App verbindet sich nur mit GitHub (Store und Apps) und sendet eine abschaltbare Statistik mit dem Gerätecode.")
 }
