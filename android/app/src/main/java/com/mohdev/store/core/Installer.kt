@@ -103,7 +103,7 @@ object Installer {
         } finally { abandon(id) }
     }
 
-    /** Not visible, no running service in the foreground, no sound, no recording. */
+    /** Not visible, no sound, no recording, no network traffic just now, no call. */
     @RequiresApi(34)
     private fun notInUse() = PackageInstaller.InstallConstraints.Builder()
         .setAppNotForegroundRequired().setAppNotInteractingRequired().setNotInCallRequired().build()

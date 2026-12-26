@@ -144,6 +144,11 @@ sh('settings put global window_animation_scale 0; settings put global transition
 # automatic updates wait for an unmetered network; some emulators call their Wi-Fi metered and prefer mobile data
 sh('svc data disable')
 print('networks:', sh('cmd netpolicy set metered-network AndroidWifi false; cmd netpolicy list wifi-networks').strip())
+end = time.time() + 90
+while 'PING github.com (' not in sh('ping -c 1 -W 2 github.com'):   # only the name lookup counts
+    if time.time() > end:
+        sys.exit('the emulator has no network')
+    time.sleep(2)
 adb('logcat', '-G', '16M', check=False)
 adb('logcat', '-c', check=False)
 
@@ -203,13 +208,14 @@ if sdk >= 31:
             fail('an app on the screen was replaced')
         print('OK: an app on the screen is left alone')
         sh('input keyevent HOME')
-        # the first check waits up to two minutes for the app to be left; later the next check does it
-        end = time.time() + 100
-        while version() == old and time.time() < end:
-            time.sleep(3)
-        if version() == old:
-            print('left alone until the next check')
-            job()
+        # Android 14 calls an app "interacting" for some minutes after it used the network: the checks go on until it is quiet
+        left = time.time()
+        sh(f'am kill {APP}')
+        while version() == old and time.time() - left < 14 * 60:
+            time.sleep(125)
+            if version() == old:
+                job()
+        print('updated', round((time.time() - left) / 60), 'minutes after the app was left')
     else:
         job()
     without_question(lambda: version() == new, 'updated by the background job', 300)
