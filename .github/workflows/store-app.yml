@@ -155,14 +155,14 @@ jobs:
           export KEYSTORE_PATH="$RUNNER_TEMP/release.p12"
           gradle assembleRelease -PversionCode="$BUILD" --stacktrace
           rm "$RUNNER_TEMP/release.p12"
-          mkdir ../out; cp app/build/outputs/apk/release/app-release.apk "../out/Moh-Store-v$VER.apk"
-          $(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1) verify --print-certs "../out/Moh-Store-v$VER.apk" | head -3
+          mkdir ../out; cp app/build/outputs/apk/release/app-release.apk "../out/FA-Store-v$VER.apk"
+          $(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1) verify --print-certs "../out/FA-Store-v$VER.apk" | head -3
       - if: steps.ver.outputs.go == 'true'
         name: Publish the trial
         run: |
           scripts/store-trial.sh source > out/source.txt
-          scripts/store-trial.sh manifest "$TRIAL" "$BUILD" "out/Moh-Store-v$VER.apk" > out/latest.json
-          gh release create "$TRIAL" out/* --prerelease --latest=false --title "Trial Moh Store $VER" --notes "Trial build for the owner's test devices. Not a release."
+          scripts/store-trial.sh manifest "$TRIAL" "$BUILD" "out/FA-Store-v$VER.apk" > out/latest.json
+          gh release create "$TRIAL" out/* --prerelease --latest=false --title "Trial FA Store $VER" --notes "Trial build for the owner's test devices. Not a release."
 
   release:
     if: github.repository_owner == 'Moh-F' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish
@@ -185,6 +185,6 @@ jobs:
           gh release download "$FROM" --pattern '*.apk' --dir out
           scripts/store-trial.sh manifest "store-v$VER" "${FROM##*-b}" out/*.apk > out/latest.json
           { cat android/release_notes/ar.md; printf '\n---\n\n'; cat android/release_notes/en.md; printf '\n---\n\n'; cat android/release_notes/de.md; } > notes.md
-          gh release create "store-v$VER" out/*.apk out/latest.json --target "$GITHUB_SHA" --title "Moh Store $VER" --notes-file notes.md --latest
+          gh release create "store-v$VER" out/*.apk out/latest.json --target "$GITHUB_SHA" --title "FA Store $VER" --notes-file notes.md --latest
           scripts/store-trial.sh clean
           gh workflow run pages.yml --ref main

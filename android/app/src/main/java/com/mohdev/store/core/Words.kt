@@ -32,7 +32,7 @@ object Words {
     val updates = Tri("التحديثات", "Updates", "Updates")
     val updatesReady = Tri("تحديثات متوفرة", "Updates available", "Updates verfügbar")
     val upToDate = Tri("كل تطبيقاتك محدّثة", "All your apps are up to date", "Alle Apps sind aktuell")
-    val myApps = Tri("تطبيقات Moh على هذا الجهاز", "Moh apps on this device", "Moh-Apps auf diesem Gerät")
+    val myApps = Tri("تطبيقات المتجر على هذا الجهاز", "Store apps on this device", "Store-Apps auf diesem Gerät")
     val otherApps = Tri("تطبيقات أخرى على الجهاز", "Other apps on this device", "Andere Apps auf diesem Gerät")
     val noneInstalled = Tri("لم تثبّت أي تطبيق من المتجر بعد", "Nothing from this store is installed yet", "Noch nichts aus diesem Store installiert")
     val installed = Tri("مثبّت", "Installed", "Installiert")
@@ -68,9 +68,9 @@ object Words {
 
     val permTitle = Tri("السماح بالتثبيت", "Allow installing", "Installation erlauben")
     val permText = Tri(
-        "يحتاج المتجر إذناً مرة واحدة لتثبيت التطبيقات. في الصفحة التالية فعّل «متجر Moh» ثم ارجع، ويبدأ التثبيت وحده.",
-        "The store needs your permission once to install apps. On the next page switch \"Moh Store\" on and come back; the installation then starts by itself.",
-        "Der Store braucht einmal die Erlaubnis, Apps zu installieren. Auf der nächsten Seite „Moh Store“ einschalten und zurückkehren; die Installation startet dann von selbst.")
+        "يحتاج المتجر إذناً مرة واحدة لتثبيت التطبيقات. في الصفحة التالية فعّل «FA Store» ثم ارجع، ويبدأ التثبيت وحده.",
+        "The store needs your permission once to install apps. On the next page switch \"FA Store\" on and come back; the installation then starts by itself.",
+        "Der Store braucht einmal die Erlaubnis, Apps zu installieren. Auf der nächsten Seite „FA Store“ einschalten und zurückkehren; die Installation startet dann von selbst.")
 
     fun problem(p: Problem?): Tri = when (p) {
         Problem.NETWORK -> Tri("انقطع التنزيل. تأكد من الإنترنت ثم أعد المحاولة، وسيكمل من حيث توقف.", "The download was interrupted. Check the internet and try again; it continues where it stopped.", "Der Download wurde unterbrochen. Internet prüfen und erneut versuchen; er wird fortgesetzt.")

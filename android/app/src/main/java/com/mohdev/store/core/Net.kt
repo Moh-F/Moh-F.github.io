@@ -10,7 +10,7 @@ import java.security.MessageDigest
 
 /** Small HTTP helper: text with an ETag cache, and large files that continue after an interruption. */
 object Net {
-    private const val AGENT = "Moh-Store"
+    private const val AGENT = "FA-Store"
 
     class HttpError(val code: Int) : IOException("HTTP $code")
 
