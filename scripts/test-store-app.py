@@ -2,7 +2,7 @@
 """Uses the store app like a person does, on a running emulator with the live online store:
 opens it, updates an older copy of one of Moh's apps, removes it, and installs it again.
 
-  python3 scripts/test-store-app.py <store.apk> <older-app.apk>
+  python3 scripts/test-store-app.py <store.apk> <older-app.apk> [<older-device-agent.apk>]
 """
 import re
 import subprocess
@@ -208,17 +208,34 @@ if sdk >= 31:
             fail('an app on the screen was replaced')
         print('OK: an app on the screen is left alone')
         sh('input keyevent HOME')
-        # Android 14 calls an app "interacting" for some minutes after it used the network: the checks go on until it is quiet
-        left = time.time()
         sh(f'am kill {APP}')
-        while version() == old and time.time() - left < 14 * 60:
-            time.sleep(125)
-            if version() == old:
-                job()
-        print('updated', round((time.time() - left) / 60), 'minutes after the app was left')
+        left = time.time()
+        while version() == old and time.time() - left < 130:   # the check that found it in use may still be waiting
+            time.sleep(5)
+        if version() == old:
+            job()
     else:
         job()
     without_question(lambda: version() == new, 'updated by the background job', 300)
+
+if sdk >= 34 and len(sys.argv) > 3:
+    # an app that works in the background with a foreground service (Device Agent) must not be cut off
+    agent = 'com.mohdev.deviceagent'
+    adb('install', '-g', '-i', STORE, sys.argv[3])
+    sh(f'monkey -p {agent} -c android.intent.category.LAUNCHER 1')
+    time.sleep(15)
+    sh('input keyevent HOME')
+    time.sleep(3)
+    works = 'isForeground=true' in sh(f'dumpsys activity services {agent}')
+    before = re.search(r'versionName=(\S+)', sh(f'dumpsys package {agent}')).group(1)
+    print('Device Agent', before, 'foreground service:', works)
+    if works:
+        job()
+        time.sleep(100)
+        after = re.search(r'versionName=(\S+)', sh(f'dumpsys package {agent}')).group(1)
+        if after != before:
+            fail(f'Device Agent was replaced while its service ran: {after}')
+        print('OK: a running foreground service is left alone')
 
 crash = [l for l in adb('logcat', '-d', check=False).splitlines() if 'FATAL EXCEPTION' in l or f'ANR in {STORE}' in l]
 if crash or not sh(f'pidof {STORE}').strip():

@@ -98,7 +98,8 @@ jobs:
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           gh release download v1.0.3 -R Moh-F/Mawaqit-Alathan -p '*.apk' -O older.apk
-          python3 scripts/test-store-app.py android/app/build/outputs/apk/release/app-release.apk older.apk
+          gh release download  -R Moh-F/Device-Agent -p '*.apk' -O older-agent.apk
+          python3 scripts/test-store-app.py android/app/build/outputs/apk/release/app-release.apk older.apk older-agent.apk
       - name: The store updates itself
         if: always()
         run: |

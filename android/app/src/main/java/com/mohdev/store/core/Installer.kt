@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.graphics.Bitmap
+import android.media.AudioManager
 import android.icu.util.ULocale
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -103,10 +104,17 @@ object Installer {
         } finally { abandon(id) }
     }
 
-    /** Not visible, no sound, no recording, no network traffic just now, no call. */
+    /**
+     * Not in the foreground, no call; from Android 16 on also no sound, no recording and no network traffic just now.
+     * Android 14 calls an app "interacting" for ever once it has used the network (seen on the emulator, even after the
+     * app was ended), so there [soundPlays] stands in for it.
+     */
     @RequiresApi(34)
     private fun notInUse() = PackageInstaller.InstallConstraints.Builder()
-        .setAppNotForegroundRequired().setAppNotInteractingRequired().setNotInCallRequired().build()
+        .setAppNotForegroundRequired().setNotInCallRequired().apply { if (Build.VERSION.SDK_INT >= 36) setAppNotInteractingRequired() }.build()
+
+    /** Something plays on this device and Android cannot say which app it is: no background update now. */
+    fun soundPlays(): Boolean = Build.VERSION.SDK_INT < 36 && ctx.getSystemService(AudioManager::class.java)?.isMusicActive == true
 
     /** For the log: which condition kept a background update waiting. */
     @RequiresApi(34)

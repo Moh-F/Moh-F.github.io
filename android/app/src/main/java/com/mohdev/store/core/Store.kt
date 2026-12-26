@@ -335,6 +335,7 @@ object Store {
         if (mode == "auto" && mayLoad) {
             for (a in updates()) {
                 val pkg = pkgOf(a) ?: continue
+                if (Installer.soundPlays()) { AppLog.i("job", "sound is playing, updates later"); break }
                 if (Device.silentUpdate(ctx, pkg) && jobs[a.slug]?.isActive != true) perform(a, background = true)
             }
         }
