@@ -247,7 +247,7 @@ function qrSvg(text) {
 function og({ title, desc, image, url }) {
   return [
     `<meta property="og:type" content="website">`,
-    `<meta property="og:site_name" content="${esc(cfg.site.title.ar)} · ${esc(cfg.site.title.en)}">`,
+    `<meta property="og:site_name" content="${esc(cfg.site.title.en)}">`,
     `<meta property="og:title" content="${esc(title)}">`,
     desc ? `<meta property="og:description" content="${esc(desc)}"><meta name="description" content="${esc(desc)}">` : '',
     image ? `<meta property="og:image" content="${esc(image)}">` + (image.includes('/og/')
@@ -368,7 +368,7 @@ function indexPage(items, store) {
   <div class="links">${items.map((x) => `<div class="lrow"><span class="n">${x.app.n}</span><a class="lname" href="apps/${x.app.slug}/">${t(x.app.name)}</a>${linkBox(x.app, x.rel, { compact: true })}</div>`).join('')}</div>
 </section>`;
   return layout({ title: cfg.site.title.en, body: storeBanner(store) + toolbar(items) + sections + latestHtml(items) + tip, depth: 0, head: `<script src="./assets/find.js"></script>\n` + og({
-    title: `${cfg.site.title.ar} · ${cfg.site.title.en}`,
+    title: `${cfg.site.title.en} · متجر التطبيقات`,
     desc: `كل تطبيقاتي بروابط قصيرة: ${HOST}/1 … · All my apps with short links`,
     image: `${SITE}/assets/logo.png`, url: `${SITE}/` }) });
 }

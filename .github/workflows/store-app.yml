@@ -1,9 +1,9 @@
 name: Store app
 
 # The Android store app (android/). Pull requests: tests, screen pictures and both builds.
-# A version (VERSION_NAME in android/gradle.properties) without a release becomes a signed trial; merging it, or
-# starting this workflow with "publish", releases exactly the tried file as store-vX.Y.Z. The online store and the
-# app itself then offer it.
+# A version (VERSION_NAME in android/gradle.properties) without a release becomes a signed trial. A merge
+# never publishes: only starting this workflow by hand on main with "publish" releases exactly the tried file as
+# store-vX.Y.Z. The online store and the app itself then offer it.
 on:
   pull_request:
     paths: ['android/**', 'scripts/catalog.mjs', 'scripts/test-store-app.py', 'scripts/store-trial.sh', '.github/workflows/store-app.yml']
@@ -151,7 +151,7 @@ jobs:
           gh release create "$TRIAL" out/* --prerelease --latest=false --title "Trial Moh Store $VER" --notes "Trial build for the owner's test devices. Not a release."
 
   release:
-    if: github.repository_owner == 'Moh-F' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)
+    if: github.repository_owner == 'Moh-F' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish
     needs: check
     runs-on: ubuntu-latest
     permissions:

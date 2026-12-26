@@ -4,14 +4,14 @@
     "owner": "Moh-F",
     "developer": "Moh",
     "title": {
-      "ar": "تطبيقات Moh",
-      "en": "Moh Apps",
-      "de": "Moh Apps"
+      "ar": "FA Store",
+      "en": "FA Store",
+      "de": "FA Store"
     }
   },
   "store": {
     "n": 0,
-    "slug": "moh-store",
+    "slug": "fa-store",
     "repo": "Moh-F/Moh-F.github.io",
     "platform": "android",
     "package": "com.mohdev.store",
@@ -31,14 +31,14 @@
     ],
     "minAndroid": "7.0",
     "name": {
-      "ar": "متجر Moh",
-      "en": "Moh Store",
-      "de": "Moh Store"
+      "ar": "FA Store",
+      "en": "FA Store",
+      "de": "FA Store"
     },
     "short": {
-      "ar": "كل تطبيقات Moh في مكان واحد: تثبيت وتحديث وإزالة",
-      "en": "All Moh apps in one place: install, update and remove",
-      "de": "Alle Moh-Apps an einem Ort: installieren, aktualisieren, entfernen"
+      "ar": "كل تطبيقاتنا في مكان واحد: تثبيت وتحديث وإزالة",
+      "en": "All our apps in one place: install, update and remove",
+      "de": "Alle unsere Apps an einem Ort: installieren, aktualisieren, entfernen"
     },
     "desc": {
       "ar": "متجر للجوال والتابلت و Android TV و Google TV و Fire TV. يعرف ما هو مثبّت على جهازك، وينبّهك عند صدور إصدار جديد، ويثبّت ويحدّث بضغطة من اللمس أو الريموت، ويعرض كل التطبيقات الأخرى على جهازك لفتحها أو إزالتها.",
