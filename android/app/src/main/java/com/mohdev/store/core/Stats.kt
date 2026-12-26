@@ -20,13 +20,13 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
-import java.util.UUID
 
 /**
- * Anonymous usage statistics + remote control from the shared dashboard of all apps (Cloudflare, see the
- * repository Moh-F/Apps-Dashboard). Sends at start and every 12 h: random id, version, device type/model, Android
- * version, language, number of errors. Off with the setting "stats". The answer can carry a message from the developer,
- * a minimum version (forced update), feature switches or a block of this device.
+ * Usage statistics without personal data + remote control from the shared dashboard of all apps (Cloudflare, see the
+ * repository Moh-F/Apps-Dashboard). Sends at start and every 12 h: random id and fingerprint ([DeviceId]), version,
+ * device type/model, Android version, language, number of errors. Off with the setting "stats". The answer can carry
+ * the permanent code of this device, a message from the developer, a minimum version (forced update), feature switches
+ * or a block of this device.
  * Errors (message, stack trace, the last log lines before it, all redacted by [Redact]) are sent to /v1/report about a
  * minute after they happen, or with the next ping after a crash, so the developer can see and fix them.
  */
@@ -39,6 +39,9 @@ object Stats {
     var warn by mutableStateOf(false)
     var minBuild by mutableStateOf(0)
     var blocked by mutableStateOf(false)
+    /** the permanent code of this device, "" until the dashboard gave one */
+    var code by mutableStateOf("")
+        private set
     /** feature switches from the dashboard (unknown = on) */
     var flags by mutableStateOf<Map<String, Boolean>>(emptyMap())
     fun flag(name: String) = flags[name] ?: true
@@ -54,10 +57,10 @@ object Stats {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("stats", Context.MODE_PRIVATE)
 
-    fun id(ctx: Context): String {
-        val p = prefs(ctx)
-        return p.getString("id", null) ?: UUID.randomUUID().toString().replace("-", "").also { p.edit().putString("id", it).apply() }
-    }
+    fun id(ctx: Context): String = DeviceId.id(ctx)
+
+    /** At the start of the app, so that the states above are made on the main thread. */
+    fun init(ctx: Context) { code = DeviceId.code(ctx) }
 
     private fun device(ctx: Context): JSONObject {
         val ui = ctx.resources.configuration
@@ -99,14 +102,26 @@ object Stats {
         reportJob = scope.launch { delay(60_000); sendReports(app) }
     }
 
+    private fun pingBody(ctx: Context, lang: String): JSONObject {
+        val fp = DeviceId.fingerprints(ctx)
+        return device(ctx).put("fp", fp.first).put("fp2", fp.second)   // put(name, null) leaves the field out
+            .put("lang", lang).put("errors", AppLog.errorCount)
+    }
+
     suspend fun ping(ctx: Context, lang: String) = withContext(Dispatchers.IO) {
         if (!Settings.bool("stats") || URL_BASE.isBlank()) return@withContext
         runCatching {
-            val body = device(ctx).put("lang", lang).put("errors", AppLog.errorCount)
-            val answer = post("/v1/ping", body) ?: return@runCatching
+            var answer = post("/v1/ping", pingBody(ctx, lang)) ?: return@runCatching
+            if (JSONObject(answer).optBoolean("newId")) {   // the id of another device, copied with its data
+                AppLog.i("stats", "the id belongs to another device: own id")
+                DeviceId.renew(ctx)
+                answer = post("/v1/ping", pingBody(ctx, lang)) ?: return@runCatching
+            }
             AppLog.errorCount = 0
             run {
                 val o = JSONObject(answer)
+                DeviceId.saveCode(ctx, o.optString("code"))
+                code = DeviceId.code(ctx)
                 minBuild = o.optInt("minBuild")
                 blocked = o.optBoolean("blocked")
                 flags = o.optJSONObject("flags")?.let { f -> f.keys().asSequence().associateWith { f.optBoolean(it, true) } } ?: emptyMap()

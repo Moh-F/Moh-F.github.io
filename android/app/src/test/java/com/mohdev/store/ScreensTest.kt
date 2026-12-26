@@ -7,12 +7,14 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.pressKey
 import androidx.test.platform.app.InstrumentationRegistry
 import coil.Coil
@@ -22,7 +24,9 @@ import com.mohdev.store.core.Catalog
 import com.mohdev.store.core.InstalledApp
 import com.mohdev.store.core.Phase
 import com.mohdev.store.core.ProvideAdaptive
+import com.mohdev.store.core.DeviceId
 import com.mohdev.store.core.Settings
+import com.mohdev.store.core.Stats
 import com.mohdev.store.core.Store
 import com.mohdev.store.core.Task
 import com.mohdev.store.ui.Nav
@@ -67,6 +71,26 @@ class ScreensTest {
         Store.tasks.clear()
         Nav.go(Tab.APPS)
         Settings.set("theme", "system")
+    }
+
+    /** The code of the dashboard stands in the settings and a tap copies it, so that it can be sent to the developer. */
+    @Test @Config(qualifiers = "en-w411dp-h891dp-notnight-xhdpi") fun deviceCode() {
+        DeviceId.saveCode(rule.activity, "null")
+        assertEquals("", DeviceId.code(rule.activity))
+        show("en")
+        rule.runOnUiThread { Nav.go(Tab.SETTINGS) }
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("appears after the first connection", substring = true))
+        DeviceId.saveCode(rule.activity, "FS-3B9C-2D7E")
+        rule.runOnUiThread { Stats.init(rule.activity) }
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Device code: FS-3B9C-2D7E"))
+        shoot("phone-en-device-code")
+        rule.onNodeWithText("Device code: FS-3B9C-2D7E").performClick()
+        val clip = rule.activity.getSystemService(android.content.ClipboardManager::class.java)
+        assertEquals("FS-3B9C-2D7E", clip.primaryClip?.getItemAt(0)?.text.toString())
+        val id = DeviceId.id(rule.activity)
+        assertEquals("the id stays", id, DeviceId.id(rule.activity))
+        DeviceId.renew(rule.activity)
+        assertTrue("a copied id and its code are replaced", DeviceId.id(rule.activity) != id && DeviceId.code(rule.activity).isEmpty())
     }
 
     private fun shoot(name: String) {

@@ -6,3 +6,4 @@
 - Phone, tablet and TV layouts; Arabic, English and German; dark and light theme.
 - Installs in the background: on Android 14+ one confirmation at the start, then download and installation go on after the store is left.
 - Automatic updates without a question on Android 12+, never while the app is in use.
+- A permanent device code in the settings, the same after the store was removed and installed again.
