@@ -94,14 +94,20 @@ def confirm_until(done, what, seconds=240, questions=None):
     fail(what)
 
 
+def asked():
+    """How often Android wanted to ask since the start, from the store's own log (a closing window can linger on the screen)."""
+    return adb('logcat', '-d', check=False).count('Android asks the user')
+
+
 def without_question(done, what, seconds=240):
-    end = time.time() + seconds
+    end, before = time.time() + seconds, asked()
     while time.time() < end:
-        if done():
+        finished = done()
+        if asked() > before:
+            fail(f'{what}: Android asked')
+        if finished:
             print('OK:', what, version(), '- no question')
             return
-        if window():
-            fail(f'{what}: Android asked')
         time.sleep(2)
     fail(what)
 
@@ -134,6 +140,7 @@ else:
 if sdk >= 33:
     sh(f'pm grant {STORE} android.permission.POST_NOTIFICATIONS')
 sh('settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0')
+adb('logcat', '-G', '16M', check=False)
 adb('logcat', '-c', check=False)
 
 old = version()
