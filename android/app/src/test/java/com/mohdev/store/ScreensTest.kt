@@ -25,10 +25,13 @@ import com.mohdev.store.core.ProvideAdaptive
 import com.mohdev.store.core.Settings
 import com.mohdev.store.core.Store
 import com.mohdev.store.core.Task
+import com.mohdev.store.core.UpdateInfo
 import com.mohdev.store.ui.Nav
+import com.mohdev.store.ui.SelfUpdate
 import com.mohdev.store.ui.Shell
 import com.mohdev.store.ui.Tab
 import com.mohdev.store.ui.Themed
+import com.mohdev.store.ui.UpdateState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -145,5 +148,33 @@ class ScreensTest {
         rule.onNodeWithText("My device").performClick()
         rule.waitForIdle()
         assertTrue(Nav.tab == Tab.DEVICE && Nav.page == null)
+    }
+
+    /** The store's own update: small notice first, the window only when it is asked for. */
+    private fun selfUpdate(prefix: String, lang: String) {
+        Settings.set("language", lang, fromSystem = true)
+        val notes = listOf("ar", "en", "de").associateWith { File("../release_notes/$it.md").readText() }
+        rule.setContent { ProvideAdaptive { Themed { Shell(); SelfUpdate() } } }
+        rule.runOnUiThread { UpdateState.offer(UpdateInfo("0.1.0", 9999, 1, false, notes, "https://x/a.apk", "00", 5_000_000)) }
+        shoot("$prefix-update-notice")
+        assertTrue("only a notice", !UpdateState.open)
+        rule.runOnUiThread { UpdateState.clear() }
+    }
+
+    @Test @Config(qualifiers = "ar-ldrtl-w411dp-h891dp-night-xhdpi") fun selfUpdatePhone() = selfUpdate("phone-ar", "ar")
+    @Test @Config(qualifiers = "de-w960dp-h540dp-land-television-notnight-xhdpi") fun selfUpdateTv() = selfUpdate("tv-de", "de")
+
+    /** The saved choice for the other apps survives the new name of the setting; the store itself starts with "silent". */
+    @Test fun settingsKeepTheChoice() {
+        val ctx = rule.activity.applicationContext
+        val p = ctx.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE)
+        p.edit().clear().putString("updateMode", "auto").commit()
+        Settings.init(ctx)
+        assertEquals("auto", Settings.str("appsUpdateMode"))
+        assertEquals("silent", Settings.str("updateMode"))
+        Settings.set("updateMode", "prompt")
+        Settings.init(ctx)
+        assertEquals("prompt", Settings.str("updateMode"))
+        assertEquals("auto", Settings.str("appsUpdateMode"))
     }
 }

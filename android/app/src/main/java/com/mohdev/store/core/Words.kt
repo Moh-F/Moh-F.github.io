@@ -85,6 +85,8 @@ object Words {
 
     val loadingStep = Tri("تحميل الإعدادات", "Loading settings", "Einstellungen laden")
     val catalogStep = Tri("تحميل المتجر", "Loading the store", "Store laden")
+    val checkSelf = Tri("فحص تحديث المتجر الآن", "Check for a store update now", "Jetzt nach Store-Update suchen")
+    val selfUpToDate = Tri("المتجر على آخر إصدار، أو لا يوجد اتصال", "The store is up to date, or there is no connection", "Der Store ist aktuell oder es besteht keine Verbindung")
     val viewLog = Tri("عرض سجل الأخطاء", "View log", "Protokoll anzeigen")
     val clearLog = Tri("مسح السجل", "Clear log", "Protokoll löschen")
     val reset = Tri("إعادة الإعدادات الافتراضية", "Reset all settings", "Alle Einstellungen zurücksetzen")

@@ -6,7 +6,7 @@ name: Store app
 # app itself then offer it.
 on:
   pull_request:
-    paths: ['android/**', 'scripts/catalog.mjs', 'scripts/test-store-app.py', 'scripts/store-trial.sh', '.github/workflows/store-app.yml']
+    paths: ['android/**', 'scripts/catalog.mjs', 'scripts/test-store-app.py', 'scripts/test-store-update.py', 'scripts/store-trial.sh', '.github/workflows/store-app.yml']
   push:
     branches: [main]
     paths: ['android/**', '.github/workflows/store-app.yml']
@@ -76,7 +76,13 @@ jobs:
         run: |
           export KEYSTORE_PATH="$RUNNER_TEMP/test.p12"
           keytool -genkeypair -storetype PKCS12 -keystore "$KEYSTORE_PATH" -alias test -keyalg RSA -keysize 2048 -validity 30 -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" -dname CN=test
-          gradle assembleRelease -PDASH_URL= --stacktrace
+          # a high build number: the published store must not offer itself in the middle of the test
+          gradle assembleRelease -PDASH_URL= -PversionCode=900000 --stacktrace
+          # two debug builds that look for updates on this machine, for the test of the store's own update
+          for n in 1 2; do
+            gradle assembleDebug -PDASH_URL= -PUPDATE_URL=http://10.0.2.2:8765/latest.json -PversionCode=$n --stacktrace
+            cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/store-$n.apk"
+          done
       - name: Start an emulator (API ${{ matrix.api }})
         run: |
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
@@ -93,9 +99,14 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           gh release download v1.0.3 -R Moh-F/Mawaqit-Alathan -p '*.apk' -O older.apk
           python3 scripts/test-store-app.py android/app/build/outputs/apk/release/app-release.apk older.apk
+      - name: The store updates itself
+        if: always()
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          python3 scripts/test-store-update.py "$RUNNER_TEMP/store-1.apk" "$RUNNER_TEMP/store-2.apk"
 
   # Trial first (rule for all of Moh's apps): the signed build of a version that is not published yet becomes the
-  # prerelease trial-store-vX.Y.Z-bN. Moh tries it; after the approval exactly that file is published.
+  # prerelease trial-vX.Y.Z-bN, which the dashboard (/v1/trial) offers to his test devices. Moh tries it; after the approval exactly that file is published.
   trial:
     if: >-
       github.repository_owner == 'Moh-F' && !inputs.publish && (github.event_name == 'workflow_dispatch' ||
@@ -115,7 +126,9 @@ jobs:
           KS: ${{ secrets.KEYSTORE_B64 }}
         run: |
           VER=$(scripts/store-trial.sh version)
-          echo "VER=$VER" >> "$GITHUB_ENV"; echo "TRIAL=trial-store-v$VER-b$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          # 1000 + run number: above the 0.1.0 trial that was built as 100. Renaming this file would start again at 1.
+          BUILD=$((1000 + GITHUB_RUN_NUMBER))
+          { echo "VER=$VER"; echo "BUILD=$BUILD"; echo "TRIAL=trial-v$VER-b$BUILD"; } >> "$GITHUB_ENV"
           if gh release view "store-v$VER" >/dev/null 2>&1; then
             echo "store-v$VER is already published, no trial needed"
           elif [ -z "$KS" ]; then
@@ -140,7 +153,7 @@ jobs:
         run: |
           echo "$KS" | base64 -d > "$RUNNER_TEMP/release.p12"
           export KEYSTORE_PATH="$RUNNER_TEMP/release.p12"
-          gradle assembleRelease --stacktrace
+          gradle assembleRelease -PversionCode="$BUILD" --stacktrace
           rm "$RUNNER_TEMP/release.p12"
           mkdir ../out; cp app/build/outputs/apk/release/app-release.apk "../out/Moh-Store-v$VER.apk"
           $(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1) verify --print-certs "../out/Moh-Store-v$VER.apk" | head -3
@@ -148,6 +161,7 @@ jobs:
         name: Publish the trial
         run: |
           scripts/store-trial.sh source > out/source.txt
+          scripts/store-trial.sh manifest "$TRIAL" "$BUILD" "out/Moh-Store-v$VER.apk" > out/latest.json
           gh release create "$TRIAL" out/* --prerelease --latest=false --title "Trial Moh Store $VER" --notes "Trial build for the owner's test devices. Not a release."
 
   release:
@@ -169,7 +183,8 @@ jobs:
           FROM=$(scripts/store-trial.sh find)
           if [ -z "$FROM" ]; then echo "::warning::Version $VER was not tried in exactly this state, so it is not published."; exit 0; fi
           gh release download "$FROM" --pattern '*.apk' --dir out
+          scripts/store-trial.sh manifest "store-v$VER" "${FROM##*-b}" out/*.apk > out/latest.json
           { cat android/release_notes/ar.md; printf '\n---\n\n'; cat android/release_notes/en.md; printf '\n---\n\n'; cat android/release_notes/de.md; } > notes.md
-          gh release create "store-v$VER" out/*.apk --target "$GITHUB_SHA" --title "Moh Store $VER" --notes-file notes.md --latest
+          gh release create "store-v$VER" out/*.apk out/latest.json --target "$GITHUB_SHA" --title "Moh Store $VER" --notes-file notes.md --latest
           scripts/store-trial.sh clean
           gh workflow run pages.yml --ref main

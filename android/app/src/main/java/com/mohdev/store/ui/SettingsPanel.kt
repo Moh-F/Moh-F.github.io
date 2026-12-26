@@ -26,6 +26,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +56,7 @@ import com.mohdev.store.core.Tri
 import com.mohdev.store.core.Words
 import com.mohdev.store.core.adaptive
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 private sealed class Item {
     class Header(val text: String) : Item()
@@ -72,6 +74,7 @@ fun SettingsPanel(modifier: Modifier = Modifier) {
     val a = adaptive()
     val p = LocalPalette.current
     val first = remember { FocusRequester() }
+    val scope = rememberCoroutineScope()
     var status by remember { mutableStateOf("") }
     LaunchedEffect(Unit) { if (a.isTv) { delay(80); runCatching { first.requestFocus() } } }
 
@@ -85,6 +88,10 @@ fun SettingsPanel(modifier: Modifier = Modifier) {
             if (f.key == "lanServer" && LanServer.url.isNotEmpty()) add(Item.Info("${Words.lanOpen.get(lang)}\n${LanServer.url}"))
         }
         add(Item.Header(Words.info.get(lang)))
+        add(Item.Action(Words.checkSelf) {
+            status = "…"
+            scope.launch { status = if (checkSelf(ctx)) "" else Words.selfUpToDate.get(lang) }
+        })
         add(Item.Action(Words.viewLog) { Nav.showLog = true })
         add(Item.Action(Words.clearLog) { AppLog.clear(); status = Words.done.get(lang) })
         add(Item.Action(Words.reset) { Settings.resetAll(); status = Words.done.get(lang) })
@@ -182,7 +189,7 @@ private fun FieldRow(f: Field, lang: String, modifier: Modifier) {
             is FColor -> {
                 Box(Modifier.size(22.dp).background(Settings.color(f.key), RoundedCornerShape(6.dp)).border(1.dp, p.dim, RoundedCornerShape(6.dp)))
                 Spacer(Modifier.size(8.dp))
-                Text(ltr(value), color = p.dim, fontSize = 13.sp)
+                Text(keepLtr(value), color = p.dim, fontSize = 13.sp)
             }
             is FBool -> Switch(value == "true", null, colors = SwitchDefaults.colors(checkedTrackColor = p.go, checkedThumbColor = Color.White))
             is FChoice -> Text("‹ ${f.options.first { it.first == value }.second.get(lang)} ›", color = p.accent, fontSize = 15.sp)

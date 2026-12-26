@@ -3,4 +3,5 @@
 ## 0.1.0
 - First version: all Moh apps with search and device filter, install, update and remove with one press.
 - "My device": installed Moh apps, available updates, and every other app on the device.
+- The store updates itself with the update system of all Moh apps: silently on Android 12+, a small notice elsewhere, then "What's new".
 - Phone, tablet and TV layouts; Arabic, English and German; dark and light theme.

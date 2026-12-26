@@ -36,7 +36,7 @@ class UpdateJob : JobService() {
 
         fun schedule(ctx: Context) {
             val js = ctx.getSystemService(JobScheduler::class.java) ?: return
-            val mode = Settings.str("updateMode")
+            val mode = Settings.str("appsUpdateMode")
             if (mode == "off") { js.cancel(ID); return }
             val idle = mode == "auto"
             // scheduling again restarts the 12 hours, so an unchanged job is left alone
