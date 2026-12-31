@@ -67,10 +67,6 @@ object Words {
     val privacyPolicy = Tri("سياسة الخصوصية", "Privacy policy", "Datenschutzerklärung")
     val howTo = Tri("شرح الاستخدام", "How to use", "So geht’s")
     val guide = Tri("شرح التثبيت", "Install guide", "Installationsanleitung")
-    val samsungHow = Tri(
-        "هذا التطبيق لتلفزيونات Samsung. Samsung لا تسمح لأي متجر بتثبيت تطبيقات على تلفازها، فيُثبَّت من كمبيوتر مرة واحدة، وبعدها يحدّث نفسه.",
-        "This app is for Samsung TVs. Samsung does not let any store install apps on its TVs, so it is installed from a computer once and updates itself afterwards.",
-        "Diese App ist für Samsung-TVs. Samsung erlaubt keinem Store, Apps auf seinen TVs zu installieren. Sie wird einmal vom PC installiert und aktualisiert sich danach selbst.")
 
     val permTitle = Tri("السماح بالتثبيت", "Allow installing", "Installation erlauben")
     val permText = Tri(
