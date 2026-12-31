@@ -154,6 +154,11 @@
      "ar": "أثناء القراءة: OK إيقاف مؤقت، والأسهم للآية التالية أو السابقة، والرجوع ينهيها.",
      "en": "While it plays: OK pauses, the arrows go to the next or previous verse, Back ends it.",
      "de": "Während der Wiedergabe: OK pausiert, die Pfeile wechseln den Vers, Zurück beendet."
+    },
+    {
+     "ar": "لإظهار ترجمة المعاني تحت الآية (مطفأة في البداية): [[settings]] ← [[quran]] ← [[translation]]، واختر اللغة ثم الترجمة.",
+     "en": "To show a translation under the verse (off at first): [[settings]] → [[quran]] → [[translation]], then choose the language and the translation.",
+     "de": "Übersetzung unter dem Vers anzeigen (anfangs aus): [[settings]] → [[quran]] → [[translation]], dann Sprache und Übersetzung wählen."
     }
    ],
    "note": {
@@ -306,6 +311,11 @@
    "ar": "المظهر والخطوط",
    "en": "Look & fonts · المظهر والخطوط",
    "de": "Aussehen & Schrift · المظهر والخطوط"
+  },
+  "translation": {
+   "ar": "ترجمة المعاني تحت الآية",
+   "en": "Translation under the ayah · ترجمة المعاني تحت الآية",
+   "de": "Übersetzung unter dem Vers · ترجمة المعاني تحت الآية"
   },
   "tryOpen": {
    "ar": "تجربة الفتح التلقائي",
